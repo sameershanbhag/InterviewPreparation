@@ -44,4 +44,14 @@
 - **"Canary vs A/B test?"** A canary is about safety (catch regressions early with a small blast radius); an A/B test is about measuring which variant is better with statistical power. You often canary first, then A/B.
 - **"What do you log to make rollbacks and debugging possible?"** Prompt version, model version, retrieval config version, request/response, tokens, latency, and user feedback, all tied to a request ID.
 
+### Terms explained
+
+**Shadow mode.** Run the new version on real traffic in the background, but only show users the old version's output. Compare the two offline (LLM judge, cost, latency) with zero user risk.
+
+**Sticky assignment.** Hash the user or session ID to pick the variant, so the same user always gets the same version during the rollout.
+
+**Prompt registry.** A versioned store of prompts (like a code repo for prompts), where each version has an ID, an author and eval results, and production fetches a specific version. Enables instant rollback by switching the pinned version.
+
+**Statistical significance (why canaries take time).** With 5% traffic, a thumbs-down rise from 4% to 5% needs thousands of rated responses to be sure it's real and not noise. Big regressions show quickly; subtle ones need A/B tests or strong offline evals.
+
 <p class="nav">← Previous: <a href="11-conformal-prediction.md">11. Conformal Prediction</a></p>

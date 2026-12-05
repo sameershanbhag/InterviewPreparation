@@ -45,4 +45,14 @@ Calibration set of 500 tickets. Score = 1 − p(true label). The 90th-percentile
 ### Interviewer follow-ups
 - **"Calibration or conformal?"** Calibration makes confidence numbers honest; conformal gives a coverage guarantee on top. Use conformal when you need a guaranteed error rate for automation decisions.
 
+### Terms explained
+
+**Non-conformity score.** A number saying how "strange" a label is for an input according to the model. Common choice: 1 − probability the model assigned to that label. High = the model thinks the label is unlikely.
+
+**Exchangeability.** The assumption that calibration data and future data come from the same distribution, so the order doesn't matter. If production traffic changes (new product, new language), the guarantee weakens.
+
+**APS (Adaptive Prediction Sets).** Instead of a fixed probability cutoff, sort labels by probability and add them until their cumulative probability passes a calibrated threshold. Gives smaller sets for easy inputs and larger ones for hard inputs.
+
+**Coverage.** The fraction of times the true answer is inside the set. Target 90% → in production, measure it on labelled samples; if it falls to 80%, recalibrate.
+
 <p class="nav">← Previous: <a href="10-calibration.md">10. The Calibration Problem</a> &nbsp;|&nbsp; Next: <a href="12-canary-deployments-for-prompts.md">12. Canary Deployments for Prompts</a> →</p>

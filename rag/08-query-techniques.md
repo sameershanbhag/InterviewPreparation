@@ -58,4 +58,42 @@ Before retrieving, classify the query:
 - **"How do you know rewriting helps?"** Compare Recall@k on multi-turn golden questions with and without the rewriter.
 - **"When would you decompose?"** Comparisons, multi-entity, or multi-step questions ("which of our suppliers in Germany had late deliveries and what does their contract say about penalties?").
 
+### Each technique explained step by step
+
+#### Multi-query retrieval / RAG fusion
+1. Ask an LLM: "Write 3 different search queries for this question."
+2. Run retrieval for each (ideally hybrid).
+3. Fuse all the ranked lists with RRF.
+4. Rerank against the original question.
+
+*Example:* "Why is my bill higher this month?" → (a) "reasons for increased monthly charges", (b) "billing changes price increase 2026", (c) "unexpected extra fees on invoice". Each finds different relevant chunks (price change notice, add-on fees, proration).
+*Pros:* better recall for vague questions. *Cons:* 1 extra LLM call + N searches; can drift off topic.
+
+#### Query decomposition
+1. Ask an LLM to break the question into independent sub-questions.
+2. Retrieve (and optionally answer) each separately.
+3. Give the LLM all sub-answers or chunks to compose the final answer.
+
+*Example:* "Compare the refund policies of the Basic and Pro plans" → "What is the Basic plan refund policy?" + "What is the Pro plan refund policy?"
+*Pros:* each sub-question retrieves cleanly. *Cons:* more calls; sub-questions that depend on each other need sequential (multi-hop) handling: "Who manages the team that owns service X, and what's their escalation policy?" needs the first answer before the second search.
+
+#### HyDE (Hypothetical Document Embeddings)
+1. Ask an LLM to write a short, plausible *answer* to the question (it may be wrong).
+2. Embed that fake answer instead of (or as well as) the question.
+3. Search with that vector.
+
+*Example:* "How long do refunds take?" → fake answer: "Refunds are processed within 5-7 business days after approval and appear on the original payment method." This looks like a policy paragraph, so it lands near the real policy chunk.
+*Pros:* bridges the question-vs-document wording gap. *Cons:* extra LLM call; if the fake answer is about the wrong thing, it steers search wrong.
+
+#### Metadata filter extraction (self-query)
+1. Give the LLM the list of filterable fields (year, department, doc_type, product).
+2. Ask it to output a structured query: search text + filters.
+3. Run the search with those filters.
+
+*Example:* "What did the 2024 HR handbook say about remote work?" → `{query: "remote work policy", filters: {year: 2024, department: "HR", doc_type: "handbook"}}`
+*Pros:* precise, removes irrelevant years/departments. *Cons:* a wrong filter silently returns nothing relevant, so fall back to unfiltered search when results are empty.
+
+#### Step-back prompting (bonus)
+Ask a more general version of the question first. "Why did my Pro-plan job fail with error 5041 on Tuesday?" → step back: "What does error 5041 mean?" Retrieve for both.
+
 <p class="nav">← Previous: <a href="07-hybrid-search-rrf.md">7. Hybrid Search + Reciprocal Rank Fusion</a> &nbsp;|&nbsp; Next: <a href="09-bi-encoder-vs-cross-encoder.md">9. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)</a> →</p>

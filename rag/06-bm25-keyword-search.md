@@ -43,4 +43,20 @@ For each query term: `IDF(term) × (tf × (k1 + 1)) / (tf + k1 × (1 − b + b �
 - **"Why keep BM25 in 2026?"** It's cheap, explainable, needs no GPU, and still beats embeddings on exact identifiers, rare terms and out-of-domain jargon. Hybrid reliably beats either alone.
 - **"How would you search across 50 languages?"** Multilingual embeddings for the dense side; per-language analyzers for BM25, or a learned multilingual sparse model.
 
+### Terms explained
+
+**Analyzer / tokenizer.** The pipeline that turns text into index terms: lowercasing → splitting into tokens → removing stop words → stemming. Queries go through the same analyzer.
+*Example:* "Running SHOES for Men" → `run`, `shoe`, `men`.
+
+**Stemming vs lemmatization.** Stemming chops word endings with rules ("running" → "run", "studies" → "studi"). Lemmatization uses a dictionary to find the real base word ("studies" → "study", "better" → "good"). Stemming is faster; lemmatization is more accurate.
+
+**Stop words.** Very common words ("the", "is", "of") often dropped to save space. Keep them when they carry meaning (song titles, "to be or not to be").
+
+**IDF (inverse document frequency).** `log(total docs / docs containing the word)`. A word in 5 of 1M docs gets a high weight; a word in 900k docs gets almost none.
+
+**SPLADE (learned sparse retrieval).**
+*How:* a transformer reads the chunk and outputs weights for *vocabulary words*, including words that aren't in the text but are related. Stored in a normal inverted index.
+*Example:* a chunk saying "notebook battery drains fast" gets weights for `notebook`, `battery`, `drain`, and also `laptop` and `power`. Now a query for "laptop battery" matches.
+*Pros:* keyword-style precision plus some semantics. *Cons:* needs a model at ingestion and query time; bigger index than BM25.
+
 <p class="nav">← Previous: <a href="05-hnsw-graph-index.md">5. HNSW: Graph Index ("Flight → Train → Taxi")</a> &nbsp;|&nbsp; Next: <a href="07-hybrid-search-rrf.md">7. Hybrid Search + Reciprocal Rank Fusion</a> →</p>

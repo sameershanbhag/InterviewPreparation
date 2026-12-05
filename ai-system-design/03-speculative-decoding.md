@@ -40,4 +40,17 @@
 - **"Why is it great for RAG?"** Answers often copy phrases from the retrieved context, so prompt-lookup drafts (copying n-grams from the prompt) are accepted at a high rate.
 - **"Other ways to cut decode latency?"** Smaller or quantized models, shorter outputs (ask for concise answers, set max tokens), streaming for perceived latency.
 
+### Each variant explained
+
+**Classic draft model.** A separate small model (e.g. 1B params) from the same family proposes k tokens; the big model verifies them in one pass.
+
+**Medusa.** No separate model. Extra small "heads" are added on top of the big model; head 1 predicts the next token, head 2 the one after, and so on. The big model then verifies. *Pros:* no second model to serve. *Cons:* the heads need training.
+
+**EAGLE.** Like Medusa, but the draft head uses the big model's internal features (not just its output), so its guesses are accepted more often. Among the strongest variants.
+
+**Prompt lookup decoding.** No model at all: look for the last few generated tokens in the prompt; if found, propose the tokens that followed them there.
+*Example:* RAG context says "submit the request in the HR portal at least 30 days before the start date". The model has just written "submit the request in the"; prompt lookup proposes "HR portal at least 30 days" and the big model accepts it in one pass.
+
+**Acceptance rate.** The fraction of drafted tokens the big model agrees with. 70% acceptance on 5-token drafts is roughly a 2-3× speed-up.
+
 <p class="nav">← Previous: <a href="02-prefix-caching.md">2. Prefix Caching</a> &nbsp;|&nbsp; Next: <a href="04-backpressure.md">4. Backpressure</a> →</p>

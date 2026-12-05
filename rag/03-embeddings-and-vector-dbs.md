@@ -71,4 +71,29 @@ Contrastive learning: the model sees pairs that should match (question, its answ
 - **"Would you fine-tune the embedding model?"** Only if evals show domain vocabulary is the problem and you have (query, relevant passage) pairs, e.g. from click logs. Often a reranker gives more for less.
 - **"How do you upgrade the embedding model with zero downtime?"** Build a new index in parallel (blue/green), backfill, run evals, shadow traffic, flip an alias, keep the old index for rollback.
 
+### Terms explained
+
+**Cosine similarity.** Measures the angle between two vectors: 1 = same direction (same meaning), 0 = unrelated. *Example:* "reset password" vs "account recovery" ≈ 0.82; vs "parking rules" ≈ 0.12. If vectors are normalised to length 1, cosine = dot product, which is faster.
+
+**Query/passage prefixes (E5, BGE).** Some models are trained to embed questions and documents slightly differently. You add `query: ` before questions and `passage: ` before chunks. Skipping this quietly lowers quality.
+
+**Quantization (int8 / binary).**
+*How:* store each number in the vector with fewer bits. float32 → int8 maps each value into 256 levels (4× smaller). Binary keeps only the sign (+/−) of each number (32× smaller).
+*Rescoring:* search the small vectors to get the top 100 quickly, then re-score those 100 with the full-precision vectors and keep the best 10.
+*Pros:* huge memory and speed savings. *Cons:* small recall loss, mostly recovered by rescoring.
+
+**Matryoshka embeddings.**
+*How:* the model is trained so the first N numbers of the vector are already a good embedding by themselves. You can keep only the first 256 of 3,072 dimensions.
+*Example:* store 256-dim vectors for fast search, rescore with 3,072-dim for the final top results. *Pros:* flexible cost/quality. *Cons:* only works with models trained this way (e.g. OpenAI text-embedding-3, Nomic).
+
+**Pre-filtering vs post-filtering.**
+*Post-filtering:* find the top 10 nearest, *then* drop those not in dept=HR. You might end with 2 results, or 0.
+*Pre-filtering / filtered search:* only consider vectors with dept=HR during the search, so you always get 10 valid results. Always use this for permissions.
+
+**Tombstones and compaction.** Deleting from an ANN index usually just marks the vector as deleted (a tombstone) and skips it at search time. Compaction later rebuilds the index without them. Too many tombstones = slower search and lower recall.
+
+**MTEB.** The Massive Text Embedding Benchmark: a public leaderboard of embedding models across tasks. Use its *retrieval* scores to shortlist, then test on your own data.
+
+**Blue/green index.** Keep the live index ("blue") serving traffic while building a new one ("green") with the new model. Test green, then switch an alias so queries go to green. Roll back by switching the alias back.
+
 <p class="nav">← Previous: <a href="02-extraction-and-chunking.md">2. Extraction and Chunking</a> &nbsp;|&nbsp; Next: <a href="04-ivf-clustering.md">4. IVF: Clustering Index ("the Supermarket")</a> →</p>

@@ -45,4 +45,14 @@
 - **"How do you tune it?"** Fix M (16) and ef_construction (200), then sweep ef_search and plot recall@10 vs p95 latency; pick the knee.
 - **"How do you handle multi-tenant search?"** Separate indexes or partitions per large tenant; payload-indexed filtering for small tenants; never rely on post-filtering for security.
 
+### Terms explained
+
+**Greedy search.** At each step, move to whichever neighbour is closest to the target; stop when no neighbour is closer. "Greedy" because it never steps backwards.
+
+**ef_search (the beam).** Instead of tracking just one current best node, the search keeps a list of the ef best candidates found so far and explores from all of them. ef = 10 is fast but can get stuck in a local dead end; ef = 200 explores more and finds the true nearest more often.
+
+**Filtered HNSW.** The graph walk skips (or deprioritises) nodes that fail the filter while still using them as stepping stones, so you get k valid results without post-filtering. Qdrant, Weaviate, Milvus and pgvector (iterative scan) support variants of this.
+
+**Recall@10 (for ANN).** Of the true 10 nearest neighbours (found by brute force), how many did the index return? 9 of 10 = 0.9.
+
 <p class="nav">← Previous: <a href="04-ivf-clustering.md">4. IVF: Clustering Index ("the Supermarket")</a> &nbsp;|&nbsp; Next: <a href="06-bm25-keyword-search.md">6. BM25 and the Inverted Index</a> →</p>

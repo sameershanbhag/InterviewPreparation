@@ -41,4 +41,19 @@ ECE is the weighted average of those gaps. Fix the top bucket with temperature s
 - **"Your auto-approval threshold is 0.9. How did you pick it?"** From a calibrated model on held-out data, choosing the threshold that meets a target precision (e.g. 98% correct among auto-approved) at acceptable volume, then monitoring it in production.
 - **"Does calibration drift?"** Yes, with data shift and model updates. Recalibrate on fresh labelled samples.
 
+### Terms explained
+
+**Temperature scaling, step by step.**
+1. Take the model's raw scores (logits) on a held-out labelled set.
+2. Divide all logits by a single number T before the softmax.
+3. Find the T that makes the predicted probabilities best match reality (minimise log-loss on the held-out set).
+4. Use that T forever after (until you recalibrate).
+T > 1 softens overconfident predictions (0.98 → 0.85); T < 1 sharpens underconfident ones. Accuracy doesn't change, only the confidence numbers.
+
+**ECE (Expected Calibration Error).** Bucket predictions by confidence; in each bucket take |average confidence − accuracy|; average those gaps weighted by bucket size. 0 = perfectly calibrated.
+
+**Self-consistency.** Ask the same question several times with some randomness (temperature > 0). If 5 of 5 answers agree → high confidence; 2 of 5 → low. Costs N× the calls.
+
+**Platt scaling.** Fit a small logistic regression that maps raw scores to probabilities. The classic alternative to temperature scaling for binary classifiers.
+
 <p class="nav">← Previous: <a href="09-differential-privacy.md">9. Differential Privacy</a> &nbsp;|&nbsp; Next: <a href="11-conformal-prediction.md">11. Conformal Prediction</a> →</p>

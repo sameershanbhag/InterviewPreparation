@@ -43,4 +43,14 @@
 - **"Why not a distributed transaction (2PC)?"** External APIs (payments, airlines, email) don't support it, it holds locks across slow calls, and it's fragile. Sagas accept temporary inconsistency in exchange for availability.
 - **"How do agents fit?"** Each tool call is a saga step: validate, execute with an idempotency key, record the result, define the undo. Durable workflow engines let long agent tasks survive restarts.
 
+### Terms explained
+
+**Compensating action.** A business-level undo, not a database rollback. "Cancel the hotel booking" compensates "book hotel". Some can't fully undo (a cancellation fee), so design for that.
+
+**Idempotency key.** A unique ID sent with a request (e.g. `charge-order-123`). If the same request arrives twice (a retry), the server recognises the key and doesn't charge twice.
+
+**Durable execution (Temporal, Step Functions).** The workflow engine records every completed step. If the process crashes, it restarts from the last completed step instead of from the beginning, and won't repeat finished side effects.
+
+**2PC (two-phase commit).** A protocol where all participants first "prepare" (lock and promise to commit), then all "commit" together. Works inside databases; impractical across external APIs.
+
 <p class="nav">← Previous: <a href="06-cqrs.md">6. CQRS (Command Query Responsibility Segregation)</a> &nbsp;|&nbsp; Next: <a href="08-prompt-injection.md">8. The 4 Types of Prompt Injection</a> →</p>

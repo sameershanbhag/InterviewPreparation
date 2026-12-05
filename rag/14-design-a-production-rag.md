@@ -53,4 +53,14 @@
 - Cache invalidation: a semantic cache can serve an answer built from a since-deleted doc. Key the cache by doc versions or keep the TTL short.
 - Observability: log query, rewrite, retrieved IDs with scores, prompt version, model, tokens and latency per request. You can't debug what you didn't log.
 
+### Terms explained
+
+**CDC (Change Data Capture).** Instead of re-reading the whole source every night, listen to its change log (database binlog, webhooks, change feeds). Every insert/update/delete becomes an event, so only changed documents get re-processed. Tools: Debezium, cloud change streams, SaaS webhooks.
+
+**DLQ (dead-letter queue).** Where messages go after failing N times (e.g. a corrupt PDF). Stops one bad file blocking the pipeline; someone inspects and replays them later.
+
+**Semantic cache.** Store (question embedding → answer). For a new question, if a cached question is very similar (cosine > ~0.95) and the source docs haven't changed, return the cached answer. *Risk:* "refund for Basic" and "refund for Pro" can look 0.96 similar but need different answers, so set the threshold carefully and include key entities in the cache key.
+
+**Model routing.** A small classifier (or a cheap LLM) labels each query easy/hard. Easy → small fast model; hard → large model. *Example:* "What's the office address?" → small model; "Compare these two contracts' liability clauses" → large model.
+
 <p class="nav">← Previous: <a href="13-rag-evaluation.md">13. RAG Evaluation</a> &nbsp;|&nbsp; Next: <a href="15-what-most-candidates-miss.md">15. What Most Candidates Miss (gaps from your chat)</a> →</p>

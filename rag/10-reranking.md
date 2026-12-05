@@ -53,4 +53,18 @@ Ask an LLM to score or order candidates (pointwise, pairwise or listwise). Stron
 - **"Rerank against the original query or the rewrite?"** The standalone rewrite if the original is a follow-up like "what about annual?"; otherwise the user's original wording. Either way, not one of the multi-query variants.
 - **"How do you show the reranker helps?"** Golden set: MRR and Recall@5 before and after. The typical result is the right chunk moving from position 4-10 up to 1-2.
 
+### Terms explained
+
+**MMR (Maximal Marginal Relevance).**
+*How:* pick results one at a time. Each pick maximises `λ × relevance − (1 − λ) × similarity to results already picked`.
+*Example:* top 5 by relevance are 4 near-identical copies of the same FAQ + 1 other. MMR picks the best FAQ copy, then prefers different content for the remaining slots.
+*Pros:* diversity, less redundancy. *Cons:* may drop a second, genuinely useful near-duplicate.
+
+**LLM reranking modes.**
+- *Pointwise:* ask the LLM "Score 0-10 how well this passage answers the question" for each passage separately. Simple, parallel, scores can be inconsistent.
+- *Pairwise:* "Which of these two passages better answers the question?" More reliable, many calls.
+- *Listwise:* give the LLM 20 passages and ask for them in ranked order (e.g. RankGPT). Best quality, long prompt, position bias; use sliding windows for long lists.
+
+**Score threshold.** A cutoff (e.g. reranker score < 0.3) below which chunks are dropped. Tune it on the golden set: too high and you drop answers, too low and junk gets through.
+
 <p class="nav">← Previous: <a href="09-bi-encoder-vs-cross-encoder.md">9. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)</a> &nbsp;|&nbsp; Next: <a href="11-colbert-late-interaction.md">11. ColBERT: Late Interaction</a> →</p>

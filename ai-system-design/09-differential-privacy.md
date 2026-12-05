@@ -40,4 +40,20 @@
 - **"A user requests deletion (GDPR). What do you do?"** Delete from the source, all indexes and caches, and logs as policy allows. If their data was used in fine-tuning, you may need to retrain; that's why personal data should flow through RAG, not into weights.
 - **"Can a model memorise training data?"** Yes, especially rare or repeated strings (keys, emails). Mitigations: dedupe training data, PII filtering, DP training, and output filters.
 
+### Terms explained
+
+**DP-SGD, step by step.**
+1. For each training example in a batch, compute its gradient (how it wants to change the model).
+2. **Clip** each gradient to a maximum length C, so no single example can push the model too far.
+3. Add up the clipped gradients and add **Gaussian noise** scaled to C.
+4. Update the model with that noisy average.
+5. A **privacy accountant** tracks the total ε spent across all steps.
+*Example:* Alice's unusual ticket produces a large gradient; clipping caps its influence and the noise hides whether it was there at all.
+
+**Laplace mechanism (for counts).** To release a count, add noise drawn from a Laplace distribution with scale `1/ε`. True count 17, ε = 1 → release something like 16.4 or 18.9.
+
+**Membership inference attack.** The attack DP defends against: given a model, guess whether a specific record was in its training data (for example, because the model is unusually confident on it).
+
+**Federated learning.** Train on users' devices; only model updates (not data) are sent to the server and averaged. Often combined with DP so the updates don't leak data either.
+
 <p class="nav">← Previous: <a href="08-prompt-injection.md">8. The 4 Types of Prompt Injection</a> &nbsp;|&nbsp; Next: <a href="10-calibration.md">10. The Calibration Problem</a> →</p>

@@ -43,4 +43,19 @@
 - **"How do you measure ANN quality?"** Recall@k against brute-force results on a sample of queries, plus p95/p99 latency. Tune nprobe/ef_search to hit both.
 - **"Your index is 2 TB of vectors. What now?"** Quantize (PQ or int8/binary with rescoring), shard across nodes, consider DiskANN, or cut dimensions with Matryoshka embeddings.
 
+### Terms explained
+
+**k-means clustering (how IVF builds its aisles).**
+1. Pick nlist random vectors as starting centroids.
+2. Assign every vector to its nearest centroid.
+3. Move each centroid to the average of its assigned vectors.
+4. Repeat 2-3 until centroids stop moving.
+
+**Product quantization (PQ).**
+*How:* split each 1,024-dim vector into, say, 64 sub-vectors of 16 dims. For each sub-vector position, learn 256 typical patterns (a codebook). Store each sub-vector as the ID (0-255) of its closest pattern. The vector becomes 64 bytes instead of 4,096.
+*Example:* like describing a face as "eyes type 17, nose type 203, mouth type 88" instead of storing the photo.
+*Pros:* 50-100× less memory. *Cons:* approximate distances; rescore the top candidates with full vectors.
+
+**DiskANN.** A graph index (like HNSW) designed so most data lives on SSD, with only a compressed copy in RAM. Lets one machine search billions of vectors at much lower RAM cost, with slightly higher latency.
+
 <p class="nav">← Previous: <a href="03-embeddings-and-vector-dbs.md">3. Embeddings and Vector Databases</a> &nbsp;|&nbsp; Next: <a href="05-hnsw-graph-index.md">5. HNSW: Graph Index ("Flight → Train → Taxi")</a> →</p>

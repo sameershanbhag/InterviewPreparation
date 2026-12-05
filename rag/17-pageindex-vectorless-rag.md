@@ -45,4 +45,14 @@
 | GraphRAG | Entity-relationship graph + community summaries | Graph traversal / global summaries |
 | Long context | None | Put the whole doc in the prompt |
 
+### Terms explained
+
+**RAPTOR.**
+*How:* (1) chunk the documents, (2) cluster similar chunks, (3) have an LLM summarise each cluster, (4) cluster and summarise those summaries, repeating up to a root. At query time, search across all levels, so broad questions match high-level summaries and specific questions match leaf chunks.
+*Example:* "What are the main themes of this year's customer complaints?" matches a top-level summary, not a single ticket.
+
+**GraphRAG.**
+*How:* (1) an LLM extracts entities (people, teams, products) and relationships from every chunk, (2) builds a knowledge graph, (3) groups the graph into communities and summarises each. Queries either traverse the graph ("who owns service X and what depends on it?") or use community summaries for global questions.
+*Pros:* relationship and "big picture" questions. *Cons:* expensive indexing; extraction errors propagate.
+
 <p class="nav">← Previous: <a href="16-your-pipeline-fixes.md">16. Your Pipeline: What to Fix</a></p>

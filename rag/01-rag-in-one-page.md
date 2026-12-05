@@ -63,4 +63,15 @@
 | Reranking 50 pairs | 50-200 ms |
 | End-to-end first token | 1-2 s |
 
+### Terms explained
+
+**Fine-tuning.** Continue training a model on your own examples (e.g. 5,000 support replies in your tone) so its weights change. Good for style, format and narrow tasks; bad for facts that change, because you'd have to retrain every time.
+
+**Agentic RAG.**
+*How:* the LLM runs a loop: decide what to search → read results → decide if it has enough → search again or answer.
+*Example:* "Which of our German suppliers were late last quarter, and what penalties do their contracts allow?" → search delivery reports → get 3 supplier names → search each contract for penalty clauses → answer.
+*Pros:* handles multi-step questions. *Cons:* slower, costlier, harder to test.
+
+**Tools / SQL route.** The LLM writes a database query (text-to-SQL) or calls an API instead of searching documents. Best when the answer is a number in a table.
+
 <p class="nav">Next: <a href="02-extraction-and-chunking.md">2. Extraction and Chunking</a> →</p>

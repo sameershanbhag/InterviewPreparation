@@ -46,4 +46,14 @@ Provider limit: 2M tokens/minute. Average request: 4k input + 500 output = 4.5k 
 - **"What do you return when overloaded?"** 429 with Retry-After for API clients; for users, a degraded answer (smaller model, cached answer) or a friendly "busy, retrying" with automatic retry.
 - **"Priority?"** Separate queues: interactive > batch; paid > free. Shed batch first.
 
+### Terms explained
+
+**Token bucket, step by step.** A bucket holds up to 100 tokens and refills 10 per second. Each request removes tokens (for LLMs, its estimated LLM-token cost). If the bucket is empty, reject or queue. This allows a burst of up to 100 at once, then a steady 10/s.
+
+**Exponential backoff with jitter.** After a failure wait 1 s, then 2 s, 4 s, 8 s (doubling), but pick a *random* time between 0 and that value ("full jitter"). Without the randomness, 10,000 clients all retry at the same instant and knock the server over again.
+
+**Load shedding.** Deliberately dropping some requests (lowest priority first) when overloaded, so the rest succeed.
+
+**Graceful degradation.** Serve a cheaper, slightly worse response instead of an error: a smaller model, a cached answer, search results without a generated summary.
+
 <p class="nav">← Previous: <a href="03-speculative-decoding.md">3. Speculative Decoding</a> &nbsp;|&nbsp; Next: <a href="05-bulkhead.md">5. Bulkhead Pattern</a> →</p>

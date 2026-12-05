@@ -38,4 +38,10 @@ A bi-encoder must squeeze a whole passage into one vector *before* it knows the 
 - **"Can you make the bi-encoder better instead?"** Fine-tune it on your query-passage pairs, use a bigger model, or use ColBERT (next chapter). The reranker is usually the bigger win per engineering hour.
 - **"How do you train a cross-encoder?"** Pairs labelled relevant/not (from click logs, human labels or LLM judgments), including **hard negatives**: passages that look relevant but aren't.
 
+### Terms explained
+
+**Hard negatives.** Training examples that *look* relevant but aren't. *Example:* for "refund after 30 days", the passage "refunds within 30 days" is a hard negative. Training on these teaches the model the fine distinctions; random negatives ("office parking") teach almost nothing.
+
+**Full attention (why the cross-encoder sees more).** In a transformer, every token can look at every other token. When question and passage are fed in together, the word "after" in the question can directly compare itself with "within" in the passage. A bi-encoder never has both in the same input.
+
 <p class="nav">← Previous: <a href="08-query-techniques.md">8. Query-side Techniques</a> &nbsp;|&nbsp; Next: <a href="10-reranking.md">10. Reranking</a> →</p>

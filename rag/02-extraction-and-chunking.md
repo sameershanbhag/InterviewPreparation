@@ -19,6 +19,146 @@
 | Small-to-big | Search small chunks, send the parent section |
 | Contextual retrieval | Prepend LLM-written context to each chunk |
 
+### Each chunking strategy explained
+
+We'll use the same mini document for every strategy:
+
+```
+# Leave Policy
+## Parental Leave
+Employees with six months of service are eligible for 16 weeks of paid parental leave.
+Leave can be split into two blocks.
+### How to apply
+Submit the request in the HR portal at least 30 days before the start date.
+Your manager approves within 5 working days.
+## Sick Leave
+Employees get 10 paid sick days per year. A doctor's note is needed after 3 days.
+```
+
+#### 1. Fixed-size + overlap
+
+**How it works**
+1. Pick a size (e.g. 500 tokens) and an overlap (e.g. 50 tokens).
+2. Cut the text every 500 tokens, ignoring sentences and headings.
+3. Start each new chunk 50 tokens *before* the previous one ended, so the edge text appears in both chunks.
+
+**Mini example** (size 25 words, overlap 5 words, to keep it small):
+```
+Chunk 1: "Leave Policy Parental Leave Employees with six months of service are eligible
+          for 16 weeks of paid parental leave. Leave can be split into two blocks. How"
+Chunk 2: "into two blocks. How to apply Submit the request in the HR portal at least
+          30 days before the start date. Your manager approves within"
+Chunk 3: "Your manager approves within 5 working days. Sick Leave Employees get 10 paid
+          sick days per year ..."
+```
+Notice chunk 2 has no mention of "parental leave", and chunk 3 mixes parental leave approval with sick leave.
+
+- **Pros:** trivial to implement, predictable chunk sizes, works on any text.
+- **Cons:** cuts through sentences and sections; mixes topics; the boundary problem is worst here. Overlap only helps if the key sentence is near the edge.
+- **Use it for:** a first prototype, or text with no structure at all (transcripts, logs).
+
+#### 2. Recursive splitting
+
+**How it works**
+1. Give it a list of separators in priority order: blank line (paragraph) → newline → sentence end (". ") → space → character.
+2. Try to split on the first separator. Any piece still bigger than the size limit gets split again with the next separator, and so on.
+3. Merge small neighbouring pieces back together until they're close to the size limit.
+
+So it breaks at the most natural boundary that keeps chunks under the limit, and only cuts mid-sentence as a last resort.
+
+**Mini example** (limit ~30 words):
+```
+Chunk 1: "Employees with six months of service are eligible for 16 weeks of paid parental
+          leave. Leave can be split into two blocks."
+Chunk 2: "Submit the request in the HR portal at least 30 days before the start date.
+          Your manager approves within 5 working days."
+Chunk 3: "Employees get 10 paid sick days per year. A doctor's note is needed after 3 days."
+```
+Sentences stay whole. But chunk 2 still doesn't say it's about *parental* leave.
+
+- **Pros:** respects paragraphs and sentences; works on almost any text; the default in LangChain/LlamaIndex (`RecursiveCharacterTextSplitter`).
+- **Cons:** doesn't know about headings or meaning; chunks can still lose their context.
+- **Use it for:** the general default when you don't have reliable structure.
+
+#### 3. By heading (structure-aware) + heading-path metadata
+
+**How it works**
+1. Parse the document structure (markdown `#` headings, HTML `<h1>-<h3>`, PDF headings from a layout parser).
+2. Make each section (heading + its text) one chunk. If a section is too long, split it recursively *inside* that section.
+3. Store the **heading path** (e.g. `Leave Policy > Parental Leave > How to apply`) as metadata, and usually also prepend it to the chunk text.
+
+**Mini example:**
+```
+Chunk 1: "[Leave Policy > Parental Leave] Employees with six months of service are eligible
+          for 16 weeks of paid parental leave. Leave can be split into two blocks."
+Chunk 2: "[Leave Policy > Parental Leave > How to apply] Submit the request in the HR portal
+          at least 30 days before the start date. Your manager approves within 5 working days."
+Chunk 3: "[Leave Policy > Sick Leave] Employees get 10 paid sick days per year. ..."
+```
+Now chunk 2 contains "Parental Leave", so a question about applying for parental leave finds it.
+
+- **Pros:** chunks match how humans organised the content; one topic per chunk; heading path fixes most "lost context" problems; enables filtering by section.
+- **Cons:** needs a decent parser and consistent headings; sections vary wildly in size (some need splitting, some need merging).
+- **Use it for:** manuals, policies, documentation sites, contracts, reports.
+
+#### 4. Small-to-big (parent-document retrieval)
+
+**How it works**
+1. Create **two levels**: small "child" chunks (e.g. 100-200 tokens, or single sentences) and large "parent" chunks (the full section or page, e.g. 1,000-2,000 tokens).
+2. Embed and search only the **children**, because small chunks give precise matches.
+3. Each child stores its `parent_id`. After retrieval, swap each child for its **parent** (deduplicating if several children share one parent) and send the parents to the LLM.
+
+**Mini example:**
+```
+Parent P1 = the whole "Parental Leave" section (eligibility + how to apply)
+  Child C1: "Employees with six months of service are eligible for 16 weeks of paid parental leave."
+  Child C2: "Leave can be split into two blocks."
+  Child C3: "Submit the request in the HR portal at least 30 days before the start date."
+  Child C4: "Your manager approves within 5 working days."
+```
+Question: "Am I eligible for parental leave and how do I apply?" → C1 matches best → the LLM receives **P1**, which includes the 30-day deadline from C3.
+
+A variant, **sentence-window retrieval**, keeps one sentence per child and sends the sentence plus N sentences on either side.
+
+- **Pros:** precise search *and* full context for the answer; directly fixes the chunk boundary problem.
+- **Cons:** more tokens per answer (cost, lost-in-the-middle); two levels to store and keep in sync.
+- **Use it for:** whenever answers need surrounding context (procedures, policies, legal).
+
+#### 5. Contextual retrieval
+
+**How it works** (introduced by Anthropic, 2024)
+1. Chunk normally (e.g. recursive or by heading).
+2. For each chunk, call an LLM with the **whole document plus the chunk**, asking: "Write 1-2 sentences that situate this chunk within the document, to improve search retrieval."
+3. Prepend that sentence to the chunk, then embed it **and** add it to the BM25 index.
+4. To keep cost down, use prompt caching: the whole document is the cached prefix, and only the chunk changes per call.
+
+**Mini example:**
+```
+Original chunk: "Submit the request in the HR portal at least 30 days before the start date."
+Generated context: "This chunk is from ACME's 2026 Leave Policy and explains how employees
+                    apply for parental leave."
+Indexed text: "This chunk is from ACME's 2026 Leave Policy and explains how employees apply for
+               parental leave. Submit the request in the HR portal at least 30 days before..."
+```
+
+- **Pros:** big measured improvement (Anthropic reported ~35% fewer retrieval failures with contextual embeddings, ~49% adding contextual BM25, ~67% with a reranker on top); works with any chunking method; fixes pronouns and missing subjects ("It expires after 90 days").
+- **Cons:** one LLM call per chunk at ingestion (cheap with caching, but not free); re-run when documents change; the generated context can occasionally be wrong.
+- **Use it for:** when evals show retrieval misses because chunks don't make sense on their own.
+
+#### 6. Semantic chunking (bonus)
+
+**How it works**
+1. Split the text into sentences.
+2. Embed each sentence.
+3. Compare each sentence with the next. Where similarity drops sharply (a topic change), start a new chunk.
+
+**Mini example:** the similarity between "...split into two blocks." and "Submit the request..." is fairly high (same topic) → same chunk. Between "...within 5 working days." and "Employees get 10 paid sick days..." it drops → new chunk.
+
+- **Pros:** finds topic changes in text without headings.
+- **Cons:** one embedding call per sentence at ingestion; results can be erratic; often no better than recursive chunking on structured docs.
+- **Use it for:** long, flowing text without headings (transcripts, essays).
+
+
 > **Say it:** "Layout-aware extraction, heading-aware recursive chunks with metadata; add contextual retrieval if evals show misses."
 
 
@@ -95,5 +235,28 @@ Question: *"How do I apply for parental leave and by when?"* Chunk 1 wins on "pa
 - **"What's semantic chunking and is it worth it?"** Split where the embedding similarity between adjacent sentences drops. Helps on long flowing text without headings; often no better than recursive chunking on structured docs, and costs embedding calls at ingestion.
 - **"What metadata do you store per chunk?"** doc_id, source URL/page, heading path, chunk index (for neighbours), created/updated date, version, ACL groups, language, doc type.
 - **"How do you handle a 300-page PDF?"** Structure-aware parse, chunk by section with heading paths, a summary per section or document for coarse retrieval (or a PageIndex-style tree), then fine retrieval within.
+
+### Extraction terms explained
+
+**Layout-aware parser (Unstructured, Docling, LlamaParse, Azure Document Intelligence).**
+*How:* instead of reading the PDF's raw text stream, it detects page elements (title, paragraph, table, list, header/footer, figure) using layout models, then outputs them in reading order with their type.
+*Example:* a two-column page with a pricing table → output: `Title: Pricing`, `Paragraph: ...`, `Table: | Plan | Price | ...` in the right order, footer removed.
+*Pros:* tables and columns survive. *Cons:* slower and sometimes paid; still makes mistakes on unusual layouts.
+
+**OCR (Optical Character Recognition).**
+*How:* an image model reads pixels and outputs text with positions. Needed when a PDF is just scanned images.
+*Example:* a scanned signed contract → text you can search. *Cons:* errors on poor scans and handwriting; loses layout unless combined with layout detection.
+
+**Vision-LLM captions for charts.**
+*How:* send the page or chart image to a vision model: "Describe this chart's data and key takeaway." Index the description as a chunk linked to the page.
+*Example:* a bar chart becomes "Revenue grew from $2.1B (2024) to $2.6B (2025), driven by Cloud."
+
+**ColPali (retrieve page images directly).**
+*How:* skip text extraction; embed each page *image* into many small patch vectors and match query tokens against them (late interaction, see chapter 11). The LLM then reads the retrieved page image.
+*Pros:* handles charts, slides, scans. *Cons:* bigger index; needs a vision-capable LLM.
+
+**Dedup with hashing / MinHash.**
+*How:* exact duplicates: hash the text (SHA-256) and drop repeats. Near-duplicates: MinHash turns each chunk into a small signature of shingles (word n-grams); two chunks with similar signatures are ~X% identical, and you keep one.
+*Example:* the same disclaimer paragraph in 400 PDFs is indexed once.
 
 <p class="nav">← Previous: <a href="01-rag-in-one-page.md">1. RAG in One Page</a> &nbsp;|&nbsp; Next: <a href="03-embeddings-and-vector-dbs.md">3. Embeddings and Vector Databases</a> →</p>

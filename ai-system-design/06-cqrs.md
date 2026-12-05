@@ -40,4 +40,14 @@
 - **"Isn't this overkill?"** For a small static corpus, yes: a nightly rebuild is fine. It pays off when the source changes constantly, reads vastly outnumber writes, or you need to rebuild indexes without downtime.
 - **"What's event sourcing and how is it different?"** Event sourcing stores every change as an event and derives state from the log; CQRS just separates read and write models. They're often combined but independent.
 
+### Terms explained
+
+**Read model / projection.** A copy of the data reshaped for fast reading. The vector index is a projection of your documents built for similarity search.
+
+**Eventual consistency.** After a write, readers may briefly see old data; they'll see the new data "eventually" (seconds or minutes later).
+
+**Idempotent upsert.** Insert-or-update keyed by a stable ID, so processing the same event twice gives the same result as once.
+
+**Debezium.** An open-source CDC tool that reads a database's change log and publishes each row change as an event (often to Kafka).
+
 <p class="nav">← Previous: <a href="05-bulkhead.md">5. Bulkhead Pattern</a> &nbsp;|&nbsp; Next: <a href="07-saga.md">7. Saga Pattern</a> →</p>

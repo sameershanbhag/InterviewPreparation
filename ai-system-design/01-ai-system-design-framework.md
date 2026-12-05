@@ -59,4 +59,14 @@
 - **"How would you make this 10× cheaper?"** Cache (prefix + semantic), route easy queries to small models, cut tokens (fewer, better chunks; shorter prompts), batch offline work, consider self-hosting at high steady volume.
 - **"What would you monitor on day 1?"** Latency p50/p95, error rate, cost per request, user feedback rate, guardrail triggers, retrieval scores, and a sampled LLM-judge quality score.
 
+### Terms explained
+
+**QPS / p95 latency.** QPS = queries per second. p95 latency = 95% of requests finish faster than this; it captures the slow tail that averages hide.
+
+**Model routing.** A cheap classifier decides which model handles each request (small for easy, large for hard). Often cuts cost 50%+ with little quality loss.
+
+**Golden set.** A fixed, labelled set of test questions with correct answers or sources, used to score every change. Think of it as unit tests for an AI system.
+
+**Guardrails.** Checks before and after the model: input filters (injection, PII, off-topic), output filters (toxicity, leaked secrets, unsupported claims).
+
 <p class="nav">Next: <a href="02-prefix-caching.md">2. Prefix Caching</a> →</p>

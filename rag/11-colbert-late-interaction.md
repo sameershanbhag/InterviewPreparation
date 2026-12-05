@@ -38,4 +38,10 @@
 - **"Where would ColBERT sit in your pipeline?"** Either as the first-stage retriever instead of single-vector dense search, or as a reranker over BM25/dense candidates (cheaper than a cross-encoder, better than a bi-encoder).
 - **"What's MaxSim?"** For each query token, take the highest similarity to any document token, then sum over query tokens.
 
+### Terms explained
+
+**Residual compression (ColBERTv2).** Cluster all token vectors; store each token as "nearest centroid ID + a small, coarsely quantized difference (the residual)". Cuts storage roughly 6-10× with little quality loss.
+
+**PLAID.** A search engine for ColBERT: first find candidate documents using only the centroid IDs (cheap), then compute exact MaxSim on the few that remain.
+
 <p class="nav">← Previous: <a href="10-reranking.md">10. Reranking</a> &nbsp;|&nbsp; Next: <a href="12-prompt-assembly.md">12. Prompt Assembly (after retrieval)</a> →</p>

@@ -39,4 +39,12 @@ Concurrency needed ≈ throughput × latency. Reranker: 100 req/s × 0.15 s = 15
 - **"Bulkhead vs circuit breaker?"** Bulkhead limits *how much* of your capacity one dependency can consume; a circuit breaker stops calling a dependency that's failing. Use both.
 - **"Where else would you bulkhead in an AI system?"** Separate GPU pools for interactive vs batch inference; separate ingestion workers from query serving; per-tenant pools for big customers.
 
+### Terms explained
+
+**Connection / thread pool.** A fixed set of reusable connections or workers. If all are busy, new requests wait or are rejected. A bulkhead is simply *one pool per dependency* instead of one shared pool.
+
+**Little's Law.** Average items in a system = arrival rate × average time each spends there. Used to size pools: 100 requests/s × 0.15 s each = 15 in flight on average.
+
+**Timeout.** The maximum time you'll wait for a call. Without one, a hung dependency holds a pool slot forever.
+
 <p class="nav">← Previous: <a href="04-backpressure.md">4. Backpressure</a> &nbsp;|&nbsp; Next: <a href="06-cqrs.md">6. CQRS (Command Query Responsibility Segregation)</a> →</p>

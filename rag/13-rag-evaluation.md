@@ -59,4 +59,19 @@ Thumbs up/down rate · "no answer" rate · rephrase-within-60-seconds rate (sile
 - **"How do you evaluate without labels?"** Reference-free metrics (faithfulness, answer relevance) via LLM judges, plus online signals; then build labels from the failures.
 - **"How do you catch regressions?"** The golden set runs in CI on every change to chunking, embeddings, k, reranker, prompt or model; block the deploy if key metrics drop.
 
+### Terms explained
+
+**nDCG@k (normalised Discounted Cumulative Gain).**
+*How:* each result has a relevance grade (e.g. 0-3). Add up `grade / log2(position + 1)` so lower positions count less (DCG). Divide by the best possible DCG (the ideal ordering) to get a 0-1 score.
+*Example:* relevant results at positions 1 and 2 score close to 1.0; the same results at positions 8 and 9 score much lower.
+
+**MRR worked example.** Q1: first relevant at rank 1 → 1. Q2: rank 3 → 0.33. Q3: not found → 0. MRR = (1 + 0.33 + 0) / 3 = 0.44.
+
+**LLM-as-judge.**
+*How:* give a strong LLM the question, retrieved context, answer (and reference answer if you have one) with a rubric, and ask for a score plus reasoning.
+*Example rubric (faithfulness):* "List each claim in the answer. For each, say SUPPORTED or NOT SUPPORTED by the context. Score = supported / total."
+*Pros:* scales to thousands of examples. *Cons:* biases (length, position, self-preference) and cost; validate against human labels.
+
+**Ragas metrics in one line each.** *Faithfulness:* claims supported by context. *Answer relevancy:* the answer addresses the question. *Context precision:* retrieved chunks are relevant, and relevant ones are ranked high. *Context recall:* retrieved chunks cover everything the reference answer needs.
+
 <p class="nav">← Previous: <a href="12-prompt-assembly.md">12. Prompt Assembly (after retrieval)</a> &nbsp;|&nbsp; Next: <a href="14-design-a-production-rag.md">14. "Design a Production RAG System": The Answer</a> →</p>

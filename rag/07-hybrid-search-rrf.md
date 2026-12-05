@@ -56,4 +56,14 @@ k = 60 smooths things so the gap between rank 1 and rank 2 isn't huge; agreement
 - **"Why not just normalise and add the scores?"** BM25 scores have no fixed scale and vary per query; cosine scores cluster in a narrow band. Normalising is fragile; RRF sidesteps it.
 - **"Does hybrid ever hurt?"** On purely conversational, paraphrased queries, BM25 adds noise, but a reranker after fusion removes most of it. Measure on your golden set.
 
+### Terms explained
+
+**Min-max normalisation (for weighted fusion).** Rescale each list's scores to 0-1 per query: `(score − min) / (max − min)`. Then `final = α × dense + (1 − α) × sparse`, e.g. α = 0.6.
+*Example:* BM25 scores [18.3, 12.1, 4.0] → [1.0, 0.57, 0]. Cosine [0.82, 0.80, 0.71] → [1.0, 0.82, 0].
+*Weakness:* the top result always becomes 1.0, even if it's bad; one outlier squashes everything else.
+
+**Sparse vs dense vectors.** Dense: every one of ~1,024 numbers is filled (embeddings). Sparse: tens of thousands of dimensions (one per vocabulary word) but almost all zero (BM25, SPLADE). Vector DBs store sparse vectors as (index, value) pairs.
+
+**Query router for hybrid weight.** A simple rule or classifier inspects the query: if it contains IDs, codes or quoted phrases, give BM25 more weight; if it's a natural-language question, give dense more weight.
+
 <p class="nav">← Previous: <a href="06-bm25-keyword-search.md">6. BM25 and the Inverted Index</a> &nbsp;|&nbsp; Next: <a href="08-query-techniques.md">8. Query-side Techniques</a> →</p>

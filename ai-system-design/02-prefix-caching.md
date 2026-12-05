@@ -39,4 +39,12 @@
 - **"Prefix cache vs semantic cache?"** Prefix cache reuses computation for identical prompt *beginnings*; the answer is still generated fresh. Semantic cache returns a stored *answer* for a similar question; it's faster but can be stale or wrong for subtly different questions.
 - **"How do you design a RAG prompt for caching?"** System prompt + tool schemas + few-shot examples first, retrieved docs next, conversation, then the question. If many users query the same doc, put that doc in the cached section.
 
+### Terms explained
+
+**KV cache.** While reading a prompt, each transformer layer computes a "key" and "value" vector for every token. Later tokens attend to those. Saving them means you never recompute them for the same prefix.
+
+**PagedAttention / RadixAttention (self-hosted engines).** vLLM stores the KV cache in fixed-size blocks (pages), so identical prefix blocks can be shared across requests. SGLang keeps a tree (radix tree) of prefixes, so requests sharing any common beginning reuse it automatically.
+
+**Prefix-aware routing.** With many GPU replicas, route requests with the same system prompt to the same replica (e.g. hash the prefix), otherwise each replica holds its own cold cache.
+
 <p class="nav">← Previous: <a href="01-ai-system-design-framework.md">1. AI System Design Framework</a> &nbsp;|&nbsp; Next: <a href="03-speculative-decoding.md">3. Speculative Decoding</a> →</p>
