@@ -17,4 +17,25 @@
 > **Say it:** "If single-vector recall isn't enough and a cross-encoder is too slow, ColBERT gives token-level matching with precomputed doc vectors, at the cost of storage."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Numbers
+- Storage: one 128-dim vector per token (ColBERTv2) vs one 768-1,024-dim vector per chunk. Raw, that's ~50-100× more; residual compression brings it to a few times larger.
+- Speed: PLAID engine retrieves from millions of passages in tens of milliseconds.
+
+### When to reach for it
+| Situation | ColBERT? |
+|---|---|
+| Out-of-domain corpus where off-the-shelf embeddings do poorly | Yes, generalises well |
+| Need better first-stage recall without an expensive reranker | Yes |
+| Huge corpus, tight storage budget | Probably not |
+| Visually rich PDFs (charts, slides) | ColPali (same idea on page images) |
+
+### Interviewer follow-ups
+- **"Where would ColBERT sit in your pipeline?"** Either as the first-stage retriever instead of single-vector dense search, or as a reranker over BM25/dense candidates (cheaper than a cross-encoder, better than a bi-encoder).
+- **"What's MaxSim?"** For each query token, take the highest similarity to any document token, then sum over query tokens.
+
 <p class="nav">← Previous: <a href="10-reranking.md">10. Reranking</a> &nbsp;|&nbsp; Next: <a href="12-prompt-assembly.md">12. Prompt Assembly (after retrieval)</a> →</p>

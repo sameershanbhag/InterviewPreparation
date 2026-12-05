@@ -14,4 +14,19 @@
 | No reranker | **Biggest gap:** fuse to 30-50, cross-encoder rerank vs the original question, keep the top 5. |
 
 
+
+<!-- deep -->
+
+## Going deeper: a concrete upgrade plan
+
+1. **Measure first:** build a 50-100 question golden set with the correct chunk IDs. Record Recall@5, Recall@20 and MRR today.
+2. **Fix fusion:** switch RRF to ranks (k = 60). Re-measure.
+3. **Turn on hybrid:** add a sparse (BM25) field in Milvus and run dense + sparse per rewrite. Expect gains on IDs and codes.
+4. **Add a reranker:** fuse to 30-50 → BGE-reranker or Cohere Rerank → top 5. Expect MRR to jump.
+5. **Fix boundary misses:** heading-path headers on each chunk, plus neighbour or parent expansion for the final top 5.
+6. **Add abstention:** if the top reranker score is below a threshold, say you don't know.
+7. **Log everything:** rewrites, retrieved IDs and scores per stage, so you can see where each failure happens.
+
+**Milvus specifics:** hybrid search via `hybrid_search()` with a dense `AnnSearchRequest` and a sparse `AnnSearchRequest`, plus an `RRFRanker(k=60)` or `WeightedRanker`. Milvus 2.5+ can generate BM25 sparse vectors from raw text with a built-in function, so you don't have to compute them yourself.
+
 <p class="nav">← Previous: <a href="15-what-most-candidates-miss.md">15. What Most Candidates Miss (gaps from your chat)</a> &nbsp;|&nbsp; Next: <a href="17-pageindex-vectorless-rag.md">17. PageIndex: Vectorless, Reasoning-based RAG</a> →</p>

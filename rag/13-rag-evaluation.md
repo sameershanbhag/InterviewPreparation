@@ -18,4 +18,45 @@
 > **Say it:** "I evaluate retrieval with Recall@k and MRR and generation with faithfulness on a golden set, run on every change like CI."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Metric definitions (precise, because interviewers check)
+- **Recall@k:** fraction of questions where at least one relevant chunk is in the top k.
+- **Precision@k:** fraction of the top k that are relevant.
+- **MRR:** average of 1/rank of the first relevant result.
+- **nDCG@k:** rewards relevant results higher up, supports graded relevance.
+- **Faithfulness / groundedness:** fraction of answer claims supported by retrieved context.
+- **Answer relevance:** does the answer address the question?
+- **Answer correctness:** matches the reference answer (needs labels).
+- **Context precision/recall (Ragas):** are retrieved chunks relevant, and do they cover what the reference answer needs?
+
+### Building a golden set (step by step)
+1. Collect real questions from search logs, support tickets, or subject-matter experts (aim for 200-500).
+2. Cover the mix: simple lookups, multi-hop, comparisons, no-answer questions (to test abstention), ambiguous questions, recent-document questions.
+3. Label the relevant chunk IDs and a reference answer for each.
+4. Bootstrap with an LLM: generate questions per chunk, then have humans review and remove trivial ones.
+5. Version it; add every production failure you fix.
+
+### LLM-as-judge: how to make it trustworthy
+- Use clear rubrics (1-5 with definitions) or binary checks ("is every claim supported? yes/no").
+- **Calibrate against humans:** label ~100 examples yourself; measure judge agreement before trusting it.
+- Known biases: favours longer answers, its own model family, and the first option in pairwise comparisons. Swap order and average.
+- Use a strong model as the judge; cheaper models for high-volume online sampling.
+
+### Debugging a bad answer (the triage tree)
+1. Was the right chunk in the corpus? No → **coverage gap** (missing doc, extraction failure).
+2. Was it retrieved in the top 50? No → **retrieval** (chunking, hybrid, query rewriting).
+3. Was it in the top 5 after reranking? No → **ranking** (reranker, k).
+4. Was it in the prompt but the answer is wrong? → **generation** (prompt, model, conflicting docs).
+
+### Online metrics
+Thumbs up/down rate · "no answer" rate · rephrase-within-60-seconds rate (silent dissatisfaction) · citation click-through · escalations to humans · latency p50/p95 · cost per query · guardrail triggers.
+
+### Interviewer follow-ups
+- **"How do you evaluate without labels?"** Reference-free metrics (faithfulness, answer relevance) via LLM judges, plus online signals; then build labels from the failures.
+- **"How do you catch regressions?"** The golden set runs in CI on every change to chunking, embeddings, k, reranker, prompt or model; block the deploy if key metrics drop.
+
 <p class="nav">← Previous: <a href="12-prompt-assembly.md">12. Prompt Assembly (after retrieval)</a> &nbsp;|&nbsp; Next: <a href="14-design-a-production-rag.md">14. "Design a Production RAG System": The Answer</a> →</p>

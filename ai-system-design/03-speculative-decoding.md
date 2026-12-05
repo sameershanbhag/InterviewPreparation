@@ -17,4 +17,27 @@
 > **Say it:** "Speculative decoding cuts latency with no quality change, since the target model verifies every token."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Numbers
+- Typical speed-up: 1.5-3× on decode, depending on acceptance rate.
+- Draft length: 3-8 tokens per round; longer drafts help only if acceptance is high.
+- Draft model: often 10-50× smaller than the target, same tokenizer.
+
+### Failure modes
+| Failure | Fix |
+|---|---|
+| Low acceptance (creative, high-temperature text) | Shorter drafts, or turn it off for that traffic |
+| No gain at high batch size (GPU already compute-bound) | Enable only at low/medium load |
+| Extra GPU memory for the draft model | Use Medusa/EAGLE heads or prompt-lookup (no extra model) |
+| Tokenizer mismatch between draft and target | Use the same model family |
+
+### Interviewer follow-ups
+- **"Does it change the output?"** No. With proper rejection sampling the output distribution is exactly the target model's.
+- **"Why is it great for RAG?"** Answers often copy phrases from the retrieved context, so prompt-lookup drafts (copying n-grams from the prompt) are accepted at a high rate.
+- **"Other ways to cut decode latency?"** Smaller or quantized models, shorter outputs (ask for concise answers, set max tokens), streaming for perceived latency.
+
 <p class="nav">← Previous: <a href="02-prefix-caching.md">2. Prefix Caching</a> &nbsp;|&nbsp; Next: <a href="04-backpressure.md">4. Backpressure</a> →</p>

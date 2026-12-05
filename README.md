@@ -1,6 +1,6 @@
 # Interview Preparation
 
-System design study notes, one system at a time. Each system is its own folder and reads like a short book: start at the folder's README, then follow the chapters in order. Every chapter is one or two pages: the concept, a simple example, a diagram, and a line to say in the interview.
+System design study notes, one system at a time. Each system is its own folder and reads like a short book: start at the folder's README, then follow the chapters in order. Every chapter starts with a one-page core (the concept, a simple example, a diagram, and a line to say in the interview), then a **Going deeper** section with failure modes and fixes, interviewer follow-ups with strong answers, numbers and defaults, and production gotchas.
 
 ## Systems
 

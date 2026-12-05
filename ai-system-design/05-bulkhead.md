@@ -16,4 +16,27 @@
 > **Say it:** "Each dependency gets its own pool, timeout and circuit breaker. If the reranker degrades we skip it instead of taking chat down."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Circuit breaker (always mentioned with bulkheads)
+States: **Closed** (normal) → too many failures → **Open** (fail fast, don't call) → after a cooldown → **Half-open** (let a few test calls through) → success → Closed.
+Example: reranker failing 50% of calls over 30 s → open for 60 s → serve un-reranked results meanwhile.
+
+### Sizing a bulkhead (Little's Law)
+Concurrency needed ≈ throughput × latency. Reranker: 100 req/s × 0.15 s = 15 concurrent calls → pool of ~20. LLM: 20 req/s × 4 s = 80 concurrent → pool of ~100.
+
+### Failure modes
+| Failure | Fix |
+|---|---|
+| Pools too small, so healthy traffic is rejected | Size with Little's Law + headroom; monitor rejection rate |
+| Shared downstream behind separate pools (same DB) | Bulkhead at the real shared resource too |
+| No timeout, so a pool fills with stuck calls | Timeouts on every call, shorter than the user's patience |
+
+### Interviewer follow-ups
+- **"Bulkhead vs circuit breaker?"** Bulkhead limits *how much* of your capacity one dependency can consume; a circuit breaker stops calling a dependency that's failing. Use both.
+- **"Where else would you bulkhead in an AI system?"** Separate GPU pools for interactive vs batch inference; separate ingestion workers from query serving; per-tenant pools for big customers.
+
 <p class="nav">← Previous: <a href="04-backpressure.md">4. Backpressure</a> &nbsp;|&nbsp; Next: <a href="06-cqrs.md">6. CQRS (Command Query Responsibility Segregation)</a> →</p>

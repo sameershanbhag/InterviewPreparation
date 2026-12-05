@@ -17,4 +17,32 @@
 > **Say it:** "HNSW is a layered proximity graph; search greedily descends from sparse long-range layers to dense local ones. ef_search is the recall/latency dial."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Numbers and defaults
+| Param | Meaning | Typical |
+|---|---|---|
+| `M` | Links per node | 16-32 (higher = better recall, more RAM) |
+| `ef_construction` | Search width while building | 100-400 (higher = better graph, slower build) |
+| `ef_search` | Search width at query time | 50-200; must be ≥ k |
+| Memory | Vectors + ~`M × 2 × 4` bytes of links per node | Graph adds ~10-30% over raw vectors at M=16 |
+| Latency | Millions of vectors | ~1-10 ms per query in RAM |
+
+### Failure modes and fixes
+| Failure | Cause | Fix |
+|---|---|---|
+| Filtered queries return too few results | Filter applied after graph walk | Filtered HNSW / pre-filtering; partition by tenant |
+| Recall degrades after many deletes | Tombstoned nodes break paths | Periodic rebuild / compaction |
+| Out of memory | Graph must stay in RAM | Quantize vectors, shard, or DiskANN |
+| Slow bulk build | Inserting tens of millions of nodes one by one | Parallel build, build offline then swap |
+| Nondeterminism across rebuilds | Random layer assignment at build | Pin seed if you need reproducibility across builds |
+
+### Interviewer follow-ups
+- **"Why is HNSW search fast?"** Upper layers are sparse with long links, so a few hops reach the right region; lower layers refine. Total hops grow roughly logarithmically with N.
+- **"How do you tune it?"** Fix M (16) and ef_construction (200), then sweep ef_search and plot recall@10 vs p95 latency; pick the knee.
+- **"How do you handle multi-tenant search?"** Separate indexes or partitions per large tenant; payload-indexed filtering for small tenants; never rely on post-filtering for security.
+
 <p class="nav">← Previous: <a href="04-ivf-clustering.md">4. IVF: Clustering Index ("the Supermarket")</a> &nbsp;|&nbsp; Next: <a href="06-bm25-keyword-search.md">6. BM25 and the Inverted Index</a> →</p>

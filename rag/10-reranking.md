@@ -18,4 +18,39 @@
 > **Say it:** "Fusion widens recall; a cross-encoder reranker against the original question fixes precision. It's usually the highest-ROI addition."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Numbers and defaults
+| Setting | Typical |
+|---|---|
+| Candidates into reranker | 30-100 |
+| Kept after rerank | 3-8 |
+| Latency (GPU, batched) | 50-200 ms for 50 pairs |
+| Max input | Usually 512 tokens per (query + chunk) pair; longer chunks get truncated |
+
+### Failure modes and fixes
+| Failure | Fix |
+|---|---|
+| Long chunks truncated, so the answer at the end is never seen | Smaller chunks for reranking, or a long-context reranker; rerank child chunks and send parents |
+| Reranker becomes the latency bottleneck | Fewer candidates, a smaller model, GPU batching, cache by (query, chunk) |
+| All reranked scores are low | The right chunk wasn't retrieved. Fix recall upstream; or **abstain** ("I couldn't find this") |
+| Domain mismatch (legal/medical) | Fine-tune the reranker on domain pairs, or use an LLM reranker |
+| Duplicates fill the top 5 | Dedup or MMR (Maximal Marginal Relevance) after reranking for diversity |
+
+### Reranker scores as a signal
+Reranker scores are more meaningful than vector similarity, so you can:
+- **Threshold:** drop chunks below a score (avoid feeding junk to the LLM).
+- **Abstain:** if the top score is low, say "I don't have that information" or escalate.
+- **Adaptive k:** send 2 chunks when one is clearly best, 8 when many are relevant.
+
+### LLM as a reranker
+Ask an LLM to score or order candidates (pointwise, pairwise or listwise). Strongest quality, highest cost and latency. Good for low-QPS, high-stakes use, or to generate training labels for a cheaper cross-encoder.
+
+### Interviewer follow-ups
+- **"Rerank against the original query or the rewrite?"** The standalone rewrite if the original is a follow-up like "what about annual?"; otherwise the user's original wording. Either way, not one of the multi-query variants.
+- **"How do you show the reranker helps?"** Golden set: MRR and Recall@5 before and after. The typical result is the right chunk moving from position 4-10 up to 1-2.
+
 <p class="nav">← Previous: <a href="09-bi-encoder-vs-cross-encoder.md">9. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)</a> &nbsp;|&nbsp; Next: <a href="11-colbert-late-interaction.md">11. ColBERT: Late Interaction</a> →</p>

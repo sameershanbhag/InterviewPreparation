@@ -19,4 +19,22 @@
 | **Long context vs RAG** | Long context: simple for few docs, but costly, no ACLs, degrades with length. RAG wins at scale. |
 
 
+
+<!-- deep -->
+
+## Going deeper: more things interviewers probe
+
+| Topic | What to say |
+|---|---|
+| **Abstention design** | Threshold on reranker score; "I don't know" with a suggested contact; track the abstention rate as a metric |
+| **Conflicting documents** | Prefer the newest version, or show both with dates; fix at the source by marking superseded docs |
+| **Multimodal content** | Captions for images/charts via a vision model, or page-image retrieval (ColPali) |
+| **PII in the corpus** | Redact at ingestion if not needed; restrict via ACL if needed; never log raw PII |
+| **Evaluation drift** | Refresh the golden set quarterly from production failures |
+| **Human feedback loop** | Thumbs-down → triage queue → labelled → golden set → fix |
+| **Cost controls** | Per-tenant budgets, caching, model routing, max tokens, alerts on cost per query |
+| **Disaster recovery** | Indexes are rebuildable from the source of truth. Document the rebuild time, snapshot regularly |
+| **Agentic vs single-shot** | Default single-shot for latency; escalate to multi-step only when the router detects complex queries |
+| **Graph RAG** | Consider for relationship questions ("who reports to whom", "which services depend on X") |
+
 <p class="nav">← Previous: <a href="14-design-a-production-rag.md">14. "Design a Production RAG System": The Answer</a> &nbsp;|&nbsp; Next: <a href="16-your-pipeline-fixes.md">16. Your Pipeline: What to Fix</a> →</p>

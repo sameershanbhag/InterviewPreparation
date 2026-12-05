@@ -15,4 +15,30 @@
 > **Say it:** "Raw confidence isn't trustworthy for routing, so I'd calibrate on held-out data before setting auto-approve vs human-review thresholds."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Worked example: reading a reliability diagram
+| Confidence bucket | Predictions | Actually correct | Gap |
+|---|---|---|---|
+| 0.9-1.0 | 400 | 300 (75%) | overconfident by ~20 pts |
+| 0.7-0.9 | 300 | 230 (77%) | about right |
+| 0.5-0.7 | 300 | 160 (53%) | slightly overconfident |
+ECE is the weighted average of those gaps. Fix the top bucket with temperature scaling, then re-check.
+
+### Ways to get a usable confidence from an LLM system
+| Signal | Notes |
+|---|---|
+| Token log-probs | Good for classification-style outputs; less meaningful for long answers |
+| Self-consistency | Sample 5 answers; agreement rate ≈ confidence. Costs 5× |
+| Verifier / judge model | Separate model checks the answer against the context |
+| Retrieval signals | Low reranker scores → low confidence |
+| Verbalised ("I'm 80% sure") | Weakest; needs calibration |
+
+### Interviewer follow-ups
+- **"Your auto-approval threshold is 0.9. How did you pick it?"** From a calibrated model on held-out data, choosing the threshold that meets a target precision (e.g. 98% correct among auto-approved) at acceptable volume, then monitoring it in production.
+- **"Does calibration drift?"** Yes, with data shift and model updates. Recalibrate on fresh labelled samples.
+
 <p class="nav">← Previous: <a href="09-differential-privacy.md">9. Differential Privacy</a> &nbsp;|&nbsp; Next: <a href="11-conformal-prediction.md">11. Conformal Prediction</a> →</p>

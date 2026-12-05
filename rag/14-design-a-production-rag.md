@@ -25,4 +25,32 @@
 > **60-second version:** "Async ingestion with layout-aware parsing, metadata and ACLs, versioned embeddings into a hybrid index updated by CDC. Query path: auth and rate limits, guardrails, cache, rewrite, hybrid retrieval with permission filters, RRF, rerank, grounded cited prompt, routed model. Backpressure and fallbacks for reliability; golden-set evals and canaries for quality."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Back-of-envelope you should do out loud
+- **Corpus:** 5M pages × ~2 chunks/page = 10M chunks.
+- **Vectors:** 10M × 1,024 dims × 4 bytes ≈ 40 GB, plus HNSW ≈ 50-60 GB → 2-3 nodes or int8 quantization (~10-15 GB).
+- **Ingestion embedding cost:** 10M chunks × 500 tokens = 5B tokens, a one-off backfill, then only changed chunks.
+- **Query load:** 50 QPS peak × ~5k input tokens ≈ 250k tokens/s into the LLM at peak. This drives model choice, caching and rate limits.
+- **Monthly LLM cost:** (input tokens × input price + output tokens × output price) × queries per month. Then show how caching and routing cut it.
+
+### Hard follow-ups and strong answers
+- **"A document was deleted for legal reasons. How do you make sure it's gone?"** Delete by doc_id from vector and keyword indexes and the doc store, purge caches (semantic cache too), and verify with a search. Keep an audit log. Plan for this from day one by storing doc_id on every chunk.
+- **"Answers are stale after a policy update."** Check the CDC pipeline lag; show `updated_at` in citations; filter superseded versions; set and monitor a freshness SLA (e.g. 95% of edits searchable in 15 minutes).
+- **"Users complain answers are wrong, but evals look fine."** The golden set is stale or unrepresentative. Sample failing production queries, triage them, and add them to the golden set.
+- **"Latency is 6 s, target is 2 s."** Profile each stage. Usual wins: skip rewriting when there's no history, parallelise searches, a smaller reranker or fewer candidates, prefix caching, a smaller model for simple queries, and streaming.
+- **"How do you scale to 100 tenants?"** Namespace per large tenant, a tenant_id filter for small ones, per-tenant rate limits and bulkheads, per-tenant eval sets for big customers.
+- **"How do you stop one user seeing another department's documents?"** ACLs stored per chunk, synced from the source system, and enforced as a filter inside retrieval from the user's identity token. Test it with adversarial queries.
+- **"What would you build first in week 1?"** Ingestion for one source, hybrid retrieval + reranker, a basic grounded prompt with citations, and a 100-question golden set. Measure, then iterate.
+
+### Production gotchas
+- Embedding API rate limits during the backfill: queue + backpressure.
+- Duplicate documents across sources (same PDF in SharePoint and Drive): dedup by content hash.
+- PDF parser upgrades change chunk boundaries: version the pipeline and re-ingest deliberately.
+- Cache invalidation: a semantic cache can serve an answer built from a since-deleted doc. Key the cache by doc versions or keep the TTL short.
+- Observability: log query, rewrite, retrieved IDs with scores, prompt version, model, tokens and latency per request. You can't debug what you didn't log.
+
 <p class="nav">← Previous: <a href="13-rag-evaluation.md">13. RAG Evaluation</a> &nbsp;|&nbsp; Next: <a href="15-what-most-candidates-miss.md">15. What Most Candidates Miss (gaps from your chat)</a> →</p>

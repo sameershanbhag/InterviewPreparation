@@ -19,4 +19,30 @@
 > **Say it:** "To decide answer vs escalate, I'd use conformal prediction: single-label sets get automated, bigger sets go to a human."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Worked numbers
+Calibration set of 500 tickets. Score = 1 − p(true label). The 90th-percentile score is **q = 0.60**, meaning that in 90% of calibration cases the model gave the true label at least 0.40 probability. So for a new ticket, include every label with **p ≥ 0.40**:
+- Ticket A: billing 0.80, refund 0.15 → set = **{billing}** → automate.
+- Ticket B: billing 0.45, refund 0.42, account 0.10 → set = **{billing, refund}** → human.
+- Ticket C: nothing above 0.40 → empty set → definitely a human (the model is lost).
+
+### Where it's used with LLMs
+- Deciding when to answer vs abstain, with a guaranteed error rate on answered questions.
+- Returning a set of candidate documents with guaranteed recall.
+- Multiple-choice and classification with LLMs (use token probabilities as scores).
+
+### Failure modes
+| Failure | Fix |
+|---|---|
+| Coverage breaks in production | Distribution shift; recalibrate on recent data, monitor coverage |
+| Sets too large to be useful | Better underlying model; the set size honestly reflects uncertainty |
+| Guarantee is marginal (on average), not per group | Use group-conditional (Mondrian) conformal for important subgroups |
+
+### Interviewer follow-ups
+- **"Calibration or conformal?"** Calibration makes confidence numbers honest; conformal gives a coverage guarantee on top. Use conformal when you need a guaranteed error rate for automation decisions.
+
 <p class="nav">← Previous: <a href="10-calibration.md">10. The Calibration Problem</a> &nbsp;|&nbsp; Next: <a href="12-canary-deployments-for-prompts.md">12. Canary Deployments for Prompts</a> →</p>

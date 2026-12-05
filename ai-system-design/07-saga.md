@@ -16,4 +16,31 @@
 > **Say it:** "Agent workflows are sagas: idempotent steps, a compensation per step, a durable orchestrator, and irreversible actions last."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Orchestration vs choreography
+| | Orchestration | Choreography |
+|---|---|---|
+| Control | Central coordinator tells each service what to do | Services react to each other's events |
+| Visibility | Easy to see the state of the whole flow | Hard to trace |
+| Coupling | Coordinator knows all steps | Looser |
+| Tools | Temporal, AWS Step Functions, durable workflow engines | Kafka/event bus |
+| AI agents | ✅ Usually this (agent loop = orchestrator) | Rare |
+
+### Failure modes
+| Failure | Fix |
+|---|---|
+| Retry charges the card twice | **Idempotency keys** on every side-effecting call |
+| Compensation itself fails | Retry compensations; alert; manual queue |
+| Orchestrator crashes mid-saga | Persist state after each step (durable execution) |
+| Step can't be undone (email sent) | Put it last; or require human approval before it |
+| LLM agent hallucinates a tool call | Validate arguments against schema and policy before executing |
+
+### Interviewer follow-ups
+- **"Why not a distributed transaction (2PC)?"** External APIs (payments, airlines, email) don't support it, it holds locks across slow calls, and it's fragile. Sagas accept temporary inconsistency in exchange for availability.
+- **"How do agents fit?"** Each tool call is a saga step: validate, execute with an idempotency key, record the result, define the undo. Durable workflow engines let long agent tasks survive restarts.
+
 <p class="nav">← Previous: <a href="06-cqrs.md">6. CQRS (Command Query Responsibility Segregation)</a> &nbsp;|&nbsp; Next: <a href="08-prompt-injection.md">8. The 4 Types of Prompt Injection</a> →</p>

@@ -23,4 +23,40 @@
 > **Say it:** "I'll pin down scale, latency, risk, freshness and access control first, then split the design into an offline ingestion pipeline and an online query pipeline."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Clarifying questions, with why each one matters
+| Question | If the answer is... | Design changes to... |
+|---|---|---|
+| How costly is a wrong answer? | High (medical, legal, finance) | Strict grounding, citations, human review, abstention |
+| QPS and latency target? | 1,000 QPS, < 1 s | Caching, smaller models, streaming, no multi-step agents |
+| How fresh must data be? | Minutes | Streaming ingestion (CDC), not nightly batch |
+| Who can see what? | Per-team permissions | ACL-filtered retrieval, per-tenant isolation |
+| Is there labelled data? | Yes, lots | Fine-tuning or trained classifiers become viable |
+| Budget? | Tight | Model routing, caching, open-weight models |
+| Actions or just answers? | Takes actions (refunds, emails) | Tool permissions, sagas, human approval |
+
+### Common traps in AI design interviews
+- Jumping to "use GPT + Pinecone" without requirements.
+- No evaluation plan (the most common reason candidates get marked down).
+- Ignoring cost: an LLM call per request at 1,000 QPS is a real bill. Estimate it.
+- Treating the LLM as reliable: no timeouts, fallbacks or guardrails.
+- Forgetting data: where it comes from, how it's cleaned, who's allowed to see it.
+- Over-engineering with agents when a single retrieval + generation call works.
+
+### Build vs buy (you'll be asked)
+| Component | Default | Build when |
+|---|---|---|
+| LLM | API (fast to start) | Data can't leave, huge volume, need custom latency/cost → self-host open weights |
+| Embeddings | API or open model | Domain needs fine-tuning |
+| Vector DB | Managed or pgvector | Extreme scale or special constraints |
+| Evals | Open tools (Ragas, DeepEval) + your golden set | Always own the golden set |
+
+### Interviewer follow-ups
+- **"How would you make this 10× cheaper?"** Cache (prefix + semantic), route easy queries to small models, cut tokens (fewer, better chunks; shorter prompts), batch offline work, consider self-hosting at high steady volume.
+- **"What would you monitor on day 1?"** Latency p50/p95, error rate, cost per request, user feedback rate, guardrail triggers, retrieval scores, and a sampled LLM-judge quality score.
+
 <p class="nav">Next: <a href="02-prefix-caching.md">2. Prefix Caching</a> →</p>

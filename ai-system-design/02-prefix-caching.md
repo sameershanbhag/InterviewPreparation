@@ -17,4 +17,26 @@
 > **Say it:** "I order prompts static-to-dynamic so the system prompt and tool definitions hit the prefix cache. Lower latency and cost for free."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Numbers
+- Provider prompt caching typically discounts cached input tokens heavily (often around 90% off) and cuts time-to-first-token substantially on long prefixes. Cache writes may cost a little extra. Check current pricing.
+- Cache lifetime is minutes (some providers offer longer TTLs), so it pays off with steady traffic.
+- Minimum cacheable prefix length applies (often ~1k tokens).
+
+### Failure modes
+| Failure | Cause | Fix |
+|---|---|---|
+| Hit rate near zero | Timestamp, user name or request ID at the top of the prompt | Move all dynamic content to the end |
+| Hit rate drops after a deploy | Prompt text or tool order changed | Expected; keep the static prefix stable, version it |
+| Cache misses across servers (self-hosted) | Requests with the same prefix land on different GPUs | **Prefix-aware routing**: send same-prefix requests to the same replica |
+| Memory pressure (self-hosted) | KV cache for many prefixes fills GPU memory | Eviction policy (LRU), limit cached prefixes |
+
+### Interviewer follow-ups
+- **"Prefix cache vs semantic cache?"** Prefix cache reuses computation for identical prompt *beginnings*; the answer is still generated fresh. Semantic cache returns a stored *answer* for a similar question; it's faster but can be stale or wrong for subtly different questions.
+- **"How do you design a RAG prompt for caching?"** System prompt + tool schemas + few-shot examples first, retrieved docs next, conversation, then the question. If many users query the same doc, put that doc in the cached section.
+
 <p class="nav">← Previous: <a href="01-ai-system-design-framework.md">1. AI System Design Framework</a> &nbsp;|&nbsp; Next: <a href="03-speculative-decoding.md">3. Speculative Decoding</a> →</p>

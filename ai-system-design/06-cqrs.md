@@ -16,4 +16,28 @@
 > **Say it:** "The doc store is the source of truth; changes flow via CDC into the vector and keyword indexes, which are read models I can rebuild anytime."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Event flow in a RAG system
+1. Document updated in the source (CMS, SharePoint, DB).
+2. Change event via CDC (Debezium), webhook, or polling diff.
+3. Queue (Kafka/SQS) → ingestion workers: parse, chunk, embed.
+4. Upsert new chunks, delete old chunks for that doc_id/version.
+5. Invalidate caches that used the old version.
+
+### Failure modes
+| Failure | Fix |
+|---|---|
+| Duplicate events, so chunks are indexed twice | Idempotent upserts keyed by (doc_id, chunk_hash) |
+| Out-of-order events (v3 processed before v2) | Version numbers; ignore older versions |
+| Read model drifts from source | Nightly reconciliation job compares source vs index |
+| Lag grows during bulk updates | Autoscale workers; monitor queue lag as a freshness SLO |
+
+### Interviewer follow-ups
+- **"Isn't this overkill?"** For a small static corpus, yes: a nightly rebuild is fine. It pays off when the source changes constantly, reads vastly outnumber writes, or you need to rebuild indexes without downtime.
+- **"What's event sourcing and how is it different?"** Event sourcing stores every change as an event and derives state from the log; CQRS just separates read and write models. They're often combined but independent.
+
 <p class="nav">← Previous: <a href="05-bulkhead.md">5. Bulkhead Pattern</a> &nbsp;|&nbsp; Next: <a href="07-saga.md">7. Saga Pattern</a> →</p>

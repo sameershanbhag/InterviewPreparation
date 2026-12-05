@@ -17,4 +17,31 @@
 > **Say it:** "Every prompt, model or retrieval change goes through offline evals, then a canary with auto-rollback on quality and cost."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Rollout ladder with gates
+| Stage | Traffic | Gate to pass |
+|---|---|---|
+| Offline eval | 0% | Golden set metrics ≥ baseline; no safety regressions |
+| Shadow | 0% shown (both run) | LLM-judge preference ≥ 50% vs old; latency and cost OK |
+| Canary | 1-5% | Thumbs-down, escalations, errors not worse (statistically) |
+| Ramp | 25% → 50% | Same metrics, more traffic for significance |
+| Full | 100% | Keep old version ready for instant rollback |
+
+### Failure modes
+| Failure | Fix |
+|---|---|
+| Not enough traffic to see a difference | Longer canary, bigger slice, or rely more on offline/shadow evals |
+| Users flip between versions mid-conversation | Sticky assignment by user or session ID |
+| Prompt change silently raises cost | Track tokens per request as a gate |
+| Model provider silently updates the model | Pin model versions; re-run evals when versions change |
+| Rollback impossible (prompt not versioned) | Prompt registry; every request logs prompt ID + model ID |
+
+### Interviewer follow-ups
+- **"Canary vs A/B test?"** A canary is about safety (catch regressions early with a small blast radius); an A/B test is about measuring which variant is better with statistical power. You often canary first, then A/B.
+- **"What do you log to make rollbacks and debugging possible?"** Prompt version, model version, retrieval config version, request/response, tokens, latency, and user feedback, all tied to a request ID.
+
 <p class="nav">← Previous: <a href="11-conformal-prediction.md">11. Conformal Prediction</a></p>

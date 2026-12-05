@@ -1,6 +1,6 @@
 # AI System Design: Patterns for Production
 
-Read in order: each chapter builds on the one before it. Each chapter is one or two pages.
+Read in order: each chapter builds on the one before it. Each chapter starts with a one-page core (concept, example, diagram, interview line), then a **Going deeper** section: failure modes and fixes, interviewer follow-ups with strong answers, numbers and defaults, and production gotchas.
 
 ## Part 1: The Framework <small>· How to structure any AI design answer</small>
 

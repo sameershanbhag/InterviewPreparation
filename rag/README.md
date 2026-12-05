@@ -1,6 +1,6 @@
 # RAG: From Basics to Production
 
-Read in order: each chapter builds on the one before it. Each chapter is one or two pages.
+Read in order: each chapter builds on the one before it. Each chapter starts with a one-page core (concept, example, diagram, interview line), then a **Going deeper** section: failure modes and fixes, interviewer follow-ups with strong answers, numbers and defaults, and production gotchas.
 
 ## Part 1: Foundations <small>· What RAG is and how documents get prepared</small>
 

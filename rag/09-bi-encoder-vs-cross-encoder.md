@@ -18,4 +18,24 @@
 > **Say it:** "Embeddings are computed in isolation, so I retrieve wide with bi-encoder plus BM25 for recall, then rerank the top 50 with a cross-encoder for precision."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Why the gap exists (one level deeper)
+A bi-encoder must squeeze a whole passage into one vector *before* it knows the question, so it can only keep a general summary. A cross-encoder runs full attention across question and passage tokens together, so "after" in the question can attend directly to "within" in the passage. Same reason a human skimming titles beats nobody, but reading the paragraph with the question in mind beats skimming.
+
+### Numbers
+| | Bi-encoder | Cross-encoder |
+|---|---|---|
+| Per query cost | 1 encoder pass + ANN search | 1 pass **per candidate** |
+| 50 candidates | ~10-50 ms total | ~50-200 ms on GPU (batched), seconds on CPU |
+| Scales to | Billions | Hundreds per query |
+
+### Interviewer follow-ups
+- **"Can you skip the bi-encoder and only cross-encode?"** Only for tiny corpora. At 1M chunks it's 1M forward passes per query.
+- **"Can you make the bi-encoder better instead?"** Fine-tune it on your query-passage pairs, use a bigger model, or use ColBERT (next chapter). The reranker is usually the bigger win per engineering hour.
+- **"How do you train a cross-encoder?"** Pairs labelled relevant/not (from click logs, human labels or LLM judgments), including **hard negatives**: passages that look relevant but aren't.
+
 <p class="nav">← Previous: <a href="08-query-techniques.md">8. Query-side Techniques</a> &nbsp;|&nbsp; Next: <a href="10-reranking.md">10. Reranking</a> →</p>

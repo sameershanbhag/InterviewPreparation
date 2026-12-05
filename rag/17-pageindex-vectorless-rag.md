@@ -25,4 +25,24 @@
 > **Say it:** "Hybrid search to pick candidate documents, then PageIndex-style tree reasoning inside long structured ones. Traceable, page-cited retrieval at higher per-query cost. I'd benchmark both on our golden set."
 
 
+
+<!-- deep -->
+
+## Going deeper
+
+### Interviewer follow-ups
+- **"Isn't this just agentic RAG?"** It's a structured form of it: the agent navigates a precomputed table-of-contents tree with summaries instead of issuing free-form searches. The structure makes it cheaper and more reliable than open-ended search on long documents.
+- **"How does it handle a corpus of 50,000 documents?"** It doesn't navigate 50k trees. Use metadata filters or hybrid search over document-level summaries to pick a few candidate documents, then tree-navigate inside those.
+- **"What's the latency?"** Several sequential LLM calls (pick branch, drill down, read pages, answer), so typically seconds. Fine for analyst workflows, too slow for high-QPS chat.
+- **"How would you decide between PageIndex and vector RAG?"** Run both on the golden set for your document types. Long structured documents with cross-references favour tree navigation; many short documents favour vector/hybrid search.
+- **"How does it solve the chunk boundary problem?"** It retrieves whole sections or pages by structure, not fixed-size chunks, so related content (eligibility + deadlines) stays together, and the model can read the next section if needed.
+
+### Comparable approaches
+| Approach | Structure | Retrieval |
+|---|---|---|
+| PageIndex | Document's own ToC tree + summaries | LLM navigates top-down |
+| RAPTOR | Tree built by clustering and summarising chunks | Search across tree levels by embedding |
+| GraphRAG | Entity-relationship graph + community summaries | Graph traversal / global summaries |
+| Long context | None | Put the whole doc in the prompt |
+
 <p class="nav">← Previous: <a href="16-your-pipeline-fixes.md">16. Your Pipeline: What to Fix</a></p>
