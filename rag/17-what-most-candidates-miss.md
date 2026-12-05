@@ -1,6 +1,6 @@
-# 15. What Most Candidates Miss (gaps from your chat)
+# 17. What Most Candidates Miss (gaps from your chat)
 
-<p class="crumb">RAG: From Basics to Production · Part 6: Production and the Interview · Chapter 15 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 7: Production and the Interview · Chapter 17 of 19 · <a href="README.md">Index</a></p>
 
 | Gap | One-line answer |
 |---|---|
@@ -37,4 +37,4 @@
 | **Agentic vs single-shot** | Default single-shot for latency; escalate to multi-step only when the router detects complex queries |
 | **Graph RAG** | Consider for relationship questions ("who reports to whom", "which services depend on X") |
 
-<p class="nav">← Previous: <a href="14-design-a-production-rag.md">14. "Design a Production RAG System": The Answer</a> &nbsp;|&nbsp; Next: <a href="16-your-pipeline-fixes.md">16. Your Pipeline: What to Fix</a> →</p>
+<p class="nav">← Previous: <a href="16-design-a-production-rag.md">16. "Design a Production RAG System": The Answer</a> &nbsp;|&nbsp; Next: <a href="18-your-pipeline-fixes.md">18. Your Pipeline: What to Fix</a> →</p>

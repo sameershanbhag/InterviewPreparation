@@ -1,6 +1,6 @@
-# 14. "Design a Production RAG System": The Answer
+# 16. "Design a Production RAG System": The Answer
 
-<p class="crumb">RAG: From Basics to Production · Part 6: Production and the Interview · Chapter 14 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 7: Production and the Interview · Chapter 16 of 19 · <a href="README.md">Index</a></p>
 
 ![](diagrams/prod_rag.png)
 
@@ -63,4 +63,4 @@
 
 **Model routing.** A small classifier (or a cheap LLM) labels each query easy/hard. Easy → small fast model; hard → large model. *Example:* "What's the office address?" → small model; "Compare these two contracts' liability clauses" → large model.
 
-<p class="nav">← Previous: <a href="13-rag-evaluation.md">13. RAG Evaluation</a> &nbsp;|&nbsp; Next: <a href="15-what-most-candidates-miss.md">15. What Most Candidates Miss (gaps from your chat)</a> →</p>
+<p class="nav">← Previous: <a href="15-rag-evaluation.md">15. RAG Evaluation</a> &nbsp;|&nbsp; Next: <a href="17-what-most-candidates-miss.md">17. What Most Candidates Miss (gaps from your chat)</a> →</p>

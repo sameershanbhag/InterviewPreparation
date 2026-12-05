@@ -1,6 +1,6 @@
-# 13. RAG Evaluation
+# 15. RAG Evaluation
 
-<p class="crumb">RAG: From Basics to Production · Part 5: Measuring Quality · Chapter 13 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 6: Measuring Quality · Chapter 15 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** Measure **retrieval** and **generation** separately. If the right chunk isn't retrieved, no prompt fix helps.
 
@@ -74,4 +74,4 @@ Thumbs up/down rate · "no answer" rate · rephrase-within-60-seconds rate (sile
 
 **Ragas metrics in one line each.** *Faithfulness:* claims supported by context. *Answer relevancy:* the answer addresses the question. *Context precision:* retrieved chunks are relevant, and relevant ones are ranked high. *Context recall:* retrieved chunks cover everything the reference answer needs.
 
-<p class="nav">← Previous: <a href="12-prompt-assembly.md">12. Prompt Assembly (after retrieval)</a> &nbsp;|&nbsp; Next: <a href="14-design-a-production-rag.md">14. "Design a Production RAG System": The Answer</a> →</p>
+<p class="nav">← Previous: <a href="14-prompt-assembly.md">14. Prompt Assembly (after retrieval)</a> &nbsp;|&nbsp; Next: <a href="16-design-a-production-rag.md">16. "Design a Production RAG System": The Answer</a> →</p>

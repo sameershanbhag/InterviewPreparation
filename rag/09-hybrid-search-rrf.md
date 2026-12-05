@@ -1,6 +1,6 @@
-# 7. Hybrid Search + Reciprocal Rank Fusion
+# 9. Hybrid Search + Reciprocal Rank Fusion
 
-<p class="crumb">RAG: From Basics to Production · Part 2: Finding the Right Chunks · Chapter 7 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 3: Finding the Right Chunks · Chapter 9 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** Run **BM25 and vector search separately**, then **merge the two ranked lists**. They don't blend inside one index.
 
@@ -66,4 +66,4 @@ k = 60 smooths things so the gap between rank 1 and rank 2 isn't huge; agreement
 
 **Query router for hybrid weight.** A simple rule or classifier inspects the query: if it contains IDs, codes or quoted phrases, give BM25 more weight; if it's a natural-language question, give dense more weight.
 
-<p class="nav">← Previous: <a href="06-bm25-keyword-search.md">6. BM25 and the Inverted Index</a> &nbsp;|&nbsp; Next: <a href="08-query-techniques.md">8. Query-side Techniques</a> →</p>
+<p class="nav">← Previous: <a href="08-bm25-keyword-search.md">8. BM25 and the Inverted Index</a> &nbsp;|&nbsp; Next: <a href="10-query-techniques.md">10. Query-side Techniques</a> →</p>

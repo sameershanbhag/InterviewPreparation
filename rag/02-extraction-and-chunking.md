@@ -1,6 +1,6 @@
 # 2. Extraction and Chunking
 
-<p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 2 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 2 of 19 · <a href="README.md">Index</a></p>
 
 **Extraction concept.** Turn sources into clean text. Its quality caps everything after it.
 **Example.** A PDF table extracted naively becomes word soup (`Item Qty Price Widget 2 10.00`). A layout-aware parser keeps it as a markdown table.
@@ -238,6 +238,8 @@ Question: *"How do I apply for parental leave and by when?"* Chunk 1 wins on "pa
 
 ### Extraction terms explained
 
+*Tables, spreadsheets, charts, slides and scans get their own full treatment in chapters 4 and 5.*
+
 **Layout-aware parser (Unstructured, Docling, LlamaParse, Azure Document Intelligence).**
 *How:* instead of reading the PDF's raw text stream, it detects page elements (title, paragraph, table, list, header/footer, figure) using layout models, then outputs them in reading order with their type.
 *Example:* a two-column page with a pricing table → output: `Title: Pricing`, `Paragraph: ...`, `Table: | Plan | Price | ...` in the right order, footer removed.
@@ -252,7 +254,7 @@ Question: *"How do I apply for parental leave and by when?"* Chunk 1 wins on "pa
 *Example:* a bar chart becomes "Revenue grew from $2.1B (2024) to $2.6B (2025), driven by Cloud."
 
 **ColPali (retrieve page images directly).**
-*How:* skip text extraction; embed each page *image* into many small patch vectors and match query tokens against them (late interaction, see chapter 11). The LLM then reads the retrieved page image.
+*How:* skip text extraction; embed each page *image* into many small patch vectors and match query tokens against them (late interaction, see chapters 5 and 13). The LLM then reads the retrieved page image.
 *Pros:* handles charts, slides, scans. *Cons:* bigger index; needs a vision-capable LLM.
 
 **Dedup with hashing / MinHash.**

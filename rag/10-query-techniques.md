@@ -1,6 +1,6 @@
-# 8. Query-side Techniques
+# 10. Query-side Techniques
 
-<p class="crumb">RAG: From Basics to Production · Part 3: Making Retrieval Smarter · Chapter 8 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 4: Making Retrieval Smarter · Chapter 10 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** Improve the *question* before retrieving.
 
@@ -96,4 +96,4 @@ Before retrieving, classify the query:
 #### Step-back prompting (bonus)
 Ask a more general version of the question first. "Why did my Pro-plan job fail with error 5041 on Tuesday?" → step back: "What does error 5041 mean?" Retrieve for both.
 
-<p class="nav">← Previous: <a href="07-hybrid-search-rrf.md">7. Hybrid Search + Reciprocal Rank Fusion</a> &nbsp;|&nbsp; Next: <a href="09-bi-encoder-vs-cross-encoder.md">9. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)</a> →</p>
+<p class="nav">← Previous: <a href="09-hybrid-search-rrf.md">9. Hybrid Search + Reciprocal Rank Fusion</a> &nbsp;|&nbsp; Next: <a href="11-bi-encoder-vs-cross-encoder.md">11. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)</a> →</p>

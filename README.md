@@ -6,7 +6,7 @@ System design study notes, one system at a time. Each system is its own folder a
 
 | # | System | Chapters | Start here |
 |---|---|---|---|
-| 1 | **RAG: From Basics to Production** | 17 | [rag/](rag/README.md) |
+| 1 | **RAG: From Basics to Production** | 19 | [rag/](rag/README.md) |
 | 2 | **AI System Design: Patterns for Production** | 12 | [ai-system-design/](ai-system-design/README.md) |
 
 **Night before the interview:** [cheat-sheet.md](cheat-sheet.md)

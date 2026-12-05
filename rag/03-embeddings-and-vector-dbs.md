@@ -1,6 +1,6 @@
 # 3. Embeddings and Vector Databases
 
-<p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 3 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 3 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** An embedding model turns text into a vector so that **similar meaning ends up nearby**.
 
@@ -96,4 +96,4 @@ Contrastive learning: the model sees pairs that should match (question, its answ
 
 **Blue/green index.** Keep the live index ("blue") serving traffic while building a new one ("green") with the new model. Test green, then switch an alias so queries go to green. Roll back by switching the alias back.
 
-<p class="nav">← Previous: <a href="02-extraction-and-chunking.md">2. Extraction and Chunking</a> &nbsp;|&nbsp; Next: <a href="04-ivf-clustering.md">4. IVF: Clustering Index ("the Supermarket")</a> →</p>
+<p class="nav">← Previous: <a href="02-extraction-and-chunking.md">2. Extraction and Chunking</a> &nbsp;|&nbsp; Next: <a href="04-tables-and-spreadsheets.md">4. Tables and Spreadsheets in RAG</a> →</p>

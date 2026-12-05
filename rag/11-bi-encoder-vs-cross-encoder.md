@@ -1,6 +1,6 @@
-# 9. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)
+# 11. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)
 
-<p class="crumb">RAG: From Basics to Production · Part 3: Making Retrieval Smarter · Chapter 9 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 4: Making Retrieval Smarter · Chapter 11 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** Vector search uses a **bi-encoder**: query and document become vectors *separately*, so they never "see" each other. Results feel close but not right. A **cross-encoder** reads query and document *together* and judges real relevance, but is too slow to run on everything.
 
@@ -44,4 +44,4 @@ A bi-encoder must squeeze a whole passage into one vector *before* it knows the 
 
 **Full attention (why the cross-encoder sees more).** In a transformer, every token can look at every other token. When question and passage are fed in together, the word "after" in the question can directly compare itself with "within" in the passage. A bi-encoder never has both in the same input.
 
-<p class="nav">← Previous: <a href="08-query-techniques.md">8. Query-side Techniques</a> &nbsp;|&nbsp; Next: <a href="10-reranking.md">10. Reranking</a> →</p>
+<p class="nav">← Previous: <a href="10-query-techniques.md">10. Query-side Techniques</a> &nbsp;|&nbsp; Next: <a href="12-reranking.md">12. Reranking</a> →</p>

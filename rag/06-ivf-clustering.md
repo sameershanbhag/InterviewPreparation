@@ -1,6 +1,6 @@
-# 4. IVF: Clustering Index ("the Supermarket")
+# 6. IVF: Clustering Index ("the Supermarket")
 
-<p class="crumb">RAG: From Basics to Production · Part 2: Finding the Right Chunks · Chapter 4 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 3: Finding the Right Chunks · Chapter 6 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** Group all vectors into clusters, each with a **centroid** (the "aisle sign"). At query time, compare with the centroids only, open the closest few clusters, and search inside them.
 
@@ -58,4 +58,4 @@
 
 **DiskANN.** A graph index (like HNSW) designed so most data lives on SSD, with only a compressed copy in RAM. Lets one machine search billions of vectors at much lower RAM cost, with slightly higher latency.
 
-<p class="nav">← Previous: <a href="03-embeddings-and-vector-dbs.md">3. Embeddings and Vector Databases</a> &nbsp;|&nbsp; Next: <a href="05-hnsw-graph-index.md">5. HNSW: Graph Index ("Flight → Train → Taxi")</a> →</p>
+<p class="nav">← Previous: <a href="05-charts-images-slides-scans.md">5. Charts, Images, Slides and Scans (Multimodal RAG)</a> &nbsp;|&nbsp; Next: <a href="07-hnsw-graph-index.md">7. HNSW: Graph Index ("Flight → Train → Taxi")</a> →</p>

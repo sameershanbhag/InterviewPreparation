@@ -1,6 +1,6 @@
-# 11. ColBERT: Late Interaction
+# 13. ColBERT: Late Interaction
 
-<p class="crumb">RAG: From Basics to Production · Part 3: Making Retrieval Smarter · Chapter 11 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 4: Making Retrieval Smarter · Chapter 13 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** Keep **one vector per token** instead of one per document. Each query token finds its best-matching document token (MaxSim), and the scores are summed. It sits between a bi-encoder and a cross-encoder.
 
@@ -44,4 +44,4 @@
 
 **PLAID.** A search engine for ColBERT: first find candidate documents using only the centroid IDs (cheap), then compute exact MaxSim on the few that remain.
 
-<p class="nav">← Previous: <a href="10-reranking.md">10. Reranking</a> &nbsp;|&nbsp; Next: <a href="12-prompt-assembly.md">12. Prompt Assembly (after retrieval)</a> →</p>
+<p class="nav">← Previous: <a href="12-reranking.md">12. Reranking</a> &nbsp;|&nbsp; Next: <a href="14-prompt-assembly.md">14. Prompt Assembly (after retrieval)</a> →</p>

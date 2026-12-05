@@ -1,6 +1,6 @@
-# 6. BM25 and the Inverted Index
+# 8. BM25 and the Inverted Index
 
-<p class="crumb">RAG: From Basics to Production · Part 2: Finding the Right Chunks · Chapter 6 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 3: Finding the Right Chunks · Chapter 8 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** BM25 is a **scoring formula** for keyword matching. The **inverted index** is the structure it runs on: like a textbook's back index, word → list of chunks.
 
@@ -59,4 +59,4 @@ For each query term: `IDF(term) × (tf × (k1 + 1)) / (tf + k1 × (1 − b + b �
 *Example:* a chunk saying "notebook battery drains fast" gets weights for `notebook`, `battery`, `drain`, and also `laptop` and `power`. Now a query for "laptop battery" matches.
 *Pros:* keyword-style precision plus some semantics. *Cons:* needs a model at ingestion and query time; bigger index than BM25.
 
-<p class="nav">← Previous: <a href="05-hnsw-graph-index.md">5. HNSW: Graph Index ("Flight → Train → Taxi")</a> &nbsp;|&nbsp; Next: <a href="07-hybrid-search-rrf.md">7. Hybrid Search + Reciprocal Rank Fusion</a> →</p>
+<p class="nav">← Previous: <a href="07-hnsw-graph-index.md">7. HNSW: Graph Index ("Flight → Train → Taxi")</a> &nbsp;|&nbsp; Next: <a href="09-hybrid-search-rrf.md">9. Hybrid Search + Reciprocal Rank Fusion</a> →</p>

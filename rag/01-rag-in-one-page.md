@@ -1,6 +1,6 @@
 # 1. RAG in One Page
 
-<p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 1 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 1 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** A model only knows its weights plus its prompt. Instead of retraining when documents change, **retrieve** the relevant pieces at question time and **paste them into the prompt**.
 
@@ -36,13 +36,14 @@
 
 | Stage | Typical failure | Example | Chapter |
 |---|---|---|---|
-| Extraction | Table becomes word soup; scanned page has no text | Price list unreadable | 2 |
+| Extraction | Table becomes word soup; scanned page has no text | Price list unreadable | 2, 4-5 |
+| Visuals | Chart, slide or scan has no extractable text | "Pipeline by stage" chart is invisible to search | 5 |
 | Chunking | Answer split across chunks; chunk loses context | "Deadline: March 3" sits in the chunk after the matching one | 2 |
-| Embedding | Exact codes and names missed | "Error 5041" not found | 3, 6 |
-| Retrieval | Right doc not in top-k | Recall@10 = 0.6 | 4-7 |
-| Ranking | Right chunk retrieved but at #9 | LLM never sees it | 9-10 |
-| Generation | Model ignores context or invents | Answers from training data | 12 |
-| Freshness / ACL | Stale or forbidden content | Shows last year's policy, or HR files to an intern | 14-15 |
+| Embedding | Exact codes and names missed | "Error 5041" not found | 3, 8 |
+| Retrieval | Right doc not in top-k | Recall@10 = 0.6 | 6-9 |
+| Ranking | Right chunk retrieved but at #9 | LLM never sees it | 11-12 |
+| Generation | Model ignores context or invents | Answers from training data | 14 |
+| Freshness / ACL | Stale or forbidden content | Shows last year's policy, or HR files to an intern | 16-17 |
 
 **Debug rule of thumb:** first check whether the right chunk was retrieved at all. If not, it's a retrieval problem, and prompt tweaks won't fix it.
 

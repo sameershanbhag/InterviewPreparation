@@ -1,6 +1,6 @@
-# 10. Reranking
+# 12. Reranking
 
-<p class="crumb">RAG: From Basics to Production · Part 3: Making Retrieval Smarter · Chapter 10 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 4: Making Retrieval Smarter · Chapter 12 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** After fusion, a **cross-encoder** reads (original question, chunk) *together* and re-scores. Retrieve ~50, rerank, keep the top ~5.
 
@@ -67,4 +67,4 @@ Ask an LLM to score or order candidates (pointwise, pairwise or listwise). Stron
 
 **Score threshold.** A cutoff (e.g. reranker score < 0.3) below which chunks are dropped. Tune it on the golden set: too high and you drop answers, too low and junk gets through.
 
-<p class="nav">← Previous: <a href="09-bi-encoder-vs-cross-encoder.md">9. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)</a> &nbsp;|&nbsp; Next: <a href="11-colbert-late-interaction.md">11. ColBERT: Late Interaction</a> →</p>
+<p class="nav">← Previous: <a href="11-bi-encoder-vs-cross-encoder.md">11. Bi-encoder vs Cross-encoder (the Retrieval Accuracy Gap)</a> &nbsp;|&nbsp; Next: <a href="13-colbert-late-interaction.md">13. ColBERT: Late Interaction</a> →</p>

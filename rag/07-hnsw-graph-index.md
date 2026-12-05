@@ -1,6 +1,6 @@
-# 5. HNSW: Graph Index ("Flight → Train → Taxi")
+# 7. HNSW: Graph Index ("Flight → Train → Taxi")
 
-<p class="crumb">RAG: From Basics to Production · Part 2: Finding the Right Chunks · Chapter 5 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 3: Finding the Right Chunks · Chapter 7 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** Every chunk is a node linked to its nearest neighbours. Search = **greedy walk**: step to whichever neighbour is closer to the query, and stop when none is. Higher layers are sparse with long links, so you take big strides first.
 
@@ -55,4 +55,4 @@
 
 **Recall@10 (for ANN).** Of the true 10 nearest neighbours (found by brute force), how many did the index return? 9 of 10 = 0.9.
 
-<p class="nav">← Previous: <a href="04-ivf-clustering.md">4. IVF: Clustering Index ("the Supermarket")</a> &nbsp;|&nbsp; Next: <a href="06-bm25-keyword-search.md">6. BM25 and the Inverted Index</a> →</p>
+<p class="nav">← Previous: <a href="06-ivf-clustering.md">6. IVF: Clustering Index ("the Supermarket")</a> &nbsp;|&nbsp; Next: <a href="08-bm25-keyword-search.md">8. BM25 and the Inverted Index</a> →</p>

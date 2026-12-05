@@ -23,6 +23,8 @@
 | Rerank | Fusion = recall; reranker = precision |
 | Prompt | Labels, "only from context", best at edges, citations; 4-8 chunks |
 | Eval | Recall@k, MRR; faithfulness, relevance; golden set |
+| Tables | Keep whole as markdown; embed a summary, return the raw table; rows as sentences for lookups; SQL for math |
+| Charts, slides, scans | VLM captions; one chunk per slide + notes; multimodal embeddings; ColPali page images; vision LLM answers |
 | PageIndex | ToC tree + LLM navigation, page-cited; for long structured docs |
 
 **Production RAG must-mentions:** ACLs in retrieval · tenants · incremental index · embedding versions · router · latency budget · cost · caching · fallbacks · injection via docs · golden set · canary.

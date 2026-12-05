@@ -1,6 +1,6 @@
-# 16. Your Pipeline: What to Fix
+# 18. Your Pipeline: What to Fix
 
-<p class="crumb">RAG: From Basics to Production · Part 6: Production and the Interview · Chapter 16 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 7: Production and the Interview · Chapter 18 of 19 · <a href="README.md">Index</a></p>
 
 **What you have (Milvus):** the LLM rewrites each question into 2-3 standalone versions → search each → your own RRF → send to the LLM.
 
@@ -29,4 +29,4 @@
 
 **Milvus specifics:** hybrid search via `hybrid_search()` with a dense `AnnSearchRequest` and a sparse `AnnSearchRequest`, plus an `RRFRanker(k=60)` or `WeightedRanker`. Milvus 2.5+ can generate BM25 sparse vectors from raw text with a built-in function, so you don't have to compute them yourself.
 
-<p class="nav">← Previous: <a href="15-what-most-candidates-miss.md">15. What Most Candidates Miss (gaps from your chat)</a> &nbsp;|&nbsp; Next: <a href="17-pageindex-vectorless-rag.md">17. PageIndex: Vectorless, Reasoning-based RAG</a> →</p>
+<p class="nav">← Previous: <a href="17-what-most-candidates-miss.md">17. What Most Candidates Miss (gaps from your chat)</a> &nbsp;|&nbsp; Next: <a href="19-pageindex-vectorless-rag.md">19. PageIndex: Vectorless, Reasoning-based RAG</a> →</p>

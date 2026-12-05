@@ -1,6 +1,6 @@
-# 17. PageIndex: Vectorless, Reasoning-based RAG
+# 19. PageIndex: Vectorless, Reasoning-based RAG
 
-<p class="crumb">RAG: From Basics to Production · Part 7: Beyond Vectors · Chapter 17 of 17 · <a href="README.md">Index</a></p>
+<p class="crumb">RAG: From Basics to Production · Part 8: Beyond Vectors · Chapter 19 of 19 · <a href="README.md">Index</a></p>
 
 **Concept.** Instead of chunk → embed → top-k by similarity, PageIndex (by VectifyAI) builds a **table-of-contents tree** of each document and lets an **LLM reason its way down the tree** to the right pages. No vectors, no chunking. Its motto: *similarity ≠ relevance.*
 
@@ -55,4 +55,4 @@
 *How:* (1) an LLM extracts entities (people, teams, products) and relationships from every chunk, (2) builds a knowledge graph, (3) groups the graph into communities and summarises each. Queries either traverse the graph ("who owns service X and what depends on it?") or use community summaries for global questions.
 *Pros:* relationship and "big picture" questions. *Cons:* expensive indexing; extraction errors propagate.
 
-<p class="nav">← Previous: <a href="16-your-pipeline-fixes.md">16. Your Pipeline: What to Fix</a></p>
+<p class="nav">← Previous: <a href="18-your-pipeline-fixes.md">18. Your Pipeline: What to Fix</a></p>
