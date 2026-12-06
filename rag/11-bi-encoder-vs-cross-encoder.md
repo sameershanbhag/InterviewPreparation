@@ -7,12 +7,13 @@
 >
 > **New here:** Bi-encoder, Cross-encoder.
 >
-> **Recap from earlier chapters:** [Fine-tuning](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (approximate nearest neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25](08-bm25-keyword-search.md) (ch. 8)
+> **Recap from earlier chapters:** [Fine-tuning](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (Approximate Nearest Neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25 (Best Matching 25)](08-bm25-keyword-search.md) (ch. 8)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
-> - **ColBERT / late interaction**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
+> - **ColBERT (Contextualized Late interaction over BERT)**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
 <!-- /terms -->
+
 
 **Concept.** Vector search uses a **bi-encoder**: query and document become vectors *separately*, so they never "see" each other. Results feel close but not right. A **cross-encoder** reads query and document *together* and judges real relevance, but is too slow to run on everything.
 
@@ -23,11 +24,11 @@
 **How it works**
 - Bi-encoder: fast (milliseconds over millions), good at topic, misses negation and specifics.
 - Cross-encoder: about 10-50 ms *per pair*, understands the relationship.
-- Use both as a funnel: retrieve the top 50-100 with a bi-encoder (recall), rerank them with a cross-encoder (precision), send the top 5 to the LLM.
+- Use both as a funnel: retrieve the top 50-100 with a bi-encoder (recall), rerank them with a cross-encoder (precision), send the top 5 to the LLM (Large Language Model).
 
 ![](diagrams/retrieve_rerank.png)
 
-> **Say it:** "Embeddings are computed in isolation, so I retrieve wide with bi-encoder plus BM25 for recall, then rerank the top 50 with a cross-encoder for precision."
+> **Say it:** "Embeddings are computed in isolation, so I retrieve wide with bi-encoder plus BM25 (Best Matching 25) for recall, then rerank the top 50 with a cross-encoder for precision."
 
 
 
@@ -41,13 +42,13 @@ A bi-encoder must squeeze a whole passage into one vector *before* it knows the 
 ### Numbers
 | | Bi-encoder | Cross-encoder |
 |---|---|---|
-| Per query cost | 1 encoder pass + ANN search | 1 pass **per candidate** |
+| Per query cost | 1 encoder pass + ANN (Approximate Nearest Neighbour) search | 1 pass **per candidate** |
 | 50 candidates | ~10-50 ms total | ~50-200 ms on GPU (batched), seconds on CPU |
 | Scales to | Billions | Hundreds per query |
 
 ### Interviewer follow-ups
 - **"Can you skip the bi-encoder and only cross-encode?"** Only for tiny corpora. At 1M chunks it's 1M forward passes per query.
-- **"Can you make the bi-encoder better instead?"** Fine-tune it on your query-passage pairs, use a bigger model, or use ColBERT (next chapter). The reranker is usually the bigger win per engineering hour.
+- **"Can you make the bi-encoder better instead?"** Fine-tune it on your query-passage pairs, use a bigger model, or use ColBERT (Contextualized Late interaction over BERT) (next chapter). The reranker is usually the bigger win per engineering hour.
 - **"How do you train a cross-encoder?"** Pairs labelled relevant/not (from click logs, human labels or LLM judgments), including **hard negatives**: passages that look relevant but aren't.
 
 ### Terms explained

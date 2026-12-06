@@ -7,7 +7,7 @@
 >
 > **New here:** Lost in the middle, Grounding.
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Reranking](12-reranking.md) (ch. 12) · [ColBERT / late interaction](13-colbert-late-interaction.md) (ch. 13)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Reranking](12-reranking.md) (ch. 12) · [ColBERT (Contextualized Late interaction over BERT)](13-colbert-late-interaction.md) (ch. 13)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Faithfulness**, explained fully in [ch. 15](15-rag-evaluation.md): share of the answer's claims that are supported by the retrieved text.
@@ -15,6 +15,7 @@
 > - **LLM-as-judge**, explained fully in [ch. 15](15-rag-evaluation.md): using a strong LLM with a rubric to grade answers at scale.
 > - **Prompt injection** ([AI System Design ch. 8](../ai-system-design/08-prompt-injection.md)): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
 <!-- /terms -->
+
 
 **1. Delimiters + metadata.** Chunk 1 says the refund window is 30 days; an older chunk says 14. Concatenated, they read as one contradiction. With labels, the model sees two sources and resolves by date.
 ```
@@ -76,7 +77,7 @@ Extract only the relevant sentences from each chunk before generation (LLMLingua
 When another system consumes the answer, use JSON schema / structured output with fields like `answer`, `citations[]`, `confidence`, `needs_human`.
 
 ### Interviewer follow-ups
-- **"How do you stop hallucinations?"** You reduce them: better retrieval, grounding instruction, citations, a post-hoc groundedness check (NLI model or LLM judge verifies each claim against the cited chunk), and abstention when retrieval scores are low.
+- **"How do you stop hallucinations?"** You reduce them: better retrieval, grounding instruction, citations, a post-hoc groundedness check (NLI (Natural Language Inference) model or LLM (Large Language Model) judge verifies each claim against the cited chunk), and abstention when retrieval scores are low.
 - **"How do you verify citations?"** Check that cited IDs exist in the context, then check each cited sentence is entailed by the chunk (NLI or judge model). Fail closed: drop unsupported claims.
 - **"How many chunks?"** Usually 3-8 after reranking; tune on the golden set against answer quality and cost.
 

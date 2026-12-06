@@ -5,7 +5,7 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** RAG, Fine-tuning, Agentic retrieval.
+> **New here:** RAG (Retrieval-Augmented Generation), Fine-tuning, Agentic retrieval.
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Chunk / chunking**, explained fully in [ch. 2](02-extraction-and-chunking.md): splitting documents into small pieces (e.g. ~500 tokens) that can be searched and pasted into a prompt.
@@ -13,23 +13,28 @@
 > - **Small-to-big / parent retrieval**, explained fully in [ch. 2](02-extraction-and-chunking.md): search small chunks for precision, then give the LLM the larger section they came from.
 > - **Embedding**, explained fully in [ch. 3](03-embeddings-and-vector-dbs.md): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
 > - **Text-to-SQL**, explained fully in [ch. 4](04-tables-and-spreadsheets.md): the LLM writes a SQL query from a question, the database runs it, and the LLM explains the result.
-> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **BM25 (Best Matching 25)**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
 > - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
-> - **RRF (reciprocal rank fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
+> - **RRF (Reciprocal Rank Fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
 > - **Query rewriting**, explained fully in [ch. 10](10-query-techniques.md): turn a follow-up like "what about annual?" into a standalone search query.
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
 > - **Grounding**, explained fully in [ch. 14](14-prompt-assembly.md): instructing and checking that the answer uses only the provided documents.
 > - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
-> - **ACL filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+> - **ACL (Access Control List) filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
 <!-- /terms -->
 
+
 **Concept.** A model only knows its weights plus its prompt. Instead of retraining when documents change, **retrieve** the relevant pieces at question time and **paste them into the prompt**.
+
+<!-- why -->
+**RAG = Retrieval-Augmented Generation:** the model's **generation** is **augmented** with documents found by **retrieval**.
+
 
 ![](diagrams/rag_pipeline.png)
 
 **Two halves**
-- **Offline (ingestion):** extract → chunk → embed → index (vector + BM25).
-- **Online (query):** rewrite → hybrid retrieve → fuse (RRF) → rerank → assemble prompt → answer with citations.
+- **Offline (ingestion):** extract → chunk → embed → index (vector + BM25 (Best Matching 25)).
+- **Online (query):** rewrite → hybrid retrieve → fuse (RRF (Reciprocal Rank Fusion)) → rerank → assemble prompt → answer with citations.
 
 **Default stack:** recursive or heading chunking + hybrid search + reranker. Add query rewriting for chat. Add contextual retrieval or small-to-big if evals show retrieval misses.
 
@@ -45,7 +50,7 @@
 
 | Option | Use it when | Weakness |
 |---|---|---|
-| **Prompt stuffing / long context** | A few documents, under ~100k tokens, low QPS | Cost per query grows with doc size; no access control; quality drops with length |
+| **Prompt stuffing / long context** | A few documents, under ~100k tokens, low QPS (Queries Per Second) | Cost per query grows with doc size; no access control; quality drops with length |
 | **RAG** | Large or changing corpus, need citations, per-user permissions | Retrieval can miss; more moving parts |
 | **Fine-tuning** | Teach format, tone, domain style, or a narrow task | Bad at facts that change; expensive to update; no citations |
 | **Tools / SQL** | Answer lives in structured data ("revenue last quarter") | Needs schemas and query generation |
@@ -62,9 +67,9 @@
 | Chunking | Answer split across chunks; chunk loses context | "Deadline: March 3" sits in the chunk after the matching one | 2 |
 | Embedding | Exact codes and names missed | "Error 5041" not found | 3, 8 |
 | Retrieval | Right doc not in top-k | Recall@10 = 0.6 | 6-9 |
-| Ranking | Right chunk retrieved but at #9 | LLM never sees it | 11-12 |
+| Ranking | Right chunk retrieved but at #9 | LLM (Large Language Model) never sees it | 11-12 |
 | Generation | Model ignores context or invents | Answers from training data | 14 |
-| Freshness / ACL | Stale or forbidden content | Shows last year's policy, or HR files to an intern | 16-17 |
+| Freshness / ACL (Access Control List) | Stale or forbidden content | Shows last year's policy, or HR files to an intern | 16-17 |
 
 **Debug rule of thumb:** first check whether the right chunk was retrieved at all. If not, it's a retrieval problem, and prompt tweaks won't fix it.
 

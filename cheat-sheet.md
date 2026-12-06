@@ -2,6 +2,8 @@
 
 **Framework:** Clarify → Data → Retrieval → Model → Serving → Reliability → Safety → Eval & Rollout.
 
+**Acronyms:** full forms of every acronym (HNSW, BM25, RRF, ...) are in the [Glossary](glossary.md).
+
 | Concept | One line |
 |---|---|
 | Bi vs cross-encoder | Bi = separate vectors, fast, rough; cross = reads both, precise. Retrieve 50 → rerank → 5 |

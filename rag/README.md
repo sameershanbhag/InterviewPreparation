@@ -2,6 +2,8 @@
 
 Read in order: each chapter builds on the one before it. Each chapter starts with a one-page core (concept, example, diagram, interview line), then a **Going deeper** section: failure modes and fixes, interviewer follow-ups with strong answers, numbers and defaults, and production gotchas.
 
+**Acronyms:** full forms of every acronym (HNSW, BM25, RRF, ...) are in the [Glossary](../glossary.md).
+
 ## Part 1: Foundations <small>· What RAG is and how documents get prepared</small>
 
 1. [RAG in One Page](01-rag-in-one-page.md)

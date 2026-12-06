@@ -7,13 +7,18 @@
 >
 > **New here:** Saga, Idempotency.
 >
-> **Recap from earlier chapters:** [CQRS](06-cqrs.md) (ch. 6)
+> **Recap from earlier chapters:** [CQRS (Command Query Responsibility Segregation)](06-cqrs.md) (ch. 6)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Prompt injection**, explained fully in [ch. 8](08-prompt-injection.md): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
 <!-- /terms -->
 
+
 **Concept.** A multi-step transaction across services where every step has an **undo** (compensating action). If a step fails, run the undos in reverse.
+
+<!-- why -->
+**Why "saga".** From a 1987 database paper: a long-lived transaction told as a sequence of smaller steps, like chapters of a long story (a saga).
+
 
 ![](diagrams/saga.png)
 
@@ -48,10 +53,10 @@
 | Compensation itself fails | Retry compensations; alert; manual queue |
 | Orchestrator crashes mid-saga | Persist state after each step (durable execution) |
 | Step can't be undone (email sent) | Put it last; or require human approval before it |
-| LLM agent hallucinates a tool call | Validate arguments against schema and policy before executing |
+| LLM (Large Language Model) agent hallucinates a tool call | Validate arguments against schema and policy before executing |
 
 ### Interviewer follow-ups
-- **"Why not a distributed transaction (2PC)?"** External APIs (payments, airlines, email) don't support it, it holds locks across slow calls, and it's fragile. Sagas accept temporary inconsistency in exchange for availability.
+- **"Why not a distributed transaction (2PC (Two-Phase Commit))?"** External APIs (payments, airlines, email) don't support it, it holds locks across slow calls, and it's fragile. Sagas accept temporary inconsistency in exchange for availability.
 - **"How do agents fit?"** Each tool call is a saga step: validate, execute with an idempotency key, record the result, define the undo. Durable workflow engines let long agent tasks survive restarts.
 
 ### Terms explained

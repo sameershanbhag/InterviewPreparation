@@ -11,6 +11,8 @@ System design study notes, one system at a time. Each system is its own folder a
 
 **Night before the interview:** [cheat-sheet.md](cheat-sheet.md)
 
+**Acronym glossary:** [glossary.md](glossary.md) (full forms of HNSW, BM25, RRF, ColBERT and 50+ more)
+
 **Suggested path:** AI System Design chapter 1 (the framework) → the RAG book → the rest of AI System Design.
 
 ## Adding a new system

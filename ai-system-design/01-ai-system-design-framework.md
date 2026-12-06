@@ -12,7 +12,7 @@
 > - **Bulkhead**, explained fully in [ch. 5](05-bulkhead.md): separate resource pools per dependency so one failure can't exhaust everything.
 > - **Saga**, explained fully in [ch. 7](07-saga.md): a multi-step process where each step has an undo, run in reverse if a later step fails.
 > - **Prompt injection**, explained fully in [ch. 8](08-prompt-injection.md): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
-> - **PII**, explained fully in [ch. 9](09-differential-privacy.md): personally identifiable information: names, emails, card numbers and so on.
+> - **PII (Personally Identifiable Information)**, explained fully in [ch. 9](09-differential-privacy.md): personally identifiable information: names, emails, card numbers and so on.
 > - **Canary rollout**, explained fully in [ch. 12](12-canary-deployments-for-prompts.md): ship a change to a small slice of traffic first, compare metrics, then expand or roll back.
 > - **Fine-tuning** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): further training a model on your own examples so its weights change (good for style, bad for changing facts).
 > - **Chunk / chunking** ([RAG book ch. 2](../rag/02-extraction-and-chunking.md)): splitting documents into small pieces (e.g. ~500 tokens) that can be searched and pasted into a prompt.
@@ -24,9 +24,10 @@
 > - **Grounding** ([RAG book ch. 14](../rag/14-prompt-assembly.md)): instructing and checking that the answer uses only the provided documents.
 > - **Golden set** ([RAG book ch. 15](../rag/15-rag-evaluation.md)): a fixed set of test questions with known correct sources/answers, used to score every change.
 > - **LLM-as-judge** ([RAG book ch. 15](../rag/15-rag-evaluation.md)): using a strong LLM with a rubric to grade answers at scale.
-> - **ACL filtering** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
-> - **CDC** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): change data capture: listen to a source's change log so only edited documents get re-indexed.
+> - **ACL (Access Control List) filtering** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+> - **CDC (Change Data Capture)** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): change data capture: listen to a source's change log so only edited documents get re-indexed.
 <!-- /terms -->
+
 
 **Concept.** An 8-step checklist to structure any "design an AI system" answer, so you don't jump straight to "I'd use GPT and Pinecone".
 
@@ -35,7 +36,7 @@
 **Simple example.** "Design an HR question bot." Don't start with the model. Start with: who asks, how many a day, how fresh must answers be, and can every employee see every document?
 
 **The 8 steps**
-1. **Clarify:** users, scale (QPS, corpus size), latency, cost of a wrong answer, freshness, access control.
+1. **Clarify:** users, scale (QPS (Queries Per Second), corpus size), latency, cost of a wrong answer, freshness, access control.
 2. **Data:** sources, extraction, chunking, permissions.
 3. **Retrieval:** hybrid search, reranking, query rewriting.
 4. **Model:** which model, routing, prompting vs fine-tuning.
@@ -59,7 +60,7 @@
 |---|---|---|
 | How costly is a wrong answer? | High (medical, legal, finance) | Strict grounding, citations, human review, abstention |
 | QPS and latency target? | 1,000 QPS, < 1 s | Caching, smaller models, streaming, no multi-step agents |
-| How fresh must data be? | Minutes | Streaming ingestion (CDC), not nightly batch |
+| How fresh must data be? | Minutes | Streaming ingestion (CDC (Change Data Capture)), not nightly batch |
 | Who can see what? | Per-team permissions | ACL-filtered retrieval, per-tenant isolation |
 | Is there labelled data? | Yes, lots | Fine-tuning or trained classifiers become viable |
 | Budget? | Tight | Model routing, caching, open-weight models |
@@ -68,7 +69,7 @@
 ### Common traps in AI design interviews
 - Jumping to "use GPT + Pinecone" without requirements.
 - No evaluation plan (the most common reason candidates get marked down).
-- Ignoring cost: an LLM call per request at 1,000 QPS is a real bill. Estimate it.
+- Ignoring cost: an LLM (Large Language Model) call per request at 1,000 QPS is a real bill. Estimate it.
 - Treating the LLM as reliable: no timeouts, fallbacks or guardrails.
 - Forgetting data: where it comes from, how it's cleaned, who's allowed to see it.
 - Over-engineering with agents when a single retrieval + generation call works.
@@ -93,6 +94,6 @@
 
 **Golden set.** A fixed, labelled set of test questions with correct answers or sources, used to score every change. Think of it as unit tests for an AI system.
 
-**Guardrails.** Checks before and after the model: input filters (injection, PII, off-topic), output filters (toxicity, leaked secrets, unsupported claims).
+**Guardrails.** Checks before and after the model: input filters (injection, PII (Personally Identifiable Information), off-topic), output filters (toxicity, leaked secrets, unsupported claims).
 
 <p class="nav">Next: <a href="02-prefix-caching.md">2. Prefix Caching</a> →</p>

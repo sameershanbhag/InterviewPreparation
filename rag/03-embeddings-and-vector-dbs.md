@@ -5,33 +5,38 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Embedding, Vector database, Cosine similarity, ANN (approximate nearest neighbour), Quantization.
+> **New here:** Embedding, Vector database, Cosine similarity, ANN (Approximate Nearest Neighbour), Quantization.
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Fine-tuning](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Fine-tuning](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2)
 >
 > **Used here before its own chapter (quick explainer):**
-> - **IVF**, explained fully in [ch. 6](06-ivf-clustering.md): an index that groups vectors into clusters and only searches the closest few clusters ("read the aisle signs").
-> - **HNSW**, explained fully in [ch. 7](07-hnsw-graph-index.md): a layered graph index that walks from far-reaching links to local ones to find nearest vectors fast ("flight, train, taxi").
-> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **IVF (Inverted File index)**, explained fully in [ch. 6](06-ivf-clustering.md): an index that groups vectors into clusters and only searches the closest few clusters ("read the aisle signs").
+> - **HNSW (Hierarchical Navigable Small World)**, explained fully in [ch. 7](07-hnsw-graph-index.md): a layered graph index that walks from far-reaching links to local ones to find nearest vectors fast ("flight, train, taxi").
+> - **BM25 (Best Matching 25)**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
 > - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
-> - **HyDE**, explained fully in [ch. 10](10-query-techniques.md): have an LLM write a fake answer and search with that, since it looks more like a real document.
+> - **HyDE (Hypothetical Document Embeddings)**, explained fully in [ch. 10](10-query-techniques.md): have an LLM write a fake answer and search with that, since it looks more like a real document.
 > - **Cross-encoder**, explained fully in [ch. 11](11-bi-encoder-vs-cross-encoder.md): reads the query and a document together and scores relevance (slow, precise).
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
 <!-- /terms -->
 
+
 **Concept.** An embedding model turns text into a vector so that **similar meaning ends up nearby**.
+
+<!-- why -->
+**ANN = Approximate Nearest Neighbour:** "nearest neighbour" is the closest vector to the query; "approximate" means we accept almost-always-correct results in exchange for speed.
+
 
 **Simple example.** "How do I reset my password?" and "Account recovery steps" share no words but sit close together. "Office parking rules" is far away.
 
 **How it works**
 - Nearness is a computed number (cosine similarity), in 768-3,072 dimensions instead of 2.
-- Hosted (OpenAI, Cohere, Voyage) for quality without ops; self-host (BGE, E5) when data can't leave your network or volume is huge.
+- Hosted (OpenAI, Cohere, Voyage) for quality without ops; self-host (BGE (BAAI General Embedding), E5 (EmbEddings from bidirEctional Encoder rEpresentations)) when data can't leave your network or volume is huge.
 - Same model for queries and docs. Changing models means re-embedding everything, so version the index.
-- **Weakness:** exact tokens (error codes, part numbers). That's why we pair embeddings with **BM25**, classic keyword search that ranks chunks literally containing the query's rarest words (full explanation in [chapter 8](08-bm25-keyword-search.md)).
+- **Weakness:** exact tokens (error codes, part numbers). That's why we pair embeddings with **BM25** (Best Matching 25), classic keyword search that ranks chunks literally containing the query's rarest words (full explanation in [chapter 8](08-bm25-keyword-search.md)).
 
-**Vector DBs:** Pinecone, Weaviate, Qdrant, Milvus; pgvector if you're on Postgres; FAISS flat for small corpora.
-**Brute force** (compare against everything) is exact, and fine up to ~100k chunks. Beyond that, use **approximate nearest neighbour (ANN)**: IVF or HNSW.
+**Vector DBs:** Pinecone, Weaviate, Qdrant, Milvus; pgvector if you're on Postgres; FAISS (Facebook AI Similarity Search) flat for small corpora.
+**Brute force** (compare against everything) is exact, and fine up to ~100k chunks. Beyond that, use **approximate nearest neighbour (ANN)**: IVF (Inverted File index) or HNSW (Hierarchical Navigable Small World).
 
 > **Say it:** "Embeddings capture meaning but miss exact strings, so I pair them with BM25. Under ~100k chunks a flat index is fine; beyond that, HNSW."
 
@@ -52,7 +57,7 @@ Contrastive learning: the model sees pairs that should match (question, its answ
 | Negation ignored | "not eligible" ≈ "eligible" | Reranker (cross-encoder) |
 | Numbers/dates fuzzy | "2023 report" retrieves 2024 | Metadata filters on year |
 | Domain jargon | Medical/legal terms embedded poorly | Domain embedding model, or fine-tune embeddings on your (query, passage) pairs |
-| Query/doc asymmetry | Short question vs long passage | Models with query/document prefixes (E5: "query:" / "passage:"); HyDE |
+| Query/doc asymmetry | Short question vs long passage | Models with query/document prefixes (E5: "query:" / "passage:"); HyDE (Hypothetical Document Embeddings) |
 | Multilingual corpus | Spanish question, English doc | Multilingual embedding model |
 | Model upgrade mixes vectors | Half the index on v1, half on v2: garbage similarity | Never mix; rebuild a new index and switch over |
 
@@ -85,7 +90,7 @@ Contrastive learning: the model sees pairs that should match (question, its answ
 - **Write vs read load:** heavy ingestion can slow queries. Separate or batch writes.
 
 ### Interviewer follow-ups
-- **"How would you choose an embedding model?"** Check MTEB retrieval scores as a shortlist, then evaluate 2-3 on *your* golden set; weigh dims (memory), cost, latency, languages, and whether data can leave your network.
+- **"How would you choose an embedding model?"** Check MTEB (Massive Text Embedding Benchmark) retrieval scores as a shortlist, then evaluate 2-3 on *your* golden set; weigh dims (memory), cost, latency, languages, and whether data can leave your network.
 - **"Would you fine-tune the embedding model?"** Only if evals show domain vocabulary is the problem and you have (query, relevant passage) pairs, e.g. from click logs. Often a reranker gives more for less.
 - **"How do you upgrade the embedding model with zero downtime?"** Build a new index in parallel (blue/green), backfill, run evals, shadow traffic, flip an alias, keep the old index for rollback.
 

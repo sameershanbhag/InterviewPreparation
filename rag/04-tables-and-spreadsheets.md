@@ -7,17 +7,18 @@
 >
 > **New here:** Multi-vector retriever, Text-to-SQL.
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3)
 >
 > **Used here before its own chapter (quick explainer):**
-> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **BM25 (Best Matching 25)**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
 > - **Prompt injection** ([AI System Design ch. 8](../ai-system-design/08-prompt-injection.md)): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
 <!-- /terms -->
 
-**Concept.** Business knowledge often lives in **tables**: pricing sheets, financial statements, KPI reports, Excel files. Plain text RAG handles them badly. A table's meaning comes from its **rows × columns structure**, and naive extraction or chunking destroys it. There are four main strategies, and the right one depends on whether you need to *find* a table, *read* it, or *calculate* with it.
 
-**Simple example.** "What's the price of the Pro plan for 50 seats in Europe?" The answer sits at the intersection of row "Pro", column "EU, 50 seats" in a pricing table. If the table was extracted as `Plan Basic Pro Enterprise Seats 10 50 ... EUR 9 25 ...`, no retriever and no LLM can reliably find the cell.
+**Concept.** Business knowledge often lives in **tables**: pricing sheets, financial statements, KPI reports, Excel files. Plain text RAG (Retrieval-Augmented Generation) handles them badly. A table's meaning comes from its **rows × columns structure**, and naive extraction or chunking destroys it. There are four main strategies, and the right one depends on whether you need to *find* a table, *read* it, or *calculate* with it.
+
+**Simple example.** "What's the price of the Pro plan for 50 seats in Europe?" The answer sits at the intersection of row "Pro", column "EU, 50 seats" in a pricing table. If the table was extracted as `Plan Basic Pro Enterprise Seats 10 50 ... EUR 9 25 ...`, no retriever and no LLM (Large Language Model) can reliably find the cell.
 
 > **Say it:** "I treat tables as first-class objects: parse them structurally, retrieve them via a text summary, give the LLM the raw table, and route numeric or aggregate questions over real spreadsheets to SQL or pandas instead of RAG."
 
@@ -62,7 +63,7 @@ Running example, a small table from a quarterly report:
 **How it works**
 1. Extract the table as in strategy 1 and give it an ID.
 2. Ask an LLM to write a **natural-language summary** of the table: what it shows, the dimensions, the key takeaways and the notable values.
-3. **Embed the summary** (and index it in BM25), storing `table_id` with it. The raw table is kept in a document store, not embedded.
+3. **Embed the summary** (and index it in BM25 (Best Matching 25)), storing `table_id` with it. The raw table is kept in a document store, not embedded.
 4. At query time, search matches the summary; you then **fetch the raw table by ID** and give *that* to the LLM.
 
 This pattern is called the **multi-vector retriever**: what you *search* (the summary) is different from what you *return* (the raw table).

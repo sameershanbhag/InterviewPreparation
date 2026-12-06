@@ -7,14 +7,15 @@
 >
 > **New here:** PageIndex.
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [Golden set](15-rag-evaluation.md) (ch. 15)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [Golden set](15-rag-evaluation.md) (ch. 15)
 <!-- /terms -->
 
-**Concept.** Instead of chunk → embed → top-k by similarity, PageIndex (by VectifyAI) builds a **table-of-contents tree** of each document and lets an **LLM reason its way down the tree** to the right pages. No vectors, no chunking. Its motto: *similarity ≠ relevance.*
+
+**Concept.** Instead of chunk → embed → top-k by similarity, PageIndex (by VectifyAI) builds a **table-of-contents tree** of each document and lets an **LLM (Large Language Model) reason its way down the tree** to the right pages. No vectors, no chunking. Its motto: *similarity ≠ relevance.*
 
 ![](diagrams/pageindex_tree.png)
 
-**Simple example.** "Interest rate on the 2029 notes?" over a 240-page 10-K. Vector RAG returns chunks that *sound* similar (risk factors about interest rates). PageIndex goes Financials → Item 8 → Notes: Debt (p.140-148), reads those pages and answers "4.25%, p.143", like an analyst would.
+**Simple example.** "Interest rate on the 2029 notes?" over a 240-page 10-K. Vector RAG (Retrieval-Augmented Generation) returns chunks that *sound* similar (risk factors about interest rates). PageIndex goes Financials → Item 8 → Notes: Debt (p.140-148), reads those pages and answers "4.25%, p.143", like an analyst would.
 
 **How it works**
 - **Index:** tree from the PDF layout; every node has a title, page range and LLM summary (~$0.001/page).
@@ -25,7 +26,7 @@
 |---|---|---|
 | Retrieval | Similarity (fast, cheap) | LLM reasoning (seconds, costlier) |
 | Explainable | Opaque scores | Traceable path + page cites |
-| Best for | Many short docs, high QPS | Long structured docs: 10-Ks, contracts, manuals |
+| Best for | Many short docs, high QPS (Queries Per Second) | Long structured docs: 10-Ks, contracts, manuals |
 
 **Limits:** several LLM calls per query; needs real document structure; navigates *within* documents, so across 100k docs you still need a first-stage search.
 **Use it:** `pip install pageindex`; works with the Claude/OpenAI agent SDKs; MCP server on Cloud.
@@ -49,7 +50,7 @@
 | Approach | Structure | Retrieval |
 |---|---|---|
 | PageIndex | Document's own ToC tree + summaries | LLM navigates top-down |
-| RAPTOR | Tree built by clustering and summarising chunks | Search across tree levels by embedding |
+| RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval) | Tree built by clustering and summarising chunks | Search across tree levels by embedding |
 | GraphRAG | Entity-relationship graph + community summaries | Graph traversal / global summaries |
 | Long context | None | Put the whole doc in the prompt |
 

@@ -15,11 +15,16 @@
 > - **Embedding** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
 <!-- /terms -->
 
+
 **Concept.** When requests arrive faster than you can process them, push back ("slow down") instead of accepting everything until you crash.
+
+<!-- why -->
+**Why "backpressure".** From fluid pipes: when flow is blocked downstream, pressure pushes back up the pipe. In software the slow consumer pushes back on the fast producer.
+
 
 ![](diagrams/backpressure.png)
 
-**Simple example.** A launch sends 10,000 req/s to an LLM service that handles 500. Without backpressure, an unbounded queue grows and *everything* times out. With it, 500 get served and the rest get `429 Retry-After` or a cheaper model.
+**Simple example.** A launch sends 10,000 req/s to an LLM (Large Language Model) service that handles 500. Without backpressure, an unbounded queue grows and *everything* times out. With it, 500 get served and the rest get `429 Retry-After` or a cheaper model.
 
 **How it works**
 - Bounded queues, rate limits per user/tenant (count **tokens**, not just requests), load shedding, graceful degradation.
@@ -52,7 +57,7 @@ Provider limit: 2M tokens/minute. Average request: 4k input + 500 output = 4.5k 
 |---|---|
 | Retry storms after an outage | Exponential backoff with full jitter; cap retries; circuit breaker |
 | One tenant uses all capacity | Per-tenant quotas + fair queuing |
-| Queue hides overload until timeouts | Bounded queue + queue-time SLO; shed early |
+| Queue hides overload until timeouts | Bounded queue + queue-time SLO (Service Level Objective); shed early |
 | Upstream 429s from the LLM provider | Respect Retry-After; spread across regions/providers; request quota increases |
 
 ### Interviewer follow-ups

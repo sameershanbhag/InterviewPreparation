@@ -14,12 +14,13 @@
 > - **Reranking** ([RAG book ch. 12](../rag/12-reranking.md)): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
 <!-- /terms -->
 
+
 **Concept.** A model is calibrated when its **confidence matches its accuracy**: "90% sure" should be right 90% of the time. LLMs are often **overconfident**.
 
 **Simple example.** A ticket classifier claims 90%+ confidence on 1,000 tickets but only 700 are right. Auto-routing everything above 90% sends 30% of those tickets to the wrong team.
 
 **How it works**
-- Measure with a **reliability diagram** (confidence bucket vs actual accuracy) and **ECE** (the average gap).
+- Measure with a **reliability diagram** (confidence bucket vs actual accuracy) and **ECE** (Expected Calibration Error) (the average gap).
 - Fix classifiers with **temperature scaling** on a held-out set.
 - For LLMs, "I'm 90% sure" in words is unreliable. Better signals: log-probs, **self-consistency** (ask 5 times and check agreement), a verifier model.
 - Any "auto-approve above X" rule is only as good as the calibration behind X.

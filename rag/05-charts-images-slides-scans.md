@@ -5,22 +5,27 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** VLM (vision LLM), ColPali / page-image retrieval, Multimodal embeddings.
+> **New here:** VLM (Vision-Language Model), ColPali (ColBERT + PaliGemma) / page-image retrieval, Multimodal embeddings.
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [OCR](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [Text-to-SQL](04-tables-and-spreadsheets.md) (ch. 4)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [OCR (Optical Character Recognition)](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [Text-to-SQL](04-tables-and-spreadsheets.md) (ch. 4)
 >
 > **Used here before its own chapter (quick explainer):**
-> - **IVF**, explained fully in [ch. 6](06-ivf-clustering.md): an index that groups vectors into clusters and only searches the closest few clusters ("read the aisle signs").
-> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **IVF (Inverted File index)**, explained fully in [ch. 6](06-ivf-clustering.md): an index that groups vectors into clusters and only searches the closest few clusters ("read the aisle signs").
+> - **BM25 (Best Matching 25)**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
 > - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
-> - **RRF (reciprocal rank fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
+> - **RRF (Reciprocal Rank Fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
-> - **ColBERT / late interaction**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
+> - **ColBERT (Contextualized Late interaction over BERT)**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
 > - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
 <!-- /terms -->
 
-**Concept.** Business documents are full of things that aren't text: charts in reports, diagrams, slide decks, screenshots, scanned forms. There are three ways to make them retrievable: **(A) convert them to text**, **(B) embed images directly with a multimodal embedding model**, or **(C) treat every page as an image** (ColPali-style). At answer time you can also **send the image itself to a vision LLM**.
+
+**Concept.** Business documents are full of things that aren't text: charts in reports, diagrams, slide decks, screenshots, scanned forms. There are three ways to make them retrievable: **(A) convert them to text**, **(B) embed images directly with a multimodal embedding model**, or **(C) treat every page as an image** (ColPali-style). At answer time you can also **send the image itself to a vision LLM (Large Language Model)**.
+
+<!-- why -->
+**ColPali** (ColBERT-style retrieval with PaliGemma) = ColBERT-style late interaction + **PaliGemma**, Google's vision-language model. **ColQwen** (ColBERT-style retrieval with Qwen2-VL) = the same idea on Alibaba's **Qwen2-VL**. **VLM** = Vision-Language Model. **OCR** = Optical Character Recognition.
+
 
 ![](diagrams/multimodal_options.png)
 
@@ -39,7 +44,7 @@
 3. Output clean markdown/HTML with element types; figures come out as image crops for the next step.
 
 **Worked example.** A scanned invoice → `Vendor: ACME GmbH`, `Invoice #: 2026-0912`, a markdown table of line items, `Total: €4,310.00`.
-- **Pros:** text pipelines, BM25 and everything in this book keep working. **Cons:** charts and diagrams come out empty; OCR errors on bad scans.
+- **Pros:** text pipelines, BM25 (Best Matching 25) and everything in this book keep working. **Cons:** charts and diagrams come out empty; OCR errors on bad scans.
 
 ### A2. Captioning images and charts with a vision LLM (VLM)
 **How it works**
@@ -85,7 +90,7 @@ Chart: Pipeline by stage, Q4 2026 - Prospecting 12.0, ..., Negotiation 4.1 ($M).
 2. Embed each image, slide screenshot or page (some models also accept interleaved text + image as one input).
 3. Embed the user's text question with the same model and search as usual.
 
-**Models (check current versions):** CLIP / SigLIP (open source, good for natural photos, weak on text-heavy documents), **Cohere Embed v4** (text, images and mixed inputs, up to 128k context, Matryoshka dimensions 256-1,536), **Voyage multimodal** models, Jina and Nomic multimodal embeddings, and open VLM-based embedders.
+**Models (check current versions):** CLIP (Contrastive Language-Image Pre-training) / SigLIP (Sigmoid Loss for Language-Image Pre-training) (open source, good for natural photos, weak on text-heavy documents), **Cohere Embed v4** (text, images and mixed inputs, up to 128k context, Matryoshka dimensions 256-1,536), **Voyage multimodal** models, Jina and Nomic multimodal embeddings, and open VLM-based embedders.
 
 **Worked example.** Query "org chart of the finance team" → the embedding lands near the slide image of the finance org chart, even though the slide's only text is people's names.
 
@@ -101,12 +106,12 @@ Chart: Pipeline by stage, Q4 2026 - Prospecting 12.0, ..., Negotiation 4.1 ($M).
 1. Render every page (PDF page or slide) as an image. **No OCR, no parsing, no chunking.**
 2. A vision-language model splits the page into small **patches** (e.g. ~1,000 per page) and produces **one vector per patch**.
 3. The query is embedded into one vector per **token**.
-4. Score = **late interaction (MaxSim)**: each query token finds its best-matching patch, and the scores are summed (same idea as ColBERT, chapter 13).
+4. Score = **late interaction (MaxSim)**: each query token finds its best-matching patch, and the scores are summed (same idea as ColBERT (Contextualized Late interaction over BERT), chapter 13).
 5. Return the top pages as images.
 
 **Worked example.** Query "EMEA revenue growth Q3" → the token "EMEA" matches the patch containing the "EMEA" row label in a table image, and "growth" matches the "QoQ growth" column header patch → that page ranks top, even though nothing was ever OCR'd.
 
-- **Models:** ColPali (built on PaliGemma), **ColQwen2 / ColQwen2.5** (Qwen2-VL based, generally stronger), and newer successors; benchmarked on **ViDoRe** (visual document retrieval). Byaldi and Vespa/Qdrant multi-vector support make them easy to try.
+- **Models:** ColPali (built on PaliGemma), **ColQwen2 / ColQwen2.5** (Qwen2-VL based, generally stronger), and newer successors; benchmarked on **ViDoRe** (Visual Document Retrieval benchmark) (visual document retrieval). Byaldi and Vespa/Qdrant multi-vector support make them easy to try.
 - **Pros:** handles charts, tables, layouts, handwriting and scans with one pipeline; often beats parse-then-embed on visually rich documents; much simpler ingestion.
 - **Cons:** storage (hundreds to ~1,000 vectors per page; compression and pooling help); retrieval is per *page*, not per paragraph; needs GPU for indexing; the generator must be a **vision LLM** that reads the page image.
 
@@ -133,9 +138,9 @@ Chart: Pipeline by stage, Q4 2026 - Prospecting 12.0, ..., Negotiation 4.1 ($M).
 | Scanned forms, invoices | A1 OCR + field extraction | C if layouts vary wildly |
 | Diagrams, org charts, product photos | B multimodal embeddings | A2 captions for BM25 and exact names |
 | Visually dense mixed corpus, small team, accuracy first | C ColPali/ColQwen + vision LLM | Text hybrid in parallel for exact IDs |
-| Spreadsheets / numeric questions | Text-to-SQL (previous chapter) | Not RAG at all |
+| Spreadsheets / numeric questions | Text-to-SQL (previous chapter) | Not RAG (Retrieval-Augmented Generation) at all |
 
-**Common production pattern (hybrid):** text pipeline (parse + captions + BM25 + dense) **and** a page-image index in parallel → fuse with RRF → rerank → send top pages as text *and* images to a vision LLM.
+**Common production pattern (hybrid):** text pipeline (parse + captions + BM25 + dense) **and** a page-image index in parallel → fuse with RRF (Reciprocal Rank Fusion) → rerank → send top pages as text *and* images to a vision LLM.
 
 ## Going deeper
 

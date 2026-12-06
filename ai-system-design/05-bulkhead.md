@@ -10,16 +10,21 @@
 > **Recap from earlier chapters:** [Backpressure / rate limits](04-backpressure.md) (ch. 4)
 >
 > **Used here before its own chapter (quick explainer):**
-> - **CQRS**, explained fully in [ch. 6](06-cqrs.md): separate the write side (source of truth) from read-optimised copies such as search indexes.
+> - **CQRS (Command Query Responsibility Segregation)**, explained fully in [ch. 6](06-cqrs.md): separate the write side (source of truth) from read-optimised copies such as search indexes.
 > - **Embedding** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
 > - **Reranking** ([RAG book ch. 12](../rag/12-reranking.md)): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
 <!-- /terms -->
 
+
 **Concept.** Split resources into **isolated pools** (like watertight compartments in a ship) so one failing dependency can't sink everything.
+
+<!-- why -->
+**Why "bulkhead".** Ships are divided by watertight walls called bulkheads; if one compartment floods, the others stay dry and the ship floats.
+
 
 ![](diagrams/bulkhead.png)
 
-**Simple example.** LLM, embeddings and reranker share 50 connections. The reranker hangs, so all 50 get stuck and chat dies too. With bulkheads the reranker has its own 5, which fill up and fail fast; you skip reranking and chat keeps working.
+**Simple example.** LLM (Large Language Model), embeddings and reranker share 50 connections. The reranker hangs, so all 50 get stuck and chat dies too. With bulkheads the reranker has its own 5, which fill up and fail fast; you skip reranking and chat keeps working.
 
 **How it works**
 - Isolate by dependency, tenant (noisy neighbours) and priority (paid vs free).

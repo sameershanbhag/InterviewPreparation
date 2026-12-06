@@ -11,9 +11,10 @@
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Backpressure / rate limits**, explained fully in [ch. 4](04-backpressure.md): pushing back (e.g. HTTP 429) when overloaded instead of queueing forever.
-> - **RAG** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
+> - **RAG (Retrieval-Augmented Generation)** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
 > - **Quantization** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): storing vector numbers with fewer bits (e.g. 4x smaller) to save memory, with a small accuracy loss.
 <!-- /terms -->
+
 
 **Concept.** A small **draft model** guesses the next few tokens; the big model **verifies them all in one pass**. Correct guesses are free. The output is identical to the big model alone, just faster.
 
@@ -23,8 +24,8 @@
 
 **How it works**
 - Decoding is memory-bound, so checking 5 tokens costs about the same as generating 1.
-- Speed-up depends on acceptance rate. Predictable text (code, JSON, RAG answers that quote context) gets 2-3×.
-- Variants: Medusa, EAGLE, prompt-lookup decoding (drafts copied from the prompt).
+- Speed-up depends on acceptance rate. Predictable text (code, JSON, RAG (Retrieval-Augmented Generation) answers that quote context) gets 2-3×.
+- Variants: Medusa, EAGLE (Extrapolation Algorithm for Greater Language-model Efficiency), prompt-lookup decoding (drafts copied from the prompt).
 - Less gain at very high batch sizes.
 
 > **Say it:** "Speculative decoding cuts latency with no quality change, since the target model verifies every token."

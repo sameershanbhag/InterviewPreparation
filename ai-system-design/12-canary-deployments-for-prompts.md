@@ -14,7 +14,12 @@
 > - **LLM-as-judge** ([RAG book ch. 15](../rag/15-rag-evaluation.md)): using a strong LLM with a rubric to grade answers at scale.
 <!-- /terms -->
 
+
 **Concept.** Treat a **prompt change like a code deploy**. Ship it to a small slice of traffic, compare metrics, expand or roll back.
+
+<!-- why -->
+**Why "canary".** Coal miners carried canaries underground; if gas was present, the bird reacted first and warned the miners. A canary release exposes a small group first so problems show up before everyone is affected.
+
 
 ![](diagrams/canary.png)
 
@@ -58,7 +63,7 @@
 
 ### Terms explained
 
-**Shadow mode.** Run the new version on real traffic in the background, but only show users the old version's output. Compare the two offline (LLM judge, cost, latency) with zero user risk.
+**Shadow mode.** Run the new version on real traffic in the background, but only show users the old version's output. Compare the two offline (LLM (Large Language Model) judge, cost, latency) with zero user risk.
 
 **Sticky assignment.** Hash the user or session ID to pick the variant, so the same user always gets the same version during the rollout.
 

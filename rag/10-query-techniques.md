@@ -5,9 +5,9 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Query rewriting, Multi-query / RAG fusion, HyDE.
+> **New here:** Query rewriting, Multi-query / RAG fusion, HyDE (Hypothetical Document Embeddings).
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25](08-bm25-keyword-search.md) (ch. 8) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (reciprocal rank fusion)](09-hybrid-search-rrf.md) (ch. 9)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25 (Best Matching 25)](08-bm25-keyword-search.md) (ch. 8) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (Reciprocal Rank Fusion)](09-hybrid-search-rrf.md) (ch. 9)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Bi-encoder**, explained fully in [ch. 11](11-bi-encoder-vs-cross-encoder.md): embeds the query and the document separately, then compares vectors (fast, rough).
@@ -16,14 +16,19 @@
 > - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
 <!-- /terms -->
 
+
 **Concept.** Improve the *question* before retrieving.
+
+<!-- why -->
+**HyDE = Hypothetical Document Embeddings:** you embed a **hypothetical document** (a fake answer) instead of the question.
+
 
 | Technique | Simple example | Use when |
 |---|---|---|
 | **Query rewriting** | "What about the second one?" → "What's the refund policy for the Pro plan?" | Any multi-turn chat (mandatory) |
-| **Multi-query / RAG fusion** | 3 phrasings, retrieve each, fuse with RRF | Vague queries; boosts **recall** |
+| **Multi-query / RAG (Retrieval-Augmented Generation) fusion** | 3 phrasings, retrieve each, fuse with RRF (Reciprocal Rank Fusion) | Vague queries; boosts **recall** |
 | **Decomposition** | "Compare 2023 vs 2024 revenue" → 2 sub-questions | Multi-part questions |
-| **HyDE** | LLM writes a fake answer; embed *that* (it looks more like a doc than a question does) | Short, vague queries; skip if latency matters |
+| **HyDE** | LLM (Large Language Model) writes a fake answer; embed *that* (it looks more like a doc than a question does) | Short, vague queries; skip if latency matters |
 | **Metadata filters** | "2024 HR policy" → filter year=2024, dept=HR | Structured metadata exists |
 
 > **Say it:** "Rewrite follow-ups into standalone questions, use multi-query for recall on vague questions, and extract metadata filters when possible."

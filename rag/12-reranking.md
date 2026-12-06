@@ -7,18 +7,19 @@
 >
 > **New here:** Reranking.
 >
-> **Recap from earlier chapters:** [Fine-tuning](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (reciprocal rank fusion)](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Multi-query / RAG fusion](10-query-techniques.md) (ch. 10) · [Bi-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11) · [Cross-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11)
+> **Recap from earlier chapters:** [Fine-tuning](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (Reciprocal Rank Fusion)](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Multi-query / RAG fusion](10-query-techniques.md) (ch. 10) · [Bi-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11) · [Cross-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11)
 >
 > **Used here before its own chapter (quick explainer):**
-> - **ColBERT / late interaction**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
+> - **ColBERT (Contextualized Late interaction over BERT)**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
 > - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
-> - **MRR**, explained fully in [ch. 15](15-rag-evaluation.md): average of 1/rank of the first correct result (rank 1 = 1, rank 2 = 0.5).
+> - **MRR (Mean Reciprocal Rank)**, explained fully in [ch. 15](15-rag-evaluation.md): average of 1/rank of the first correct result (rank 1 = 1, rank 2 = 0.5).
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
 <!-- /terms -->
 
+
 **Concept.** After fusion, a **cross-encoder** reads (original question, chunk) *together* and re-scores. Retrieve ~50, rerank, keep the top ~5.
 
-**Where it sits:** rewrites → hybrid retrieve each → RRF → **rerank against the ORIGINAL question** → top 5 → LLM.
+**Where it sits:** rewrites → hybrid retrieve each → RRF (Reciprocal Rank Fusion) → **rerank against the ORIGINAL question** → top 5 → LLM (Large Language Model).
 
 **Why fusion isn't enough (the key insight)**
 - Fusion is a **popularity vote**; nobody read the chunk next to the question.
@@ -65,7 +66,7 @@ Ask an LLM to score or order candidates (pointwise, pairwise or listwise). Stron
 
 ### Interviewer follow-ups
 - **"Rerank against the original query or the rewrite?"** The standalone rewrite if the original is a follow-up like "what about annual?"; otherwise the user's original wording. Either way, not one of the multi-query variants.
-- **"How do you show the reranker helps?"** Golden set: MRR and Recall@5 before and after. The typical result is the right chunk moving from position 4-10 up to 1-2.
+- **"How do you show the reranker helps?"** Golden set: MRR (Mean Reciprocal Rank) and Recall@5 before and after. The typical result is the right chunk moving from position 4-10 up to 1-2.
 
 ### Terms explained
 

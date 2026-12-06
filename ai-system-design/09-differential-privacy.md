@@ -5,18 +5,23 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Differential privacy, PII.
+> **New here:** Differential privacy, PII (Personally Identifiable Information).
 >
 > **Recap from earlier chapters:** [Prompt injection](08-prompt-injection.md) (ch. 8)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Calibration**, explained fully in [ch. 10](10-calibration.md): making a model's stated confidence match how often it is actually right.
-> - **RAG** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
+> - **RAG (Retrieval-Augmented Generation)** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
 > - **Fine-tuning** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): further training a model on your own examples so its weights change (good for style, bad for changing facts).
-> - **ACL filtering** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+> - **ACL (Access Control List) filtering** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
 <!-- /terms -->
 
+
 **Concept.** A guarantee that the output (a statistic or a trained model) barely changes whether or not **any one person's** data was included, so no one can tell if you were in the data.
+
+<!-- why -->
+**DP-SGD = Differentially Private Stochastic Gradient Descent:** the normal training algorithm (SGD) with each step made differentially private by clipping and noise. "Differential" refers to the *difference* of one person's record: the output barely changes whether that record is in or out.
+
 
 ![](diagrams/dp.png)
 
@@ -26,9 +31,9 @@
 - **ε (epsilon)** = privacy budget. Smaller means more noise, more privacy, less accuracy.
 - **DP-SGD:** clip each example's gradient, add noise, track ε (Opacus).
 - Used by Apple, Google and the US Census.
-- For RAG the bigger risk is retrieving docs the user can't see, so use ACL filters too.
+- For RAG (Retrieval-Augmented Generation) the bigger risk is retrieving docs the user can't see, so use ACL (Access Control List) filters too.
 
-> **Say it:** "If we fine-tune on user data I'd redact PII and use DP-SGD so the model can't memorize records. For RAG, ACL filtering happens in the retriever."
+> **Say it:** "If we fine-tune on user data I'd redact PII (Personally Identifiable Information) and use DP-SGD so the model can't memorize records. For RAG, ACL filtering happens in the retriever."
 
 
 
@@ -51,7 +56,7 @@
 | Machine unlearning | Removing a person's influence after training (hard; RAG makes deletion easy, which is another argument for RAG over fine-tuning on personal data) |
 
 ### Interviewer follow-ups
-- **"A user requests deletion (GDPR). What do you do?"** Delete from the source, all indexes and caches, and logs as policy allows. If their data was used in fine-tuning, you may need to retrain; that's why personal data should flow through RAG, not into weights.
+- **"A user requests deletion (GDPR (General Data Protection Regulation)). What do you do?"** Delete from the source, all indexes and caches, and logs as policy allows. If their data was used in fine-tuning, you may need to retrain; that's why personal data should flow through RAG, not into weights.
 - **"Can a model memorise training data?"** Yes, especially rare or repeated strings (keys, emails). Mitigations: dedupe training data, PII filtering, DP training, and output filters.
 
 ### Terms explained

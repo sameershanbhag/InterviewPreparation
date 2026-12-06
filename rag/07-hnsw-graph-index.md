@@ -5,17 +5,22 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** HNSW.
+> **New here:** HNSW (Hierarchical Navigable Small World).
 >
-> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (approximate nearest neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3) · [IVF](06-ivf-clustering.md) (ch. 6)
+> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (Approximate Nearest Neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3) · [IVF (Inverted File index)](06-ivf-clustering.md) (ch. 6)
 >
 > **Used here before its own chapter (quick explainer):**
-> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **BM25 (Best Matching 25)**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
 > - **Inverted index**, explained fully in [ch. 8](08-bm25-keyword-search.md): a word → list-of-chunks lookup table (like a textbook's back index) that keyword search runs on.
 > - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
 <!-- /terms -->
 
+
 **Concept.** Every chunk is a node linked to its nearest neighbours. Search = **greedy walk**: step to whichever neighbour is closer to the query, and stop when none is. Higher layers are sparse with long links, so you take big strides first.
+
+<!-- why -->
+**Why it's called HNSW (Hierarchical Navigable Small World).** **Small world** comes from the "six degrees of separation" idea: in a small-world network, any two nodes are connected by a short chain of hops because most links are local but a few are long-range shortcuts. **Navigable** means you can find that short path greedily, using only local information ("which neighbour is closer to the target?"). **Hierarchical** means those long-range shortcuts are organised into layers (sparse top layers with long links, dense bottom layer with short links), so search starts with big jumps and refines downward.
+
 
 ![](diagrams/hnsw.png)
 
@@ -66,6 +71,6 @@
 
 **Filtered HNSW.** The graph walk skips (or deprioritises) nodes that fail the filter while still using them as stepping stones, so you get k valid results without post-filtering. Qdrant, Weaviate, Milvus and pgvector (iterative scan) support variants of this.
 
-**Recall@10 (for ANN).** Of the true 10 nearest neighbours (found by brute force), how many did the index return? 9 of 10 = 0.9.
+**Recall@10 (for ANN (Approximate Nearest Neighbour)).** Of the true 10 nearest neighbours (found by brute force), how many did the index return? 9 of 10 = 0.9.
 
 <p class="nav">← Previous: <a href="06-ivf-clustering.md">6. IVF: Clustering Index ("the Supermarket")</a> &nbsp;|&nbsp; Next: <a href="08-bm25-keyword-search.md">8. BM25 and the Inverted Index</a> →</p>

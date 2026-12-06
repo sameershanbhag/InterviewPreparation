@@ -5,17 +5,22 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Hybrid search, RRF (reciprocal rank fusion).
+> **New here:** Hybrid search, RRF (Reciprocal Rank Fusion).
 >
-> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [Cosine similarity](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25](08-bm25-keyword-search.md) (ch. 8) · [Inverted index](08-bm25-keyword-search.md) (ch. 8)
+> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [Cosine similarity](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25 (Best Matching 25)](08-bm25-keyword-search.md) (ch. 8) · [Inverted index](08-bm25-keyword-search.md) (ch. 8)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
-> - **ACL filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+> - **ACL (Access Control List) filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
 <!-- /terms -->
 
-**Concept.** Run **BM25 and vector search separately**, then **merge the two ranked lists**. They don't blend inside one index.
+
+**Concept.** Run **BM25 (Best Matching 25) and vector search separately**, then **merge the two ranked lists**. They don't blend inside one index.
+
+<!-- why -->
+**Why it's called RRF (Reciprocal Rank Fusion).** Each result scores the **reciprocal** (1 / x) of its **rank**, and the lists are **fused** by adding those scores.
+
 
 ![](diagrams/hybrid_rrf.png)
 
@@ -75,7 +80,7 @@ k = 60 smooths things so the gap between rank 1 and rank 2 isn't huge; agreement
 *Example:* BM25 scores [18.3, 12.1, 4.0] → [1.0, 0.57, 0]. Cosine [0.82, 0.80, 0.71] → [1.0, 0.82, 0].
 *Weakness:* the top result always becomes 1.0, even if it's bad; one outlier squashes everything else.
 
-**Sparse vs dense vectors.** Dense: every one of ~1,024 numbers is filled (embeddings). Sparse: tens of thousands of dimensions (one per vocabulary word) but almost all zero (BM25, SPLADE). Vector DBs store sparse vectors as (index, value) pairs.
+**Sparse vs dense vectors.** Dense: every one of ~1,024 numbers is filled (embeddings). Sparse: tens of thousands of dimensions (one per vocabulary word) but almost all zero (BM25, SPLADE (SParse Lexical AnD Expansion model)). Vector DBs store sparse vectors as (index, value) pairs.
 
 **Query router for hybrid weight.** A simple rule or classifier inspects the query: if it contains IDs, codes or quoted phrases, give BM25 more weight; if it's a natural-language question, give dense more weight.
 

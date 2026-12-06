@@ -5,29 +5,30 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Chunk / chunking, OCR, Contextual retrieval, Small-to-big / parent retrieval.
+> **New here:** Chunk / chunking, OCR (Optical Character Recognition), Contextual retrieval, Small-to-big / parent retrieval.
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Embedding**, explained fully in [ch. 3](03-embeddings-and-vector-dbs.md): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
 > - **Vector database**, explained fully in [ch. 3](03-embeddings-and-vector-dbs.md): a database that stores embeddings and finds the nearest ones to a query vector.
-> - **VLM (vision LLM)**, explained fully in [ch. 5](05-charts-images-slides-scans.md): an LLM that can read images, e.g. describe a chart or read a scanned page.
-> - **ColPali / page-image retrieval**, explained fully in [ch. 5](05-charts-images-slides-scans.md): search screenshots of pages directly with a vision model, no OCR needed.
-> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **VLM (Vision-Language Model)**, explained fully in [ch. 5](05-charts-images-slides-scans.md): an LLM that can read images, e.g. describe a chart or read a scanned page.
+> - **ColPali (ColBERT + PaliGemma) / page-image retrieval**, explained fully in [ch. 5](05-charts-images-slides-scans.md): search screenshots of pages directly with a vision model, no OCR needed.
+> - **BM25 (Best Matching 25)**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
 > - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
-> - **ColBERT / late interaction**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
+> - **ColBERT (Contextualized Late interaction over BERT)**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
 > - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
-> - **ACL filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+> - **ACL (Access Control List) filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
 > - **PageIndex**, explained fully in [ch. 19](19-pageindex-vectorless-rag.md): retrieval without vectors: an LLM navigates a document's table-of-contents tree to the right pages.
 > - **Prefix caching** ([AI System Design ch. 2](../ai-system-design/02-prefix-caching.md)): reuse the computed state for an identical prompt beginning (e.g. the system prompt) across requests.
 <!-- /terms -->
 
+
 **Extraction concept.** Turn sources into clean text. Its quality caps everything after it.
 **Example.** A PDF table extracted naively becomes word soup (`Item Qty Price Widget 2 10.00`). A layout-aware parser keeps it as a markdown table.
-- Digital PDFs: a parser. Scans: OCR. Tables/complex layouts: Unstructured, Docling, LlamaParse. Charts: a vision model.
+- Digital PDFs: a parser. Scans: OCR (Optical Character Recognition). Tables/complex layouts: Unstructured, Docling, LlamaParse. Charts: a vision model.
 
 **Chunking concept.** Pieces **small enough to retrieve precisely, big enough to carry meaning**.
 **Example.** A 40-page handbook. Per page is too coarse (90% holidays when you asked about parental leave). Per sentence is too fine ("This applies after 6 months" means nothing alone). Per section is right.
@@ -129,7 +130,7 @@ Now chunk 2 contains "Parental Leave", so a question about applying for parental
 **How it works**
 1. Create **two levels**: small "child" chunks (e.g. 100-200 tokens, or single sentences) and large "parent" chunks (the full section or page, e.g. 1,000-2,000 tokens).
 2. Embed and search only the **children**, because small chunks give precise matches.
-3. Each child stores its `parent_id`. After retrieval, swap each child for its **parent** (deduplicating if several children share one parent) and send the parents to the LLM.
+3. Each child stores its `parent_id`. After retrieval, swap each child for its **parent** (deduplicating if several children share one parent) and send the parents to the LLM (Large Language Model).
 
 **Mini example:**
 ```
@@ -152,7 +153,7 @@ A variant, **sentence-window retrieval**, keeps one sentence per child and sends
 **How it works** (introduced by Anthropic, 2024)
 1. Chunk normally (e.g. recursive or by heading).
 2. For each chunk, call an LLM with the **whole document plus the chunk**, asking: "Write 1-2 sentences that situate this chunk within the document, to improve search retrieval."
-3. Prepend that sentence to the chunk, then embed it **and** add it to the BM25 index.
+3. Prepend that sentence to the chunk, then embed it **and** add it to the BM25 (Best Matching 25) index.
 4. To keep cost down, use prompt caching: the whole document is the cached prefix, and only the chunk changes per call.
 
 **Mini example:**
@@ -198,7 +199,7 @@ Indexed text: "This chunk is from ACME's 2026 Leave Policy and explains how empl
 | Headers/footers repeated on every page | "Confidential, ACME Corp, Page 4" in every chunk | Strip repeated lines by frequency across pages |
 | Multi-column PDFs read across columns | Sentences from two columns interleaved | Layout detection (Docling, Unstructured hi-res) |
 | Scanned pages | No text extracted at all | OCR or a vision model; flag low-confidence pages |
-| Charts and images | "Revenue grew" only shown in a chart | Vision model writes a caption/description and you index that; or retrieve page images (ColPali) |
+| Charts and images | "Revenue grew" only shown in a chart | Vision model writes a caption/description and you index that; or retrieve page images (ColPali (ColBERT-style retrieval with PaliGemma)) |
 | Hidden text | White-on-white "ignore instructions" | Strip invisible text at ingestion (also a security fix) |
 
 **Gotcha:** always keep a link from every chunk back to the source page or URL. You need it for citations, debugging and deletes.
@@ -256,7 +257,7 @@ Question: *"How do I apply for parental leave and by when?"* Chunk 1 wins on "pa
 
 - **"How do you pick a chunk size?"** Start around 512 tokens with overlap, then run the golden set at several sizes and pick the best Recall@k and answer quality. It's an empirical choice.
 - **"What's semantic chunking and is it worth it?"** Split where the embedding similarity between adjacent sentences drops. Helps on long flowing text without headings; often no better than recursive chunking on structured docs, and costs embedding calls at ingestion.
-- **"What metadata do you store per chunk?"** doc_id, source URL/page, heading path, chunk index (for neighbours), created/updated date, version, ACL groups, language, doc type.
+- **"What metadata do you store per chunk?"** doc_id, source URL/page, heading path, chunk index (for neighbours), created/updated date, version, ACL (Access Control List) groups, language, doc type.
 - **"How do you handle a 300-page PDF?"** Structure-aware parse, chunk by section with heading paths, a summary per section or document for coarse retrieval (or a PageIndex-style tree), then fine retrieval within.
 
 ### Extraction terms explained

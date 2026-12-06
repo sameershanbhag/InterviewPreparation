@@ -5,13 +5,14 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Recall@k, MRR, Faithfulness, Golden set, LLM-as-judge.
+> **New here:** Recall@k, MRR (Mean Reciprocal Rank), Faithfulness, Golden set, LLM-as-judge.
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Reranking](12-reranking.md) (ch. 12) · [Grounding](14-prompt-assembly.md) (ch. 14)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (Reciprocal Rank Fusion)](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Reranking](12-reranking.md) (ch. 12) · [Grounding](14-prompt-assembly.md) (ch. 14)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Calibration** ([AI System Design ch. 10](../ai-system-design/10-calibration.md)): making a model's stated confidence match how often it is actually right.
 <!-- /terms -->
+
 
 **Concept.** Measure **retrieval** and **generation** separately. If the right chunk isn't retrieved, no prompt fix helps.
 
@@ -19,14 +20,14 @@
 
 | Layer | Metric |
 |---|---|
-| Retrieval | **Recall@k**, **MRR** (rank 1 → 1, rank 2 → 0.5…), nDCG |
+| Retrieval | **Recall@k**, **MRR** (Mean Reciprocal Rank) (rank 1 → 1, rank 2 → 0.5…), nDCG (normalized Discounted Cumulative Gain) |
 | Generation | **Faithfulness** (every claim supported), **answer relevance** |
 | Online | Thumbs up/down, "no answer" rate, rephrase rate, escalations |
 | Tools | Ragas, TruLens, DeepEval, LLM-as-judge |
 
 **Build the golden set:** real questions from logs or experts (200-500), bootstrapped with LLM-generated questions per chunk and human-reviewed. Rerun it on every change.
 
-> **Say it:** "I evaluate retrieval with Recall@k and MRR and generation with faithfulness on a golden set, run on every change like CI."
+> **Say it:** "I evaluate retrieval with Recall@k and MRR and generation with faithfulness on a golden set, run on every change like CI (Continuous Integration)."
 
 
 
@@ -48,7 +49,7 @@
 1. Collect real questions from search logs, support tickets, or subject-matter experts (aim for 200-500).
 2. Cover the mix: simple lookups, multi-hop, comparisons, no-answer questions (to test abstention), ambiguous questions, recent-document questions.
 3. Label the relevant chunk IDs and a reference answer for each.
-4. Bootstrap with an LLM: generate questions per chunk, then have humans review and remove trivial ones.
+4. Bootstrap with an LLM (Large Language Model): generate questions per chunk, then have humans review and remove trivial ones.
 5. Version it; add every production failure you fix.
 
 ### LLM-as-judge: how to make it trustworthy

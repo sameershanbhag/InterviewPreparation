@@ -5,16 +5,21 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** BM25, Inverted index.
+> **New here:** BM25 (Best Matching 25), Inverted index.
 >
-> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [HNSW](07-hnsw-graph-index.md) (ch. 7)
+> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [HNSW (Hierarchical Navigable Small World)](07-hnsw-graph-index.md) (ch. 7)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
-> - **RRF (reciprocal rank fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
+> - **RRF (Reciprocal Rank Fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
 <!-- /terms -->
 
-**Concept.** BM25 is a **scoring formula** for keyword matching. The **inverted index** is the structure it runs on: like a textbook's back index, word → list of chunks.
+
+**Concept.** BM25 (Best Matching 25) is a **scoring formula** for keyword matching. The **inverted index** is the structure it runs on: like a textbook's back index, word → list of chunks.
+
+<!-- why -->
+**Why it's called BM25 (Best Matching 25).** "BM" stands for Best Matching, a family of ranking functions from the Okapi information retrieval system (1980s-90s). 25 is simply the version number of the variant that worked best and became the standard.
+
 
 **Simple example.** Search "error 5041". The index instantly returns the 7 chunks containing "5041", and BM25 orders them.
 
@@ -24,7 +29,7 @@
 3. **How long** is the chunk? Two mentions in a short page beat two in a 100-page manual.
 
 **Strength:** exact tokens (codes, names, IDs). **Weakness:** no idea that "password" ≈ "credentials".
-HNSW is only for vectors; keyword search uses its own inverted index. In Postgres that's full-text search with a GIN index.
+HNSW (Hierarchical Navigable Small World) is only for vectors; keyword search uses its own inverted index. In Postgres that's full-text search with a GIN index.
 
 > **Say it:** "BM25 scores term frequency, rarity and length over an inverted index. It catches exact identifiers that embeddings miss."
 
@@ -49,7 +54,7 @@ For each query term: `IDF(term) × (tf × (k1 + 1)) / (tf + k1 × (1 − b + b �
 | Other languages | Chinese/Japanese have no spaces | Language-specific tokenizers |
 
 ### Learned sparse retrieval (good to name-drop)
-**SPLADE** and similar models produce sparse vectors like BM25 but *learned*, so they add related terms ("laptop" also activates "notebook"). Keeps exact matching and the inverted index, gains some semantics. Milvus, Qdrant, Elasticsearch (ELSER) and Pinecone support sparse vectors.
+**SPLADE** (SParse Lexical AnD Expansion model) and similar models produce sparse vectors like BM25 but *learned*, so they add related terms ("laptop" also activates "notebook"). Keeps exact matching and the inverted index, gains some semantics. Milvus, Qdrant, Elasticsearch (ELSER) and Pinecone support sparse vectors.
 
 ### Interviewer follow-ups
 - **"Why keep BM25 in 2026?"** It's cheap, explainable, needs no GPU, and still beats embeddings on exact identifiers, rare terms and out-of-domain jargon. Hybrid reliably beats either alone.

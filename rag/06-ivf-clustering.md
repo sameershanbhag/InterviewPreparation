@@ -5,16 +5,22 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** IVF.
+> **New here:** IVF (Inverted File index).
 >
-> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (approximate nearest neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (Approximate Nearest Neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3)
 >
 > **Used here before its own chapter (quick explainer):**
-> - **HNSW**, explained fully in [ch. 7](07-hnsw-graph-index.md): a layered graph index that walks from far-reaching links to local ones to find nearest vectors fast ("flight, train, taxi").
+> - **HNSW (Hierarchical Navigable Small World)**, explained fully in [ch. 7](07-hnsw-graph-index.md): a layered graph index that walks from far-reaching links to local ones to find nearest vectors fast ("flight, train, taxi").
+> - **Inverted index**, explained fully in [ch. 8](08-bm25-keyword-search.md): a word → list-of-chunks lookup table (like a textbook's back index) that keyword search runs on.
 > - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
 <!-- /terms -->
 
+
 **Concept.** Group all vectors into clusters, each with a **centroid** (the "aisle sign"). At query time, compare with the centroids only, open the closest few clusters, and search inside them.
+
+<!-- why -->
+**Why it's called IVF (Inverted File).** Borrowed from keyword search's *inverted index* (word → list of documents). Here it's cluster → list of vectors in that cluster. You "invert" the lookup: instead of scanning every vector, you go from the cluster to its list.
+
 
 ![](diagrams/ivf.png)
 
@@ -23,7 +29,7 @@
 **How it works**
 - **Failure mode:** oat milk stocked in the cereal aisle. A chunk near a cluster boundary can sit in an aisle you didn't open.
 - **The dial:** `nprobe` = how many aisles to open. More = slower but better recall.
-- Lower memory than HNSW (especially with PQ compression). Good for huge, memory-constrained corpora.
+- Lower memory than HNSW (Hierarchical Navigable Small World) (especially with PQ (Product Quantization) compression). Good for huge, memory-constrained corpora.
 
 > **Say it:** "IVF clusters vectors and searches only the nearest clusters; nprobe trades speed for recall."
 
@@ -48,11 +54,11 @@
 
 ### IVF vs HNSW: when to pick which
 - **HNSW:** default for most apps; great recall/latency; easy incremental inserts; memory hungry.
-- **IVF(-PQ):** billions of vectors, tight memory, GPU search (FAISS GPU), batch workloads.
+- **IVF(-PQ):** billions of vectors, tight memory, GPU search (FAISS (Facebook AI Similarity Search) GPU), batch workloads.
 - **DiskANN:** graph index that lives mostly on SSD; huge corpora at lower RAM cost.
 
 ### Interviewer follow-ups
-- **"How do you measure ANN quality?"** Recall@k against brute-force results on a sample of queries, plus p95/p99 latency. Tune nprobe/ef_search to hit both.
+- **"How do you measure ANN (Approximate Nearest Neighbour) quality?"** Recall@k against brute-force results on a sample of queries, plus p95/p99 latency. Tune nprobe/ef_search to hit both.
 - **"Your index is 2 TB of vectors. What now?"** Quantize (PQ or int8/binary with rescoring), shard across nodes, consider DiskANN, or cut dimensions with Matryoshka embeddings.
 
 ### Terms explained

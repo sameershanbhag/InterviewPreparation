@@ -5,15 +5,20 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Prefix caching, KV cache.
+> **New here:** Prefix caching, KV (Key-Value) cache.
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Speculative decoding**, explained fully in [ch. 3](03-speculative-decoding.md): a small model guesses several tokens and the big model checks them in one pass; same output, faster.
-> - **RAG** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
+> - **RAG (Retrieval-Augmented Generation)** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
 > - **Semantic cache** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): reuse a stored answer when a new question is nearly identical to an old one.
 <!-- /terms -->
 
-**Concept.** When many requests start with the **same prompt prefix** (system prompt, tool definitions), compute its KV cache once and reuse it, instead of re-reading those tokens every time.
+
+**Concept.** When many requests start with the **same prompt prefix** (system prompt, tool definitions), compute its KV (Key-Value) cache once and reuse it, instead of re-reading those tokens every time.
+
+<!-- why -->
+**KV cache = Key-Value cache:** in attention, each token produces a **key** (what it offers to be matched on) and a **value** (the information it passes on). Caching them avoids recomputing the prompt.
+
 
 ![](diagrams/prefix_cache.png)
 
@@ -44,11 +49,11 @@
 | Hit rate near zero | Timestamp, user name or request ID at the top of the prompt | Move all dynamic content to the end |
 | Hit rate drops after a deploy | Prompt text or tool order changed | Expected; keep the static prefix stable, version it |
 | Cache misses across servers (self-hosted) | Requests with the same prefix land on different GPUs | **Prefix-aware routing**: send same-prefix requests to the same replica |
-| Memory pressure (self-hosted) | KV cache for many prefixes fills GPU memory | Eviction policy (LRU), limit cached prefixes |
+| Memory pressure (self-hosted) | KV cache for many prefixes fills GPU memory | Eviction policy (LRU (Least Recently Used)), limit cached prefixes |
 
 ### Interviewer follow-ups
 - **"Prefix cache vs semantic cache?"** Prefix cache reuses computation for identical prompt *beginnings*; the answer is still generated fresh. Semantic cache returns a stored *answer* for a similar question; it's faster but can be stale or wrong for subtly different questions.
-- **"How do you design a RAG prompt for caching?"** System prompt + tool schemas + few-shot examples first, retrieved docs next, conversation, then the question. If many users query the same doc, put that doc in the cached section.
+- **"How do you design a RAG (Retrieval-Augmented Generation) prompt for caching?"** System prompt + tool schemas + few-shot examples first, retrieved docs next, conversation, then the question. If many users query the same doc, put that doc in the cached section.
 
 ### Terms explained
 

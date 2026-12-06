@@ -13,6 +13,7 @@
 > - **Canary rollout**, explained fully in [ch. 12](12-canary-deployments-for-prompts.md): ship a change to a small slice of traffic first, compare metrics, then expand or roll back.
 <!-- /terms -->
 
+
 **Concept.** Wrap any model so it outputs a **set** of answers with a guarantee: "the true answer is in this set 90% of the time."
 
 ![](diagrams/conformal.png)
