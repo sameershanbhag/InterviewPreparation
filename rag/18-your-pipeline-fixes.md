@@ -2,6 +2,15 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 7: Production and the Interview · Chapter 18 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25](08-bm25-keyword-search.md) (ch. 8) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (reciprocal rank fusion)](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Multi-query / RAG fusion](10-query-techniques.md) (ch. 10) · [Cross-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11) · [Reranking](12-reranking.md) (ch. 12) · [Recall@k](15-rag-evaluation.md) (ch. 15) · [MRR](15-rag-evaluation.md) (ch. 15) · [Golden set](15-rag-evaluation.md) (ch. 15)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **PageIndex**, explained fully in [ch. 19](19-pageindex-vectorless-rag.md): retrieval without vectors: an LLM navigates a document's table-of-contents tree to the right pages.
+<!-- /terms -->
+
 **What you have (Milvus):** the LLM rewrites each question into 2-3 standalone versions → search each → your own RRF → send to the LLM.
 
 ![](diagrams/sameer_pipeline.png)

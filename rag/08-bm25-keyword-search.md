@@ -2,6 +2,18 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 3: Finding the Right Chunks · Chapter 8 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** BM25, Inverted index.
+>
+> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [HNSW](07-hnsw-graph-index.md) (ch. 7)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
+> - **RRF (reciprocal rank fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
+<!-- /terms -->
+
 **Concept.** BM25 is a **scoring formula** for keyword matching. The **inverted index** is the structure it runs on: like a textbook's back index, word → list of chunks.
 
 **Simple example.** Search "error 5041". The index instantly returns the 7 chunks containing "5041", and BM25 orders them.

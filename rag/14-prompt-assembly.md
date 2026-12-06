@@ -2,6 +2,20 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 5: Generating the Answer · Chapter 14 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Lost in the middle, Grounding.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Reranking](12-reranking.md) (ch. 12) · [ColBERT / late interaction](13-colbert-late-interaction.md) (ch. 13)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Faithfulness**, explained fully in [ch. 15](15-rag-evaluation.md): share of the answer's claims that are supported by the retrieved text.
+> - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
+> - **LLM-as-judge**, explained fully in [ch. 15](15-rag-evaluation.md): using a strong LLM with a rubric to grade answers at scale.
+> - **Prompt injection** ([AI System Design ch. 8](../ai-system-design/08-prompt-injection.md)): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
+<!-- /terms -->
+
 **1. Delimiters + metadata.** Chunk 1 says the refund window is 30 days; an older chunk says 14. Concatenated, they read as one contradiction. With labels, the model sees two sources and resolves by date.
 ```
 <doc id="1" source="refund-policy" updated="2026-03">...30 days...</doc>

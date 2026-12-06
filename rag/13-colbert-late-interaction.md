@@ -2,6 +2,14 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 4: Making Retrieval Smarter · Chapter 13 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** ColBERT / late interaction.
+>
+> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3) · [ColPali / page-image retrieval](05-charts-images-slides-scans.md) (ch. 5) · [BM25](08-bm25-keyword-search.md) (ch. 8) · [Bi-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11) · [Cross-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11) · [Reranking](12-reranking.md) (ch. 12)
+<!-- /terms -->
+
 **Concept.** Keep **one vector per token** instead of one per document. Each query token finds its best-matching document token (MaxSim), and the scores are summed. It sits between a bi-encoder and a cross-encoder.
 
 ![](diagrams/colbert.png)

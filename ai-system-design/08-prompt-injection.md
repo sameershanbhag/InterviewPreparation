@@ -2,6 +2,19 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 4: Safety and Privacy · Chapter 8 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Prompt injection.
+>
+> **Recap from earlier chapters:** [Backpressure / rate limits](04-backpressure.md) (ch. 4) · [Saga](07-saga.md) (ch. 7)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Differential privacy**, explained fully in [ch. 9](09-differential-privacy.md): adding calibrated noise so no single person's data can be recovered from the output.
+> - **PII**, explained fully in [ch. 9](09-differential-privacy.md): personally identifiable information: names, emails, card numbers and so on.
+> - **RAG** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
+<!-- /terms -->
+
 **Concept.** Untrusted text gets treated as **instructions**. LLMs can't reliably tell data from commands, so anything in the context window is attack surface.
 
 ![](diagrams/prompt_injection.png)

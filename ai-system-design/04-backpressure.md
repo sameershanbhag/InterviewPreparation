@@ -2,6 +2,19 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 3: Staying Up Under Load · Chapter 4 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Backpressure / rate limits.
+>
+> **Recap from earlier chapters:** [Speculative decoding](03-speculative-decoding.md) (ch. 3)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Bulkhead**, explained fully in [ch. 5](05-bulkhead.md): separate resource pools per dependency so one failure can't exhaust everything.
+> - **Circuit breaker**, explained fully in [ch. 5](05-bulkhead.md): stop calling a failing dependency for a while and fail fast instead.
+> - **Embedding** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
+<!-- /terms -->
+
 **Concept.** When requests arrive faster than you can process them, push back ("slow down") instead of accepting everything until you crash.
 
 ![](diagrams/backpressure.png)

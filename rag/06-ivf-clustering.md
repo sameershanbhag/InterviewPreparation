@@ -2,6 +2,18 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 3: Finding the Right Chunks · Chapter 6 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** IVF.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (approximate nearest neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **HNSW**, explained fully in [ch. 7](07-hnsw-graph-index.md): a layered graph index that walks from far-reaching links to local ones to find nearest vectors fast ("flight, train, taxi").
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+<!-- /terms -->
+
 **Concept.** Group all vectors into clusters, each with a **centroid** (the "aisle sign"). At query time, compare with the centroids only, open the closest few clusters, and search inside them.
 
 ![](diagrams/ivf.png)

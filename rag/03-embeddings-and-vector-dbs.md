@@ -2,6 +2,24 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 3 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Embedding, Vector database, Cosine similarity, ANN (approximate nearest neighbour), Quantization.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Fine-tuning](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **IVF**, explained fully in [ch. 6](06-ivf-clustering.md): an index that groups vectors into clusters and only searches the closest few clusters ("read the aisle signs").
+> - **HNSW**, explained fully in [ch. 7](07-hnsw-graph-index.md): a layered graph index that walks from far-reaching links to local ones to find nearest vectors fast ("flight, train, taxi").
+> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
+> - **HyDE**, explained fully in [ch. 10](10-query-techniques.md): have an LLM write a fake answer and search with that, since it looks more like a real document.
+> - **Cross-encoder**, explained fully in [ch. 11](11-bi-encoder-vs-cross-encoder.md): reads the query and a document together and scores relevance (slow, precise).
+> - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+> - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
+<!-- /terms -->
+
 **Concept.** An embedding model turns text into a vector so that **similar meaning ends up nearby**.
 
 **Simple example.** "How do I reset my password?" and "Account recovery steps" share no words but sit close together. "Office parking rules" is far away.
@@ -10,7 +28,7 @@
 - Nearness is a computed number (cosine similarity), in 768-3,072 dimensions instead of 2.
 - Hosted (OpenAI, Cohere, Voyage) for quality without ops; self-host (BGE, E5) when data can't leave your network or volume is huge.
 - Same model for queries and docs. Changing models means re-embedding everything, so version the index.
-- **Weakness:** exact tokens (error codes, part numbers). That's why BM25 is added.
+- **Weakness:** exact tokens (error codes, part numbers). That's why we pair embeddings with **BM25**, classic keyword search that ranks chunks literally containing the query's rarest words (full explanation in [chapter 8](08-bm25-keyword-search.md)).
 
 **Vector DBs:** Pinecone, Weaviate, Qdrant, Milvus; pgvector if you're on Postgres; FAISS flat for small corpora.
 **Brute force** (compare against everything) is exact, and fine up to ~100k chunks. Beyond that, use **approximate nearest neighbour (ANN)**: IVF or HNSW.

@@ -2,6 +2,19 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 3: Staying Up Under Load · Chapter 5 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Bulkhead, Circuit breaker.
+>
+> **Recap from earlier chapters:** [Backpressure / rate limits](04-backpressure.md) (ch. 4)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **CQRS**, explained fully in [ch. 6](06-cqrs.md): separate the write side (source of truth) from read-optimised copies such as search indexes.
+> - **Embedding** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
+> - **Reranking** ([RAG book ch. 12](../rag/12-reranking.md)): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+<!-- /terms -->
+
 **Concept.** Split resources into **isolated pools** (like watertight compartments in a ship) so one failing dependency can't sink everything.
 
 ![](diagrams/bulkhead.png)

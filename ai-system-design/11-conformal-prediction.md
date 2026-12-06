@@ -2,6 +2,17 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 5: Trust and Rollout · Chapter 11 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Conformal prediction.
+>
+> **Recap from earlier chapters:** [Calibration](10-calibration.md) (ch. 10)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Canary rollout**, explained fully in [ch. 12](12-canary-deployments-for-prompts.md): ship a change to a small slice of traffic first, compare metrics, then expand or roll back.
+<!-- /terms -->
+
 **Concept.** Wrap any model so it outputs a **set** of answers with a guarantee: "the true answer is in this set 90% of the time."
 
 ![](diagrams/conformal.png)

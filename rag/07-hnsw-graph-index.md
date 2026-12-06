@@ -2,6 +2,19 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 3: Finding the Right Chunks · Chapter 7 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** HNSW.
+>
+> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (approximate nearest neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3) · [IVF](06-ivf-clustering.md) (ch. 6)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **Inverted index**, explained fully in [ch. 8](08-bm25-keyword-search.md): a word → list-of-chunks lookup table (like a textbook's back index) that keyword search runs on.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+<!-- /terms -->
+
 **Concept.** Every chunk is a node linked to its nearest neighbours. Search = **greedy walk**: step to whichever neighbour is closer to the query, and stop when none is. Higher layers are sparse with long links, so you take big strides first.
 
 ![](diagrams/hnsw.png)

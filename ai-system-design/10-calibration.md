@@ -2,6 +2,18 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 5: Trust and Rollout · Chapter 10 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Calibration.
+>
+> **Recap from earlier chapters:** [Differential privacy](09-differential-privacy.md) (ch. 9)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Conformal prediction**, explained fully in [ch. 11](11-conformal-prediction.md): output a set of answers guaranteed to contain the right one, e.g. 90% of the time.
+> - **Reranking** ([RAG book ch. 12](../rag/12-reranking.md)): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+<!-- /terms -->
+
 **Concept.** A model is calibrated when its **confidence matches its accuracy**: "90% sure" should be right 90% of the time. LLMs are often **overconfident**.
 
 **Simple example.** A ticket classifier claims 90%+ confidence on 1,000 tickets but only 700 are right. Auto-routing everything above 90% sends 30% of those tickets to the wrong team.

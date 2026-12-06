@@ -2,6 +2,22 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 7: Production and the Interview · Chapter 16 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** ACL filtering, CDC, Semantic cache.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Cosine similarity](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3) · [HNSW](07-hnsw-graph-index.md) (ch. 7) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (reciprocal rank fusion)](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Cross-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11) · [Reranking](12-reranking.md) (ch. 12) · [Grounding](14-prompt-assembly.md) (ch. 14) · [Recall@k](15-rag-evaluation.md) (ch. 15) · [Faithfulness](15-rag-evaluation.md) (ch. 15) · [Golden set](15-rag-evaluation.md) (ch. 15)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Prefix caching** ([AI System Design ch. 2](../ai-system-design/02-prefix-caching.md)): reuse the computed state for an identical prompt beginning (e.g. the system prompt) across requests.
+> - **Backpressure / rate limits** ([AI System Design ch. 4](../ai-system-design/04-backpressure.md)): pushing back (e.g. HTTP 429) when overloaded instead of queueing forever.
+> - **Bulkhead** ([AI System Design ch. 5](../ai-system-design/05-bulkhead.md)): separate resource pools per dependency so one failure can't exhaust everything.
+> - **Prompt injection** ([AI System Design ch. 8](../ai-system-design/08-prompt-injection.md)): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
+> - **PII** ([AI System Design ch. 9](../ai-system-design/09-differential-privacy.md)): personally identifiable information: names, emails, card numbers and so on.
+> - **Canary rollout** ([AI System Design ch. 12](../ai-system-design/12-canary-deployments-for-prompts.md)): ship a change to a small slice of traffic first, compare metrics, then expand or roll back.
+<!-- /terms -->
+
 ![](diagrams/prod_rag.png)
 
 **1. Clarify (with numbers).** Users, corpus size, QPS, p95 latency, freshness, **access control**, risk, budget. Assume e.g. 5M pages, 50 QPS, p95 < 3 s streamed, searchable within 15 min, per-department permissions.

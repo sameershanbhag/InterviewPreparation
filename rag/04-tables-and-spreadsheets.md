@@ -2,6 +2,19 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 2: Business Documents · Chapter 4 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Multi-vector retriever, Text-to-SQL.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
+> - **Prompt injection** ([AI System Design ch. 8](../ai-system-design/08-prompt-injection.md)): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
+<!-- /terms -->
+
 **Concept.** Business knowledge often lives in **tables**: pricing sheets, financial statements, KPI reports, Excel files. Plain text RAG handles them badly. A table's meaning comes from its **rows × columns structure**, and naive extraction or chunking destroys it. There are four main strategies, and the right one depends on whether you need to *find* a table, *read* it, or *calculate* with it.
 
 **Simple example.** "What's the price of the Pro plan for 50 seats in Europe?" The answer sits at the intersection of row "Pro", column "EU, 50 seats" in a pricing table. If the table was extracted as `Plan Basic Pro Enterprise Seats 10 50 ... EUR 9 25 ...`, no retriever and no LLM can reliably find the cell.

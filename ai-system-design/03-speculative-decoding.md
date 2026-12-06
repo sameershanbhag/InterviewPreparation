@@ -2,6 +2,19 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 2: Speed and Cost · Chapter 3 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Speculative decoding.
+>
+> **Recap from earlier chapters:** [Prefix caching](02-prefix-caching.md) (ch. 2)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Backpressure / rate limits**, explained fully in [ch. 4](04-backpressure.md): pushing back (e.g. HTTP 429) when overloaded instead of queueing forever.
+> - **RAG** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
+> - **Quantization** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): storing vector numbers with fewer bits (e.g. 4x smaller) to save memory, with a small accuracy loss.
+<!-- /terms -->
+
 **Concept.** A small **draft model** guesses the next few tokens; the big model **verifies them all in one pass**. Correct guesses are free. The output is identical to the big model alone, just faster.
 
 ![](diagrams/speculative.png)

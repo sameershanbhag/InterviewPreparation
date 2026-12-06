@@ -2,6 +2,29 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 2 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Chunk / chunking, OCR, Contextual retrieval, Small-to-big / parent retrieval.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Embedding**, explained fully in [ch. 3](03-embeddings-and-vector-dbs.md): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
+> - **Vector database**, explained fully in [ch. 3](03-embeddings-and-vector-dbs.md): a database that stores embeddings and finds the nearest ones to a query vector.
+> - **VLM (vision LLM)**, explained fully in [ch. 5](05-charts-images-slides-scans.md): an LLM that can read images, e.g. describe a chart or read a scanned page.
+> - **ColPali / page-image retrieval**, explained fully in [ch. 5](05-charts-images-slides-scans.md): search screenshots of pages directly with a vision model, no OCR needed.
+> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
+> - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+> - **ColBERT / late interaction**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+> - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
+> - **ACL filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+> - **PageIndex**, explained fully in [ch. 19](19-pageindex-vectorless-rag.md): retrieval without vectors: an LLM navigates a document's table-of-contents tree to the right pages.
+> - **Prefix caching** ([AI System Design ch. 2](../ai-system-design/02-prefix-caching.md)): reuse the computed state for an identical prompt beginning (e.g. the system prompt) across requests.
+<!-- /terms -->
+
 **Extraction concept.** Turn sources into clean text. Its quality caps everything after it.
 **Example.** A PDF table extracted naively becomes word soup (`Item Qty Price Widget 2 10.00`). A layout-aware parser keeps it as a markdown table.
 - Digital PDFs: a parser. Scans: OCR. Tables/complex layouts: Unstructured, Docling, LlamaParse. Charts: a vision model.

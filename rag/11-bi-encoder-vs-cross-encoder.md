@@ -2,6 +2,18 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 4: Making Retrieval Smarter · Chapter 11 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Bi-encoder, Cross-encoder.
+>
+> **Recap from earlier chapters:** [Fine-tuning](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [ANN (approximate nearest neighbour)](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25](08-bm25-keyword-search.md) (ch. 8)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+> - **ColBERT / late interaction**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
+<!-- /terms -->
+
 **Concept.** Vector search uses a **bi-encoder**: query and document become vectors *separately*, so they never "see" each other. Results feel close but not right. A **cross-encoder** reads query and document *together* and judges real relevance, but is too slow to run on everything.
 
 ![](diagrams/bi_vs_cross.png)

@@ -2,6 +2,17 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 3: Staying Up Under Load · Chapter 7 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Saga, Idempotency.
+>
+> **Recap from earlier chapters:** [CQRS](06-cqrs.md) (ch. 6)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Prompt injection**, explained fully in [ch. 8](08-prompt-injection.md): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
+<!-- /terms -->
+
 **Concept.** A multi-step transaction across services where every step has an **undo** (compensating action). If a step fails, run the undos in reverse.
 
 ![](diagrams/saga.png)

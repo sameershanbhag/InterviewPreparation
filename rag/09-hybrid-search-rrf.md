@@ -2,6 +2,19 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 3: Finding the Right Chunks · Chapter 9 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Hybrid search, RRF (reciprocal rank fusion).
+>
+> **Recap from earlier chapters:** [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [Cosine similarity](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25](08-bm25-keyword-search.md) (ch. 8) · [Inverted index](08-bm25-keyword-search.md) (ch. 8)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+> - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
+> - **ACL filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+<!-- /terms -->
+
 **Concept.** Run **BM25 and vector search separately**, then **merge the two ranked lists**. They don't blend inside one index.
 
 ![](diagrams/hybrid_rrf.png)

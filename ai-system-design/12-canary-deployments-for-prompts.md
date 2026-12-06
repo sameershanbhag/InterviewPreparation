@@ -2,6 +2,18 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 5: Trust and Rollout · Chapter 12 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Canary rollout.
+>
+> **Recap from earlier chapters:** [Conformal prediction](11-conformal-prediction.md) (ch. 11)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Golden set** ([RAG book ch. 15](../rag/15-rag-evaluation.md)): a fixed set of test questions with known correct sources/answers, used to score every change.
+> - **LLM-as-judge** ([RAG book ch. 15](../rag/15-rag-evaluation.md)): using a strong LLM with a rubric to grade answers at scale.
+<!-- /terms -->
+
 **Concept.** Treat a **prompt change like a code deploy**. Ship it to a small slice of traffic, compare metrics, expand or roll back.
 
 ![](diagrams/canary.png)

@@ -2,6 +2,20 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 4: Safety and Privacy · Chapter 9 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Differential privacy, PII.
+>
+> **Recap from earlier chapters:** [Prompt injection](08-prompt-injection.md) (ch. 8)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Calibration**, explained fully in [ch. 10](10-calibration.md): making a model's stated confidence match how often it is actually right.
+> - **RAG** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
+> - **Fine-tuning** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): further training a model on your own examples so its weights change (good for style, bad for changing facts).
+> - **ACL filtering** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+<!-- /terms -->
+
 **Concept.** A guarantee that the output (a statistic or a trained model) barely changes whether or not **any one person's** data was included, so no one can tell if you were in the data.
 
 ![](diagrams/dp.png)

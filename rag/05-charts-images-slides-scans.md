@@ -2,6 +2,24 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 2: Business Documents · Chapter 5 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** VLM (vision LLM), ColPali / page-image retrieval, Multimodal embeddings.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [OCR](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Vector database](03-embeddings-and-vector-dbs.md) (ch. 3) · [Text-to-SQL](04-tables-and-spreadsheets.md) (ch. 4)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **IVF**, explained fully in [ch. 6](06-ivf-clustering.md): an index that groups vectors into clusters and only searches the closest few clusters ("read the aisle signs").
+> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
+> - **RRF (reciprocal rank fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
+> - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+> - **ColBERT / late interaction**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+> - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
+<!-- /terms -->
+
 **Concept.** Business documents are full of things that aren't text: charts in reports, diagrams, slide decks, screenshots, scanned forms. There are three ways to make them retrievable: **(A) convert them to text**, **(B) embed images directly with a multimodal embedding model**, or **(C) treat every page as an image** (ColPali-style). At answer time you can also **send the image itself to a vision LLM**.
 
 ![](diagrams/multimodal_options.png)

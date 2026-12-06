@@ -2,6 +2,20 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 4: Making Retrieval Smarter · Chapter 10 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Query rewriting, Multi-query / RAG fusion, HyDE.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [BM25](08-bm25-keyword-search.md) (ch. 8) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (reciprocal rank fusion)](09-hybrid-search-rrf.md) (ch. 9)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Bi-encoder**, explained fully in [ch. 11](11-bi-encoder-vs-cross-encoder.md): embeds the query and the document separately, then compares vectors (fast, rough).
+> - **Cross-encoder**, explained fully in [ch. 11](11-bi-encoder-vs-cross-encoder.md): reads the query and a document together and scores relevance (slow, precise).
+> - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+<!-- /terms -->
+
 **Concept.** Improve the *question* before retrieving.
 
 | Technique | Simple example | Use when |

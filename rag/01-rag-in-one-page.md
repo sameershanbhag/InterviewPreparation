@@ -2,6 +2,27 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 1: Foundations · Chapter 1 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** RAG, Fine-tuning, Agentic retrieval.
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Chunk / chunking**, explained fully in [ch. 2](02-extraction-and-chunking.md): splitting documents into small pieces (e.g. ~500 tokens) that can be searched and pasted into a prompt.
+> - **Contextual retrieval**, explained fully in [ch. 2](02-extraction-and-chunking.md): an LLM writes a short "what this chunk is about" note that is added to each chunk before indexing.
+> - **Small-to-big / parent retrieval**, explained fully in [ch. 2](02-extraction-and-chunking.md): search small chunks for precision, then give the LLM the larger section they came from.
+> - **Embedding**, explained fully in [ch. 3](03-embeddings-and-vector-dbs.md): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
+> - **Text-to-SQL**, explained fully in [ch. 4](04-tables-and-spreadsheets.md): the LLM writes a SQL query from a question, the database runs it, and the LLM explains the result.
+> - **BM25**, explained fully in [ch. 8](08-bm25-keyword-search.md): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
+> - **RRF (reciprocal rank fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
+> - **Query rewriting**, explained fully in [ch. 10](10-query-techniques.md): turn a follow-up like "what about annual?" into a standalone search query.
+> - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+> - **Grounding**, explained fully in [ch. 14](14-prompt-assembly.md): instructing and checking that the answer uses only the provided documents.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+> - **ACL filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+<!-- /terms -->
+
 **Concept.** A model only knows its weights plus its prompt. Instead of retraining when documents change, **retrieve** the relevant pieces at question time and **paste them into the prompt**.
 
 ![](diagrams/rag_pipeline.png)

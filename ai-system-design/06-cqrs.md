@@ -2,6 +2,23 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 3: Staying Up Under Load · Chapter 6 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** CQRS.
+>
+> **Recap from earlier chapters:** [Bulkhead](05-bulkhead.md) (ch. 5)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Saga**, explained fully in [ch. 7](07-saga.md): a multi-step process where each step has an undo, run in reverse if a later step fails.
+> - **Idempotency**, explained fully in [ch. 7](07-saga.md): doing the same request twice has the same effect as once (e.g. no double charge on retry).
+> - **RAG** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
+> - **Chunk / chunking** ([RAG book ch. 2](../rag/02-extraction-and-chunking.md)): splitting documents into small pieces (e.g. ~500 tokens) that can be searched and pasted into a prompt.
+> - **Embedding** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
+> - **BM25** ([RAG book ch. 8](../rag/08-bm25-keyword-search.md)): classic keyword search scoring: ranks chunks containing the query's words, weighting rare words most. Searching "error 5041" ranks chunks that literally contain "5041" first.
+> - **CDC** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): change data capture: listen to a source's change log so only edited documents get re-indexed.
+<!-- /terms -->
+
 **Concept.** Separate the **write** side (commands) from the **read** side (queries), each optimized for its job and kept in sync by events.
 
 ![](diagrams/cqrs.png)

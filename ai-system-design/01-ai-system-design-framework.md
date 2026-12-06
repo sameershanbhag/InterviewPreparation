@@ -2,6 +2,32 @@
 
 <p class="crumb">AI System Design: Patterns for Production · Part 1: The Framework · Chapter 1 of 12 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Prefix caching**, explained fully in [ch. 2](02-prefix-caching.md): reuse the computed state for an identical prompt beginning (e.g. the system prompt) across requests.
+> - **Speculative decoding**, explained fully in [ch. 3](03-speculative-decoding.md): a small model guesses several tokens and the big model checks them in one pass; same output, faster.
+> - **Backpressure / rate limits**, explained fully in [ch. 4](04-backpressure.md): pushing back (e.g. HTTP 429) when overloaded instead of queueing forever.
+> - **Bulkhead**, explained fully in [ch. 5](05-bulkhead.md): separate resource pools per dependency so one failure can't exhaust everything.
+> - **Saga**, explained fully in [ch. 7](07-saga.md): a multi-step process where each step has an undo, run in reverse if a later step fails.
+> - **Prompt injection**, explained fully in [ch. 8](08-prompt-injection.md): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
+> - **PII**, explained fully in [ch. 9](09-differential-privacy.md): personally identifiable information: names, emails, card numbers and so on.
+> - **Canary rollout**, explained fully in [ch. 12](12-canary-deployments-for-prompts.md): ship a change to a small slice of traffic first, compare metrics, then expand or roll back.
+> - **Fine-tuning** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): further training a model on your own examples so its weights change (good for style, bad for changing facts).
+> - **Chunk / chunking** ([RAG book ch. 2](../rag/02-extraction-and-chunking.md)): splitting documents into small pieces (e.g. ~500 tokens) that can be searched and pasted into a prompt.
+> - **Embedding** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): a list of numbers representing a text's meaning; similar meanings get nearby vectors ("reset password" ≈ "account recovery").
+> - **Vector database** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): a database that stores embeddings and finds the nearest ones to a query vector.
+> - **Hybrid search** ([RAG book ch. 9](../rag/09-hybrid-search-rrf.md)): run keyword (BM25) and vector search side by side and merge the results.
+> - **Query rewriting** ([RAG book ch. 10](../rag/10-query-techniques.md)): turn a follow-up like "what about annual?" into a standalone search query.
+> - **Reranking** ([RAG book ch. 12](../rag/12-reranking.md)): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
+> - **Grounding** ([RAG book ch. 14](../rag/14-prompt-assembly.md)): instructing and checking that the answer uses only the provided documents.
+> - **Golden set** ([RAG book ch. 15](../rag/15-rag-evaluation.md)): a fixed set of test questions with known correct sources/answers, used to score every change.
+> - **LLM-as-judge** ([RAG book ch. 15](../rag/15-rag-evaluation.md)): using a strong LLM with a rubric to grade answers at scale.
+> - **ACL filtering** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
+> - **CDC** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): change data capture: listen to a source's change log so only edited documents get re-indexed.
+<!-- /terms -->
+
 **Concept.** An 8-step checklist to structure any "design an AI system" answer, so you don't jump straight to "I'd use GPT and Pinecone".
 
 ![](diagrams/framework.png)

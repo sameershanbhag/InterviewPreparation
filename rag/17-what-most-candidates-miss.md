@@ -2,6 +2,17 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 7: Production and the Interview · Chapter 17 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [VLM (vision LLM)](05-charts-images-slides-scans.md) (ch. 5) · [ColPali / page-image retrieval](05-charts-images-slides-scans.md) (ch. 5) · [Reranking](12-reranking.md) (ch. 12) · [Golden set](15-rag-evaluation.md) (ch. 15) · [ACL filtering](16-design-a-production-rag.md) (ch. 16)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **PII** ([AI System Design ch. 9](../ai-system-design/09-differential-privacy.md)): personally identifiable information: names, emails, card numbers and so on.
+> - **Calibration** ([AI System Design ch. 10](../ai-system-design/10-calibration.md)): making a model's stated confidence match how often it is actually right.
+> - **Conformal prediction** ([AI System Design ch. 11](../ai-system-design/11-conformal-prediction.md)): output a set of answers guaranteed to contain the right one, e.g. 90% of the time.
+<!-- /terms -->
+
 | Gap | One-line answer |
 |---|---|
 | **Permission-aware retrieval** | Filter by ACL *inside* the search, never after, and never trust the model to hide things. |

@@ -2,6 +2,17 @@
 
 <p class="crumb">RAG: From Basics to Production · Part 6: Measuring Quality · Chapter 15 of 19 · <a href="README.md">Index</a></p>
 
+<!-- terms -->
+> **Terms you'll meet in this chapter**
+>
+> **New here:** Recall@k, MRR, Faithfulness, Golden set, LLM-as-judge.
+>
+> **Recap from earlier chapters:** [RAG](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Reranking](12-reranking.md) (ch. 12) · [Grounding](14-prompt-assembly.md) (ch. 14)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **Calibration** ([AI System Design ch. 10](../ai-system-design/10-calibration.md)): making a model's stated confidence match how often it is actually right.
+<!-- /terms -->
+
 **Concept.** Measure **retrieval** and **generation** separately. If the right chunk isn't retrieved, no prompt fix helps.
 
 **Simple example.** A golden set of 100 questions → correct chunk. The right chunk is in the top 5 for 82 of them, so Recall@5 = 0.82. The answers then get checked for being supported by those chunks.
