@@ -5,6 +5,8 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
+> **New here:** Latency percentiles (p50 / p95 / p99), TTFT (Time To First Token), QPS (Queries Per Second), Cost per query.
+>
 > **Used here before its own chapter (quick explainer):**
 > - **Prefix caching**, explained fully in [ch. 2](02-prefix-caching.md): reuse the computed state for an identical prompt beginning (e.g. the system prompt) across requests.
 > - **Speculative decoding**, explained fully in [ch. 3](03-speculative-decoding.md): a small model guesses several tokens and the big model checks them in one pass; same output, faster.
@@ -27,6 +29,7 @@
 > - **ACL (Access Control List) filtering** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
 > - **CDC (Change Data Capture)** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): change data capture: listen to a source's change log so only edited documents get re-indexed.
 <!-- /terms -->
+
 
 
 **Concept.** An 8-step checklist to structure any "design an AI system" answer, so you don't jump straight to "I'd use GPT and Pinecone".
@@ -54,6 +57,27 @@
 <!-- deep -->
 
 ## Going deeper
+
+### System metrics explained (with numbers)
+
+**Latency percentiles: p50, p95, p99.** Sort all request times from fastest to slowest; p95 is the value that 95% of requests beat.
+*Example:* 20 requests took (seconds): 0.8, 0.9, 0.9, 1.0, 1.0, 1.1, 1.1, 1.2, 1.2, 1.3, 1.3, 1.4, 1.5, 1.5, 1.6, 1.7, 1.9, 2.2, 3.0, 7.5.
+- **p50 (median)** = about 1.3 s: half the users wait less than this.
+- **p95** = about 3.0 s (the 19th of 20): only 1 in 20 requests is slower.
+- **Average** = 1.7 s, pulled up by the single 7.5 s outlier, so it describes nobody's experience.
+- *Why it matters:* SLAs (Service Level Agreements) are written on p95/p99 because the slow tail is what users complain about. At 1M requests a day, a bad p99 means 10,000 bad experiences.
+
+**TTFT (Time To First Token) vs total latency.** TTFT is how long until the first word appears; total latency is until the last word.
+*Example:* TTFT 0.8 s, then 400 tokens at 80 tokens/s = 5 s more → total 5.8 s. With streaming, users feel ~0.8 s; without streaming they stare at a spinner for 5.8 s.
+- *Why it matters:* prompt length, retrieval and reranking drive TTFT; output length and model speed drive the rest. Different fixes for each.
+
+**QPS (Queries Per Second).** *Example:* 2M questions a day ÷ 86,400 s ≈ **23 QPS average**; traffic is peaky, so plan for 2-3× → design for ~60-70 QPS.
+- *Why it matters:* QPS × tokens per request tells you GPU or API capacity and rate limits; QPS × latency tells you how many requests are in flight at once (Little's Law): 60 QPS × 3 s = 180 concurrent requests.
+
+**Cost per query.** (input tokens × input price) + (output tokens × output price).
+*Example:* 4,000 input + 400 output tokens at $3 / $15 per million tokens = $0.012 + $0.006 = **$0.018**. × 2M queries a day = **$36,000 a day**, so caching and model routing are worth real engineering time.
+
+**Error rate and availability.** *Example:* 99.9% availability allows ~43 minutes of downtime a month; 1% LLM provider errors at 60 QPS is 36 failed requests a minute without retries.
 
 ### Clarifying questions, with why each one matters
 | Question | If the answer is... | Design changes to... |

@@ -5,7 +5,7 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Calibration.
+> **New here:** Calibration, ECE (Expected Calibration Error).
 >
 > **Recap from earlier chapters:** [Differential privacy](09-differential-privacy.md) (ch. 9)
 >
@@ -13,6 +13,7 @@
 > - **Conformal prediction**, explained fully in [ch. 11](11-conformal-prediction.md): output a set of answers guaranteed to contain the right one, e.g. 90% of the time.
 > - **Reranking** ([RAG book ch. 12](../rag/12-reranking.md)): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
 <!-- /terms -->
+
 
 
 **Concept.** A model is calibrated when its **confidence matches its accuracy**: "90% sure" should be right 90% of the time. LLMs are often **overconfident**.

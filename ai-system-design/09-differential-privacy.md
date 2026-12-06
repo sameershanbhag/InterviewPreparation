@@ -17,6 +17,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** A guarantee that the output (a statistic or a trained model) barely changes whether or not **any one person's** data was included, so no one can tell if you were in the data.
 
 <!-- why -->

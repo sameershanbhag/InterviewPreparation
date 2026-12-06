@@ -12,6 +12,7 @@
 <!-- /terms -->
 
 
+
 **What you have (Milvus):** the LLM (Large Language Model) rewrites each question into 2-3 standalone versions → search each → your own RRF (Reciprocal Rank Fusion) → send to the LLM.
 
 ![](diagrams/sameer_pipeline.png)

@@ -16,6 +16,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** Run **BM25 (Best Matching 25) and vector search separately**, then **merge the two ranked lists**. They don't blend inside one index.
 
 <!-- why -->

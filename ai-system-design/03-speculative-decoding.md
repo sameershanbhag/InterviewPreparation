@@ -5,7 +5,7 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Speculative decoding.
+> **New here:** Speculative decoding, Acceptance rate.
 >
 > **Recap from earlier chapters:** [Prefix caching](02-prefix-caching.md) (ch. 2)
 >
@@ -14,6 +14,7 @@
 > - **RAG (Retrieval-Augmented Generation)** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
 > - **Quantization** ([RAG book ch. 3](../rag/03-embeddings-and-vector-dbs.md)): storing vector numbers with fewer bits (e.g. 4x smaller) to save memory, with a small accuracy loss.
 <!-- /terms -->
+
 
 
 **Concept.** A small **draft model** guesses the next few tokens; the big model **verifies them all in one pass**. Correct guesses are free. The output is identical to the big model alone, just faster.

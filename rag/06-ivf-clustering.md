@@ -12,8 +12,10 @@
 > **Used here before its own chapter (quick explainer):**
 > - **HNSW (Hierarchical Navigable Small World)**, explained fully in [ch. 7](07-hnsw-graph-index.md): a layered graph index that walks from far-reaching links to local ones to find nearest vectors fast ("flight, train, taxi").
 > - **Inverted index**, explained fully in [ch. 8](08-bm25-keyword-search.md): a word → list-of-chunks lookup table (like a textbook's back index) that keyword search runs on.
-> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): out of all test questions, the share where at least one correct chunk appears in the top k results ("@k" = "looking at the top k"). Example: 100 questions, the right chunk is in the top 5 for 82 of them → Recall@5 = 0.82. It matters because the LLM can only use what you retrieve. Also called hit rate@k.
+> - **Latency percentiles (p50 / p95 / p99)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): p95 = 95% of requests are faster than this value. Example: 100 requests; sort their times; the 95th one took 2.8 s → p95 = 2.8 s. Averages hide slow outliers, percentiles show what unlucky users feel.
 <!-- /terms -->
+
 
 
 **Concept.** Group all vectors into clusters, each with a **centroid** (the "aisle sign"). At query time, compare with the centroids only, open the closest few clusters, and search inside them.

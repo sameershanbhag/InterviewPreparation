@@ -18,12 +18,13 @@
 > - **Hybrid search**, explained fully in [ch. 9](09-hybrid-search-rrf.md): run keyword (BM25) and vector search side by side and merge the results.
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
 > - **ColBERT (Contextualized Late interaction over BERT)**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
-> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): out of all test questions, the share where at least one correct chunk appears in the top k results ("@k" = "looking at the top k"). Example: 100 questions, the right chunk is in the top 5 for 82 of them → Recall@5 = 0.82. It matters because the LLM can only use what you retrieve. Also called hit rate@k.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
 > - **ACL (Access Control List) filtering**, explained fully in [ch. 16](16-design-a-production-rag.md): access-control lists on each chunk, used as a search filter so users only retrieve what they may see.
 > - **PageIndex**, explained fully in [ch. 19](19-pageindex-vectorless-rag.md): retrieval without vectors: an LLM navigates a document's table-of-contents tree to the right pages.
 > - **Prefix caching** ([AI System Design ch. 2](../ai-system-design/02-prefix-caching.md)): reuse the computed state for an identical prompt beginning (e.g. the system prompt) across requests.
 <!-- /terms -->
+
 
 
 **Extraction concept.** Turn sources into clean text. Its quality caps everything after it.

@@ -7,7 +7,7 @@
 >
 > **New here:** ACL (Access Control List) filtering, CDC (Change Data Capture), Semantic cache.
 >
-> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Cosine similarity](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3) · [HNSW (Hierarchical Navigable Small World)](07-hnsw-graph-index.md) (ch. 7) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (Reciprocal Rank Fusion)](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Cross-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11) · [Reranking](12-reranking.md) (ch. 12) · [Grounding](14-prompt-assembly.md) (ch. 14) · [Recall@k](15-rag-evaluation.md) (ch. 15) · [Faithfulness](15-rag-evaluation.md) (ch. 15) · [Golden set](15-rag-evaluation.md) (ch. 15)
+> **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Cosine similarity](03-embeddings-and-vector-dbs.md) (ch. 3) · [Quantization](03-embeddings-and-vector-dbs.md) (ch. 3) · [HNSW (Hierarchical Navigable Small World)](07-hnsw-graph-index.md) (ch. 7) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (Reciprocal Rank Fusion)](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Cross-encoder](11-bi-encoder-vs-cross-encoder.md) (ch. 11) · [Reranking](12-reranking.md) (ch. 12) · [Grounding](14-prompt-assembly.md) (ch. 14) · [Recall@k](15-rag-evaluation.md) (ch. 15) · [Faithfulness / groundedness](15-rag-evaluation.md) (ch. 15) · [Golden set](15-rag-evaluation.md) (ch. 15)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Prefix caching** ([AI System Design ch. 2](../ai-system-design/02-prefix-caching.md)): reuse the computed state for an identical prompt beginning (e.g. the system prompt) across requests.
@@ -16,7 +16,11 @@
 > - **Prompt injection** ([AI System Design ch. 8](../ai-system-design/08-prompt-injection.md)): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
 > - **PII (Personally Identifiable Information)** ([AI System Design ch. 9](../ai-system-design/09-differential-privacy.md)): personally identifiable information: names, emails, card numbers and so on.
 > - **Canary rollout** ([AI System Design ch. 12](../ai-system-design/12-canary-deployments-for-prompts.md)): ship a change to a small slice of traffic first, compare metrics, then expand or roll back.
+> - **Latency percentiles (p50 / p95 / p99)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): p95 = 95% of requests are faster than this value. Example: 100 requests; sort their times; the 95th one took 2.8 s → p95 = 2.8 s. Averages hide slow outliers, percentiles show what unlucky users feel.
+> - **TTFT (Time To First Token)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): time from sending a request until the first word of the answer appears. Example: 0.9 s TTFT, then streaming; users perceive this as the response time.
+> - **QPS (Queries Per Second)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): how many requests arrive per second. Example: 4.3M requests a day ≈ 50 QPS on average; peaks are often 2-3× that.
 <!-- /terms -->
+
 
 
 ![](diagrams/prod_rag.png)

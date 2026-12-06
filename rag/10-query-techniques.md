@@ -13,8 +13,9 @@
 > - **Bi-encoder**, explained fully in [ch. 11](11-bi-encoder-vs-cross-encoder.md): embeds the query and the document separately, then compares vectors (fast, rough).
 > - **Cross-encoder**, explained fully in [ch. 11](11-bi-encoder-vs-cross-encoder.md): reads the query and a document together and scores relevance (slow, precise).
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
-> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): out of all test questions, the share where at least one correct chunk appears in the top k results ("@k" = "looking at the top k"). Example: 100 questions, the right chunk is in the top 5 for 82 of them → Recall@5 = 0.82. It matters because the LLM can only use what you retrieve. Also called hit rate@k.
 <!-- /terms -->
+
 
 
 **Concept.** Improve the *question* before retrieving.

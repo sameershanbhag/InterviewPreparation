@@ -10,11 +10,12 @@
 > **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Reranking](12-reranking.md) (ch. 12) · [ColBERT (Contextualized Late interaction over BERT)](13-colbert-late-interaction.md) (ch. 13)
 >
 > **Used here before its own chapter (quick explainer):**
-> - **Faithfulness**, explained fully in [ch. 15](15-rag-evaluation.md): share of the answer's claims that are supported by the retrieved text.
+> - **Faithfulness / groundedness**, explained fully in [ch. 15](15-rag-evaluation.md): share of the claims in an answer that are supported by the retrieved text. Example: 4 claims, 3 supported → 0.75. Low faithfulness = the model is inventing.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
 > - **LLM-as-judge**, explained fully in [ch. 15](15-rag-evaluation.md): using a strong LLM with a rubric to grade answers at scale.
 > - **Prompt injection** ([AI System Design ch. 8](../ai-system-design/08-prompt-injection.md)): untrusted text (a user, a web page, a document) that the model mistakes for instructions.
 <!-- /terms -->
+
 
 
 **1. Delimiters + metadata.** Chunk 1 says the refund window is 30 days; an older chunk says 14. Concatenated, they read as one contradiction. With labels, the model sees two sources and resolves by date.

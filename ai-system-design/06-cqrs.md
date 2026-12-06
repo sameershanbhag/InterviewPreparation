@@ -20,6 +20,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** Separate the **write** side (commands) from the **read** side (queries), each optimized for its job and kept in sync by events.
 
 <!-- why -->

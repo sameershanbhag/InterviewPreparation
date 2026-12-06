@@ -16,9 +16,10 @@
 > - **RRF (Reciprocal Rank Fusion)**, explained fully in [ch. 9](09-hybrid-search-rrf.md): merge ranked lists by position, not score: each item earns 1/(60 + rank) from every list.
 > - **Reranking**, explained fully in [ch. 12](12-reranking.md): a second pass that re-scores the top ~50 results with a cross-encoder and keeps the best ~5.
 > - **ColBERT (Contextualized Late interaction over BERT)**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
-> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): out of all test questions, the share where at least one correct chunk appears in the top k results ("@k" = "looking at the top k"). Example: 100 questions, the right chunk is in the top 5 for 82 of them → Recall@5 = 0.82. It matters because the LLM can only use what you retrieve. Also called hit rate@k.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
 <!-- /terms -->
+
 
 
 **Concept.** Business documents are full of things that aren't text: charts in reports, diagrams, slide decks, screenshots, scanned forms. There are three ways to make them retrievable: **(A) convert them to text**, **(B) embed images directly with a multimodal embedding model**, or **(C) treat every page as an image** (ColPali-style). At answer time you can also **send the image itself to a vision LLM (Large Language Model)**.

@@ -1,6 +1,6 @@
-# Glossary of Acronyms
+# Glossary: Acronyms and Metrics
 
-Every acronym used in this repo, with its full form, a one-line meaning, and where it's explained. If an interviewer asks "what does HNSW stand for?", it's here.
+Every acronym and metric used in this repo, with its full form, a one-line meaning, and where it is explained. Metrics (Recall@k, MRR, p95...) are in the second table. If an interviewer asks "what does HNSW stand for?", it's here.
 
 | Acronym | Full form | What it means | Explained in |
 |---|---|---|---|
@@ -70,3 +70,23 @@ Every acronym used in this repo, with its full form, a one-line meaning, and whe
 - **PageIndex:** VectifyAI's product name; it builds a page-level index (a table-of-contents tree) instead of vectors.
 - **Matryoshka embeddings:** named after Russian nesting dolls; smaller embeddings nest inside the larger one.
 - **Medusa:** speculative decoding with several prediction "heads", after the many-headed Medusa of Greek myth.
+
+## Metrics
+
+| Metric | What it measures | Worked example | Explained in |
+|---|---|---|---|
+| **Recall@k** (also hit rate@k) | Share of questions with at least one correct chunk in the top k results | Right chunk in top 5 for 82 of 100 questions → Recall@5 = 0.82 | [RAG ch. 15](rag/15-rag-evaluation.md) |
+| **Precision@k** | Share of the top k results that are relevant | 2 relevant in top 5 → 0.4 | [RAG ch. 15](rag/15-rag-evaluation.md) |
+| **MRR** (Mean Reciprocal Rank) | Average of 1 / rank of the first correct result | Ranks 1, 3, not found → (1 + 0.33 + 0) / 3 = 0.44 | [RAG ch. 15](rag/15-rag-evaluation.md) |
+| **nDCG@k** (normalized Discounted Cumulative Gain) | Ranking quality with graded relevance; top positions count more | Correct only at rank 3 → 0.5; at rank 1 → 1.0 | [RAG ch. 15](rag/15-rag-evaluation.md) |
+| **Faithfulness / groundedness** | Share of answer claims supported by retrieved text | 3 of 4 claims supported → 0.75 | [RAG ch. 15](rag/15-rag-evaluation.md) |
+| **Answer relevance** | Does the answer address the question (0-1, judge-scored) | Answers "how" but not "by when" → lower | [RAG ch. 15](rag/15-rag-evaluation.md) |
+| **Answer correctness** | Matches the reference answer | Wrong deadline → incorrect | [RAG ch. 15](rag/15-rag-evaluation.md) |
+| **p50 / p95 / p99 latency** | The time that 50% / 95% / 99% of requests beat | 95th of 100 sorted times is 2.8 s → p95 = 2.8 s | [System Design ch. 1](ai-system-design/01-ai-system-design-framework.md) |
+| **TTFT** (Time To First Token) | Time until the first word of the answer appears | 0.8 s TTFT, 5.8 s total with streaming | [System Design ch. 1](ai-system-design/01-ai-system-design-framework.md) |
+| **QPS** (Queries Per Second) | Request throughput | 2M a day ÷ 86,400 ≈ 23 QPS average | [System Design ch. 1](ai-system-design/01-ai-system-design-framework.md) |
+| **Cost per query** | Token cost of one request | 4k in + 400 out at $3/$15 per M = $0.018 | [System Design ch. 1](ai-system-design/01-ai-system-design-framework.md) |
+| **Cache hit rate** | Share of requests served from cache | 700 of 1,000 → 70% | [System Design ch. 2](ai-system-design/02-prefix-caching.md) |
+| **Acceptance rate** | Share of drafted tokens accepted in speculative decoding | 14 of 20 → 70% | [System Design ch. 3](ai-system-design/03-speculative-decoding.md) |
+| **ECE** (Expected Calibration Error) | Average gap between confidence and accuracy | Says 90%, right 70% → 20-point gap | [System Design ch. 10](ai-system-design/10-calibration.md) |
+| **Coverage** | How often the true answer is inside a prediction set | 452 of 500 → 90.4% | [System Design ch. 11](ai-system-design/11-conformal-prediction.md) |

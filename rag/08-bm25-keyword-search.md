@@ -15,6 +15,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** BM25 (Best Matching 25) is a **scoring formula** for keyword matching. The **inverted index** is the structure it runs on: like a textbook's back index, word → list of chunks.
 
 <!-- why -->

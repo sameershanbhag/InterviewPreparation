@@ -8,7 +8,11 @@
 > **New here:** PageIndex.
 >
 > **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Agentic retrieval](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [Golden set](15-rag-evaluation.md) (ch. 15)
+>
+> **Used here before its own chapter (quick explainer):**
+> - **QPS (Queries Per Second)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): how many requests arrive per second. Example: 4.3M requests a day ≈ 50 QPS on average; peaks are often 2-3× that.
 <!-- /terms -->
+
 
 
 **Concept.** Instead of chunk → embed → top-k by similarity, PageIndex (by VectifyAI) builds a **table-of-contents tree** of each document and lets an **LLM (Large Language Model) reason its way down the tree** to the right pages. No vectors, no chunking. Its motto: *similarity ≠ relevance.*

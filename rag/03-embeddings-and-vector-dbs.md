@@ -21,6 +21,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** An embedding model turns text into a vector so that **similar meaning ends up nearby**.
 
 <!-- why -->

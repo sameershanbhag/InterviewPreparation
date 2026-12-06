@@ -16,6 +16,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** Untrusted text gets treated as **instructions**. LLMs can't reliably tell data from commands, so anything in the context window is attack surface.
 
 ![](diagrams/prompt_injection.png)

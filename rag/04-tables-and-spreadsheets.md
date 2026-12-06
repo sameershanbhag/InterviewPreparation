@@ -16,6 +16,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** Business knowledge often lives in **tables**: pricing sheets, financial statements, KPI reports, Excel files. Plain text RAG (Retrieval-Augmented Generation) handles them badly. A table's meaning comes from its **rows × columns structure**, and naive extraction or chunking destroys it. There are four main strategies, and the right one depends on whether you need to *find* a table, *read* it, or *calculate* with it.
 
 **Simple example.** "What's the price of the Pro plan for 50 seats in Europe?" The answer sits at the intersection of row "Pro", column "EU, 50 seats" in a pricing table. If the table was extracted as `Plan Basic Pro Enterprise Seats 10 50 ... EUR 9 25 ...`, no retriever and no LLM (Large Language Model) can reliably find the cell.

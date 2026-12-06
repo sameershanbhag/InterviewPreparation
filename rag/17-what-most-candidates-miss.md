@@ -11,7 +11,11 @@
 > - **PII (Personally Identifiable Information)** ([AI System Design ch. 9](../ai-system-design/09-differential-privacy.md)): personally identifiable information: names, emails, card numbers and so on.
 > - **Calibration** ([AI System Design ch. 10](../ai-system-design/10-calibration.md)): making a model's stated confidence match how often it is actually right.
 > - **Conformal prediction** ([AI System Design ch. 11](../ai-system-design/11-conformal-prediction.md)): output a set of answers guaranteed to contain the right one, e.g. 90% of the time.
+> - **TTFT (Time To First Token)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): time from sending a request until the first word of the answer appears. Example: 0.9 s TTFT, then streaming; users perceive this as the response time.
+> - **QPS (Queries Per Second)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): how many requests arrive per second. Example: 4.3M requests a day ≈ 50 QPS on average; peaks are often 2-3× that.
+> - **Cost per query** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): (input tokens × input price + output tokens × output price) for one request. Example: 4,000 in + 400 out at $3 / $15 per million tokens = $0.012 + $0.006 = $0.018.
 <!-- /terms -->
+
 
 
 | Gap | One-line answer |

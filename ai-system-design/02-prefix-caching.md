@@ -5,13 +5,14 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Prefix caching, KV (Key-Value) cache.
+> **New here:** Prefix caching, KV (Key-Value) cache, Cache hit rate.
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Speculative decoding**, explained fully in [ch. 3](03-speculative-decoding.md): a small model guesses several tokens and the big model checks them in one pass; same output, faster.
 > - **RAG (Retrieval-Augmented Generation)** ([RAG book ch. 1](../rag/01-rag-in-one-page.md)): retrieval-augmented generation: fetch relevant document pieces at question time and paste them into the prompt.
 > - **Semantic cache** ([RAG book ch. 16](../rag/16-design-a-production-rag.md)): reuse a stored answer when a new question is nearly identical to an old one.
 <!-- /terms -->
+
 
 
 **Concept.** When many requests start with the **same prompt prefix** (system prompt, tool definitions), compute its KV (Key-Value) cache once and reuse it, instead of re-reading those tokens every time.

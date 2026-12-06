@@ -5,13 +5,18 @@
 <!-- terms -->
 > **Terms you'll meet in this chapter**
 >
-> **New here:** Recall@k, MRR (Mean Reciprocal Rank), Faithfulness, Golden set, LLM-as-judge.
+> **New here:** Recall@k, MRR (Mean Reciprocal Rank), Faithfulness / groundedness, Golden set, LLM-as-judge, Precision@k, nDCG (normalized Discounted Cumulative Gain), Answer relevance.
 >
 > **Recap from earlier chapters:** [RAG (Retrieval-Augmented Generation)](01-rag-in-one-page.md) (ch. 1) · [Chunk / chunking](02-extraction-and-chunking.md) (ch. 2) · [Embedding](03-embeddings-and-vector-dbs.md) (ch. 3) · [Hybrid search](09-hybrid-search-rrf.md) (ch. 9) · [RRF (Reciprocal Rank Fusion)](09-hybrid-search-rrf.md) (ch. 9) · [Query rewriting](10-query-techniques.md) (ch. 10) · [Reranking](12-reranking.md) (ch. 12) · [Grounding](14-prompt-assembly.md) (ch. 14)
 >
 > **Used here before its own chapter (quick explainer):**
 > - **Calibration** ([AI System Design ch. 10](../ai-system-design/10-calibration.md)): making a model's stated confidence match how often it is actually right.
+> - **Latency percentiles (p50 / p95 / p99)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): p95 = 95% of requests are faster than this value. Example: 100 requests; sort their times; the 95th one took 2.8 s → p95 = 2.8 s. Averages hide slow outliers, percentiles show what unlucky users feel.
+> - **Cost per query** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): (input tokens × input price + output tokens × output price) for one request. Example: 4,000 in + 400 out at $3 / $15 per million tokens = $0.012 + $0.006 = $0.018.
+> - **Cache hit rate** ([AI System Design ch. 2](../ai-system-design/02-prefix-caching.md)): share of requests served from a cache. Example: 700 of 1,000 requests reuse the cached prompt prefix → 70% hit rate.
+> - **Coverage** ([AI System Design ch. 11](../ai-system-design/11-conformal-prediction.md)): how often the true answer is inside the predicted set. Example: target 90%; in a 500-example check the answer was in the set 452 times → 90.4% coverage.
 <!-- /terms -->
+
 
 
 **Concept.** Measure **retrieval** and **generation** separately. If the right chunk isn't retrieved, no prompt fix helps.
@@ -34,6 +39,46 @@
 <!-- deep -->
 
 ## Going deeper
+
+### Worked example: scoring retrieval on 5 questions
+
+Suppose the golden set says which chunk answers each question, and your retriever returned these top-5 lists (✅ = a correct chunk):
+
+| Question | Rank 1 | Rank 2 | Rank 3 | Rank 4 | Rank 5 | First correct at |
+|---|---|---|---|---|---|---|
+| Q1 | ✅ | | | | | 1 |
+| Q2 | | | ✅ | | | 3 |
+| Q3 | | ✅ | ✅ | | | 2 |
+| Q4 | | | | | | not found |
+| Q5 | | | | | ✅ | 5 |
+
+**Recall@k ("is a right answer anywhere in the top k?")**
+- Recall@1: only Q1 has a correct chunk at rank 1 → 1/5 = **0.20**
+- Recall@3: Q1, Q2, Q3 → 3/5 = **0.60**
+- Recall@5: Q1, Q2, Q3, Q5 → 4/5 = **0.80**
+- *Why it matters:* if Recall@5 is 0.80 and you send 5 chunks to the LLM, then 20% of questions *cannot* be answered correctly, whatever the prompt. "k" is just how many results you look at; you report it at the k you actually send to the model (and at a larger k, like 50, to see if a reranker could help).
+- *Same thing, other names:* hit rate@k, success@k. (Some papers define recall@k as the *fraction of all relevant chunks* found in the top k; for Q3 with 2 relevant chunks both in the top 5, that's 2/2. Say which definition you use.)
+
+**Precision@k ("how much of the top k is useful?")**
+- Q3 has 2 correct chunks in the top 5 → Precision@5 = 2/5 = 0.40; Q1 → 1/5 = 0.20; Q4 → 0.
+- Average over the 5 questions: (0.2 + 0.2 + 0.4 + 0 + 0.2) / 5 = **0.20**
+- *Why it matters:* low precision means the prompt is mostly irrelevant chunks: more cost, more distraction, more lost-in-the-middle.
+
+**MRR, Mean Reciprocal Rank ("how high is the first right answer?")**
+- Reciprocal ranks: Q1 = 1/1 = 1.0, Q2 = 1/3 = 0.33, Q3 = 1/2 = 0.5, Q4 = 0, Q5 = 1/5 = 0.2
+- MRR = (1.0 + 0.33 + 0.5 + 0 + 0.2) / 5 = **0.41**
+- *Why it matters:* recall says "it's in there somewhere"; MRR says "it's near the top". A reranker typically leaves Recall@50 unchanged but raises MRR a lot.
+
+**nDCG@5 ("ranking quality with partial credit")**
+- Each correct result earns 1 / log2(rank + 1): rank 1 → 1.0, rank 2 → 0.63, rank 3 → 0.5, rank 5 → 0.39.
+- Q2: correct only at rank 3 → 0.5. The ideal ranking would put it at rank 1 (1.0). nDCG = 0.5 / 1.0 = **0.5**.
+- *Why it matters:* supports graded relevance (perfect / partial / irrelevant) and multiple relevant results, so search teams use it as the main ranking metric.
+
+**Generation metrics on one answer**
+Question: "How do I apply for parental leave and by when?" Answer has 4 claims: (1) apply in the HR portal ✅ supported, (2) at least 30 days before ✅, (3) manager approves within 5 days ✅, (4) you need a doctor's note ❌ not in the context.
+- **Faithfulness** = 3/4 = **0.75** → the model invented one claim.
+- **Answer relevance:** it addresses both "how" and "by when" → high (e.g. 0.9 from a judge).
+- **Answer correctness** (vs the reference answer) would also penalise claim 4.
 
 ### Metric definitions (precise, because interviewers check)
 - **Recall@k:** fraction of questions where at least one relevant chunk is in the top k.

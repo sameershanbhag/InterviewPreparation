@@ -11,6 +11,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** Keep **one vector per token** instead of one per document. Each query token finds its best-matching document token (MaxSim), and the scores are summed. It sits between a bi-encoder and a cross-encoder.
 
 <!-- why -->

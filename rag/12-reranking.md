@@ -11,10 +11,12 @@
 >
 > **Used here before its own chapter (quick explainer):**
 > - **ColBERT (Contextualized Late interaction over BERT)**, explained fully in [ch. 13](13-colbert-late-interaction.md): one vector per token; each query word finds its best-matching document word and the scores are summed.
-> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): share of questions where a correct chunk appears in the top k results.
-> - **MRR (Mean Reciprocal Rank)**, explained fully in [ch. 15](15-rag-evaluation.md): average of 1/rank of the first correct result (rank 1 = 1, rank 2 = 0.5).
+> - **Recall@k**, explained fully in [ch. 15](15-rag-evaluation.md): out of all test questions, the share where at least one correct chunk appears in the top k results ("@k" = "looking at the top k"). Example: 100 questions, the right chunk is in the top 5 for 82 of them → Recall@5 = 0.82. It matters because the LLM can only use what you retrieve. Also called hit rate@k.
+> - **MRR (Mean Reciprocal Rank)**, explained fully in [ch. 15](15-rag-evaluation.md): for each question take 1 / (rank of the first correct result), then average. Example: ranks 1, 3, not found → (1 + 0.33 + 0) / 3 = 0.44. Rewards putting the right chunk at the very top.
 > - **Golden set**, explained fully in [ch. 15](15-rag-evaluation.md): a fixed set of test questions with known correct sources/answers, used to score every change.
+> - **QPS (Queries Per Second)** ([AI System Design ch. 1](../ai-system-design/01-ai-system-design-framework.md)): how many requests arrive per second. Example: 4.3M requests a day ≈ 50 QPS on average; peaks are often 2-3× that.
 <!-- /terms -->
+
 
 
 **Concept.** After fusion, a **cross-encoder** reads (original question, chunk) *together* and re-scores. Retrieve ~50, rerank, keep the top ~5.

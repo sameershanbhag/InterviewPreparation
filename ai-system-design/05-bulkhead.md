@@ -16,6 +16,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** Split resources into **isolated pools** (like watertight compartments in a ship) so one failing dependency can't sink everything.
 
 <!-- why -->

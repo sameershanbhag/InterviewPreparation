@@ -14,6 +14,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** A multi-step transaction across services where every step has an **undo** (compensating action). If a step fails, run the undos in reverse.
 
 <!-- why -->

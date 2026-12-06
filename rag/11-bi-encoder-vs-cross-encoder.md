@@ -15,6 +15,7 @@
 <!-- /terms -->
 
 
+
 **Concept.** Vector search uses a **bi-encoder**: query and document become vectors *separately*, so they never "see" each other. Results feel close but not right. A **cross-encoder** reads query and document *together* and judges real relevance, but is too slow to run on everything.
 
 ![](diagrams/bi_vs_cross.png)
